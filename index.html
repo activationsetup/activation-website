@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activation System</title>
+<style>
+body{font-family:Arial;background:#f3f4f6;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}
+.box{background:white;padding:30px;border-radius:12px;width:85%;max-width:380px;box-shadow:0 2px 15px #ddd}
+h2{text-align:center}
+input,button{box-sizing:border-box;width:100%;padding:13px;margin-top:15px;border-radius:6px}
+input{border:1px solid #ccc}
+button{background:#1769e0;color:white;border:0;font-size:16px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Activation System</h2>
+<p>Enter your email to continue.</p>
+<input type="email" id="email" placeholder="Your Email">
+<button onclick="sendOTP()">Continue</button>
+<p id="msg"></p>
+</div>
+<script>
+function sendOTP(){
+document.getElementById('msg').innerText=
+"Email verification setup is not connected yet.";
+}
+</script>
+</body>
+</html>
