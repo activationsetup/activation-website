@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Agent Bot Activation Setup</title>
+<title>AI AGENT BOT - ACTIVATION SETUP</title>
 
 <style>
 * {
@@ -15,141 +15,205 @@
 body {
   font-family: Arial, sans-serif;
   min-height: 100vh;
+  color: white;
+  background: #070b14;
+  overflow-x: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
-  color: white;
-  background: #070c1a;
-  overflow-x: hidden;
+  padding: 35px;
   position: relative;
 }
 
-body::before,
-body::after {
-  content: "";
+/* TRADING CHART BACKGROUND */
+
+.trading-background {
   position: fixed;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: .24;
-  z-index: -1;
-  animation: lights 9s ease-in-out infinite alternate;
-}
-
-body::before {
-  background: #176bff;
-  top: -160px;
-  left: -120px;
-}
-
-body::after {
-  background: #8b35ff;
-  bottom: -180px;
-  right: -120px;
-  animation-delay: -4s;
-}
-
-@keyframes lights {
-  from { transform: translate(0,0) scale(1); }
-  to { transform: translate(100px,70px) scale(1.3); }
-}
-
-.container {
-  width: 100%;
-  max-width: 490px;
-  text-align: center;
-  position: relative;
-}
-
-.logo-wrap {
-  display: inline-block;
-  position: relative;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  border-radius: 12px;
-  margin-bottom: 12px;
+  pointer-events: none;
+  opacity: .52;
+  background:
+    linear-gradient(#101a2a55 1px, transparent 1px),
+    linear-gradient(90deg,#101a2a55 1px, transparent 1px);
+  background-size: 55px 55px;
+}
+
+.candle-track {
+  position: absolute;
+  inset: -100px -30px;
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  gap: 17px;
+  animation: chartMove 18s linear infinite;
+}
+
+@keyframes chartMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(65px); }
+}
+
+.candle {
+  position: relative;
+  width: 13px;
+  height: var(--height);
+  top: var(--top);
+  flex-shrink: 0;
+  border-radius: 2px;
+  animation: candleMove var(--speed) ease-in-out infinite alternate;
+}
+
+.candle::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: var(--wick);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  background: inherit;
+  opacity: .8;
+}
+
+.candle.green {
+  background: #00d995;
+  box-shadow: 0 0 12px #00d99533;
+}
+
+.candle.red {
+  background: #ff4567;
+  box-shadow: 0 0 12px #ff456733;
+}
+
+@keyframes candleMove {
+  from { transform: translateY(-13px); }
+  to { transform: translateY(17px); }
+}
+
+/* MAIN LAYOUT */
+
+.main-layout {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: minmax(250px, .85fr) minmax(380px, 1.15fr);
+  align-items: center;
+  gap: 65px;
+  position: relative;
+  z-index: 2;
+}
+
+/* LOGO SIDE */
+
+.brand-section {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.logo-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 14px;
+  border-radius: 18px;
+  animation: logoLight 3s ease-in-out infinite alternate;
 }
 
 .logo {
   display: block;
-  width: 155px;
-  max-width: 65vw;
+  width: auto;
   height: auto;
-  filter: drop-shadow(0 0 12px #448aff55);
-  animation: logoGlow 3s ease-in-out infinite alternate;
+  max-width: 100%;
+  object-fit: contain;
+  filter: none;
+  image-rendering: auto;
 }
 
-.logo-wrap::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -100%;
-  width: 45%;
-  height: 200%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #ffffff88,
-    transparent
-  );
-  transform: rotate(25deg);
-  animation: shine 4s infinite;
+@keyframes logoLight {
+  from {
+    box-shadow: 0 0 10px #3185ff22;
+  }
+  to {
+    box-shadow: 0 0 28px #3185ff66, 0 0 45px #7653ed22;
+  }
 }
 
-@keyframes shine {
-  0% { left: -100%; }
-  35%,100% { left: 160%; }
+.brand-title {
+  margin-top: 25px;
+  line-height: 1.3;
 }
 
-@keyframes logoGlow {
-  from { filter: drop-shadow(0 0 5px #438cff55); }
-  to { filter: drop-shadow(0 0 18px #438cffaa); }
+.brand-title h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 0 0 18px #478dff44;
 }
 
-h1 {
-  font-size: clamp(21px, 5vw, 27px);
-  letter-spacing: 1.5px;
-  margin-bottom: 9px;
-  background: linear-gradient(90deg,#fff,#8ebaff,#d4b2ff,#fff);
+.brand-title h2 {
+  font-size: clamp(21px, 3vw, 29px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-top: 7px;
+  background: linear-gradient(90deg,#69aaff,#b18aff,#69aaff);
   background-size: 200% auto;
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
-  animation: textShine 5s linear infinite;
+  animation: headingShine 5s linear infinite;
 }
 
-@keyframes textShine {
+@keyframes headingShine {
   to { background-position: 200% center; }
 }
 
-.subtitle {
-  color: #9baac7;
+.brand-description {
+  color: #8e9db7;
   font-size: 13px;
-  line-height: 1.5;
-  margin-bottom: 22px;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+/* ACTIVATION CARD */
+
+.activation-section {
+  width: 100%;
+  max-width: 490px;
+  justify-self: center;
 }
 
 .card {
-  padding: 27px 25px;
-  border: 1px solid #33466b;
+  width: 100%;
+  padding: 32px 28px;
+  border: 1px solid #34496b;
   border-radius: 20px;
-  background: linear-gradient(145deg,#17233cdd,#10182bdd);
-  box-shadow: 0 20px 65px #0009, 0 0 30px #347aff12;
-  text-align: left;
-  backdrop-filter: blur(16px);
+  background: linear-gradient(145deg,#17233cef,#10182bed);
+  box-shadow:
+    0 22px 65px #000b,
+    0 0 30px #347aff16;
+  backdrop-filter: blur(12px);
   animation: cardAppear .7s ease both;
 }
 
 @keyframes cardAppear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .progress {
   display: flex;
-  gap: 7px;
-  margin-bottom: 23px;
+  gap: 8px;
+  margin-bottom: 24px;
 }
 
 .progress span {
@@ -173,16 +237,16 @@ h1 {
   margin-bottom: 12px;
 }
 
-h2 {
+.card h3 {
   font-size: 21px;
+  line-height: 1.4;
   margin-bottom: 10px;
-  line-height: 1.3;
 }
 
 .description {
   color: #a5b3ce;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.7;
   margin-bottom: 23px;
 }
 
@@ -261,6 +325,7 @@ button:disabled {
   margin-top: 19px;
   color: #65728d;
   font-size: 11px;
+  text-align: center;
 }
 
 .hidden {
@@ -306,88 +371,253 @@ button:disabled {
   box-shadow: 0 8px 22px #438cff55;
 }
 
-@media (max-width: 480px) {
-  body { padding: 12px; }
-  .logo { width: 125px; }
-  .card { padding: 22px 18px; }
-  .subtitle { margin-bottom: 17px; }
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 760px) {
+  body {
+    padding: 20px 14px;
+    align-items: center;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 490px;
+  }
+
+  .brand-section {
+    padding: 5px 5px 0;
+  }
+
+  .logo-frame {
+    padding: 9px;
+  }
+
+  .logo {
+    max-width: min(100%, 250px);
+    max-height: 125px;
+  }
+
+  .brand-title {
+    margin-top: 9px;
+  }
+
+  .brand-title h1 {
+    font-size: 26px;
+  }
+
+  .brand-title h2 {
+    font-size: 20px;
+    margin-top: 4px;
+  }
+
+  .brand-description {
+    display: none;
+  }
+
+  .activation-section {
+    max-width: 460px;
+  }
+
+  .card {
+    padding: 23px 19px;
+  }
+
+  .footer {
+    margin-top: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-title h1 {
+    font-size: 22px;
+  }
+
+  .brand-title h2 {
+    font-size: 18px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<div class="logo-wrap">
-  <img src="quotex-pro.png" class="logo" alt="QUOTEX PRO">
+<!-- ANIMATED TRADING CANDLES -->
+
+<div class="trading-background" aria-hidden="true">
+  <div class="candle-track">
+    <span class="candle green" style="--height:42px;--wick:78px;--top:12%;--speed:2.1s"></span>
+    <span class="candle red" style="--height:65px;--wick:105px;--top:28%;--speed:2.7s"></span>
+    <span class="candle green" style="--height:52px;--wick:92px;--top:18%;--speed:2.4s"></span>
+    <span class="candle red" style="--height:75px;--wick:120px;--top:40%;--speed:3s"></span>
+    <span class="candle green" style="--height:45px;--wick:80px;--top:15%;--speed:2.2s"></span>
+    <span class="candle red" style="--height:58px;--wick:100px;--top:52%;--speed:2.8s"></span>
+    <span class="candle green" style="--height:82px;--wick:125px;--top:22%;--speed:2.5s"></span>
+    <span class="candle red" style="--height:48px;--wick:90px;--top:36%;--speed:3.1s"></span>
+    <span class="candle green" style="--height:68px;--wick:110px;--top:60%;--speed:2.3s"></span>
+    <span class="candle red" style="--height:40px;--wick:75px;--top:25%;--speed:2.9s"></span>
+    <span class="candle green" style="--height:72px;--wick:115px;--top:45%;--speed:2.6s"></span>
+    <span class="candle red" style="--height:55px;--wick:95px;--top:10%;--speed:2.2s"></span>
+    <span class="candle green" style="--height:60px;--wick:100px;--top:55%;--speed:3s"></span>
+    <span class="candle red" style="--height:85px;--wick:130px;--top:30%;--speed:2.4s"></span>
+    <span class="candle green" style="--height:47px;--wick:85px;--top:20%;--speed:2.8s"></span>
+    <span class="candle red" style="--height:70px;--wick:115px;--top:48%;--speed:2.3s"></span>
+    <span class="candle green" style="--height:56px;--wick:95px;--top:14%;--speed:3.1s"></span>
+    <span class="candle red" style="--height:78px;--wick:120px;--top:58%;--speed:2.5s"></span>
+    <span class="candle green" style="--height:44px;--wick:80px;--top:32%;--speed:2.7s"></span>
+    <span class="candle red" style="--height:63px;--wick:105px;--top:18%;--speed:2.2s"></span>
+    <span class="candle green" style="--height:76px;--wick:120px;--top:42%;--speed:2.9s"></span>
+    <span class="candle red" style="--height:49px;--wick:88px;--top:24%;--speed:2.4s"></span>
+    <span class="candle green" style="--height:67px;--wick:110px;--top:52%;--speed:3s"></span>
+    <span class="candle red" style="--height:54px;--wick:95px;--top:35%;--speed:2.6s"></span>
+  </div>
 </div>
 
-<h1>AI AGENT BOT ACTIVATION SETUP</h1>
-<p class="subtitle">Secure access to your AI Agent Bot starts here.</p>
+<div class="main-layout">
 
-<div class="card">
+  <!-- LEFT SIDE: LOGO AND BRAND -->
 
-<div class="progress">
-  <span id="bar1" class="active"></span>
-  <span id="bar2"></span>
-  <span id="bar3"></span>
-</div>
+  <section class="brand-section">
 
-<div class="step" id="stepLabel">1ST STEP / 03</div>
+    <div class="logo-frame">
+      <img
+        src="quotex-pro.png"
+        class="logo"
+        alt="QUOTEX PRO"
+      >
+    </div>
 
-<h2 id="heading">Verify Your Quotex Email</h2>
+    <div class="brand-title">
+      <h1>AI AGENT BOT</h1>
+      <h2>ACTIVATION SETUP</h2>
+    </div>
 
-<p class="description" id="description">
-Enter your registered Quotex email address. We will send you a verification code.
-</p>
+    <p class="brand-description">
+      Secure access to your AI Agent Bot.<br>
+      Verify your email and activate your license.
+    </p>
 
-<div id="emailSection">
-  <label for="email">Quotex Email Address</label>
-  <input type="email" id="email" placeholder="Enter your Quotex email" autocomplete="email">
-  <button id="sendButton" onclick="sendOTP()">Send Verification Code</button>
-</div>
+  </section>
 
-<div id="otpSection" class="hidden">
-  <label for="otp">Verification Code</label>
-  <input type="text" id="otp" placeholder="Enter 6-digit code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
-  <button id="verifyButton" onclick="verifyOTP()">Verify Email</button>
-</div>
+  <!-- RIGHT SIDE: ACTIVATION FORM -->
 
-<div id="keySection" class="hidden">
-  <div class="success-icon">✓</div>
-  <p style="text-align:center;color:#70e9a7;font-size:13px;margin-bottom:18px;">
-    Your Email Has Been Verified Successfully!
-  </p>
-  <label for="activationKey">Activation License Key</label>
-  <input type="text" id="activationKey" placeholder="Enter your activation license key">
-  <button id="activateButton" onclick="activateKey()">Activate License</button>
-</div>
+  <section class="activation-section">
 
-<div id="dashboardSection" class="hidden">
-  <div class="success-icon">✓</div>
-  <h2 style="text-align:center;">Activation Successful!</h2>
-  <p class="description" style="text-align:center;">
-    Your AI Agent Bot access has been activated successfully.
-  </p>
-  <div id="destinationButtons"></div>
-  <p style="color:#8d9bb5;font-size:11px;text-align:center;margin-top:16px;">
-    Your dashboard destinations will appear here once configured.
-  </p>
-</div>
+    <div class="card">
 
-<p id="msg"></p>
+      <div class="progress">
+        <span id="bar1" class="active"></span>
+        <span id="bar2"></span>
+        <span id="bar3"></span>
+      </div>
 
-<div class="security">🔒 Your access is protected and secure.</div>
-</div>
+      <div class="step" id="stepLabel">1ST STEP / 03</div>
 
-<div class="footer">© 2026 AI Agent Bot Activation Setup. All rights reserved.</div>
+      <h3 id="heading">Verify Your Quotex Email</h3>
+
+      <p class="description" id="description">
+        Enter your registered Quotex email address.
+        We will send you a verification code.
+      </p>
+
+      <div id="emailSection">
+        <label for="email">Quotex Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your Quotex email"
+          autocomplete="email"
+        >
+        <button id="sendButton" onclick="sendOTP()">
+          Send Verification Code
+        </button>
+      </div>
+
+      <div id="otpSection" class="hidden">
+        <label for="otp">Verification Code</label>
+        <input
+          type="text"
+          id="otp"
+          placeholder="Enter 6-digit code"
+          inputmode="numeric"
+          maxlength="6"
+          autocomplete="one-time-code"
+        >
+        <button id="verifyButton" onclick="verifyOTP()">
+          Verify Email
+        </button>
+      </div>
+
+      <div id="keySection" class="hidden">
+
+        <div class="success-icon">✓</div>
+
+        <p style="text-align:center;color:#70e9a7;font-size:13px;margin-bottom:18px;">
+          Your Email Has Been Verified Successfully!
+        </p>
+
+        <label for="activationKey">Activation License Key</label>
+
+        <input
+          type="text"
+          id="activationKey"
+          placeholder="Enter your activation license key"
+        >
+
+        <button id="activateButton" onclick="activateKey()">
+          Activate License
+        </button>
+
+      </div>
+
+      <div id="dashboardSection" class="hidden">
+
+        <div class="success-icon">✓</div>
+
+        <h3 style="text-align:center;">
+          Activation Successful!
+        </h3>
+
+        <p class="description" style="text-align:center;">
+          Your AI Agent Bot access has been activated successfully.
+        </p>
+
+        <div id="destinationButtons"></div>
+
+        <p style="color:#8d9bb5;font-size:11px;text-align:center;margin-top:16px;">
+          Your dashboard destinations will appear here once configured.
+        </p>
+
+      </div>
+
+      <p id="msg"></p>
+
+      <div class="security">
+        🔒 Your access is protected and secure.
+      </div>
+
+    </div>
+
+    <div class="footer">
+      © 2026 AI Agent Bot Activation Setup. All rights reserved.
+    </div>
+
+  </section>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
+const SUPABASE_URL =
+  "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
@@ -403,17 +633,27 @@ function message(text, color) {
 }
 
 function setStep(number) {
+  const labels = {
+    1: "1ST STEP / 03",
+    2: "2ND STEP / 03",
+    3: "3RD STEP / 03"
+  };
+
   document.getElementById("stepLabel").innerText =
-    number + (number === 1 ? "ST" : number === 2 ? "ND" : "RD") + " STEP / 03";
+    labels[number];
 
   for (let i = 1; i <= 3; i++) {
-    document.getElementById("bar" + i).classList.toggle("active", i <= number);
+    document.getElementById("bar" + i)
+      .classList.toggle("active", i <= number);
   }
 }
 
 async function sendOTP() {
-  const email = document.getElementById("email").value.trim();
-  const button = document.getElementById("sendButton");
+  const email =
+    document.getElementById("email").value.trim();
+
+  const button =
+    document.getElementById("sendButton");
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     message("Please enter a valid email address.");
@@ -427,18 +667,29 @@ async function sendOTP() {
     const { error } = await client.auth.signInWithOtp({
       email: email,
       options: {
-        emailRedirectTo: window.location.origin + window.location.pathname
+        emailRedirectTo:
+          window.location.origin + window.location.pathname
       }
     });
 
     if (error) throw error;
 
-    document.getElementById("emailSection").classList.add("hidden");
-    document.getElementById("otpSection").classList.remove("hidden");
-    document.getElementById("heading").innerText = "Verify Your Quotex Email";
+    document.getElementById("emailSection")
+      .classList.add("hidden");
+
+    document.getElementById("otpSection")
+      .classList.remove("hidden");
+
+    document.getElementById("heading").innerText =
+      "Verify Your Quotex Email";
+
     document.getElementById("description").innerText =
       "Enter the verification code sent to your email.";
-    message("Verification code sent. Please check your inbox.", "#8ee6b0");
+
+    message(
+      "Verification code sent. Please check your inbox.",
+      "#8ee6b0"
+    );
 
   } catch (error) {
     message(error.message);
@@ -448,9 +699,14 @@ async function sendOTP() {
 }
 
 async function verifyOTP() {
-  const email = document.getElementById("email").value.trim();
-  const token = document.getElementById("otp").value.trim();
-  const button = document.getElementById("verifyButton");
+  const email =
+    document.getElementById("email").value.trim();
+
+  const token =
+    document.getElementById("otp").value.trim();
+
+  const button =
+    document.getElementById("verifyButton");
 
   if (!token) {
     message("Please enter the verification code.");
@@ -472,18 +728,25 @@ async function verifyOTP() {
     verifiedSession = data.session;
 
     if (!verifiedSession) {
-      throw new Error("Verification session not found. Please try again.");
+      throw new Error(
+        "Verification session not found. Please try again."
+      );
     }
 
-    document.getElementById("otpSection").classList.add("hidden");
-    document.getElementById("keySection").classList.remove("hidden");
+    document.getElementById("otpSection")
+      .classList.add("hidden");
+
+    document.getElementById("keySection")
+      .classList.remove("hidden");
+
     document.getElementById("heading").innerText =
       "Enter Your Activation License Key";
+
     document.getElementById("description").innerText =
       "Your email is verified. Enter your assigned activation license key.";
 
     setStep(2);
-    message("", "#8ee6b0");
+    message("");
 
   } catch (error) {
     message(error.message);
@@ -493,8 +756,11 @@ async function verifyOTP() {
 }
 
 async function activateKey() {
-  const key = document.getElementById("activationKey").value.trim();
-  const button = document.getElementById("activateButton");
+  const key =
+    document.getElementById("activationKey").value.trim();
+
+  const button =
+    document.getElementById("activateButton");
 
   if (!key) {
     message("Please enter your activation license key.");
@@ -510,11 +776,16 @@ async function activateKey() {
   message("Checking your activation key...");
 
   try {
-    let deviceId = localStorage.getItem("activation_device_id");
+    let deviceId =
+      localStorage.getItem("activation_device_id");
 
     if (!deviceId) {
       deviceId = crypto.randomUUID();
-      localStorage.setItem("activation_device_id", deviceId);
+
+      localStorage.setItem(
+        "activation_device_id",
+        deviceId
+      );
     }
 
     const response = await fetch(
@@ -524,7 +795,8 @@ async function activateKey() {
         headers: {
           "Content-Type": "application/json",
           "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": "Bearer " + verifiedSession.access_token
+          "Authorization":
+            "Bearer " + verifiedSession.access_token
         },
         body: JSON.stringify({
           activation_key: key,
@@ -536,16 +808,29 @@ async function activateKey() {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(result.error || "Activation failed.");
+      throw new Error(
+        result.error || "Activation failed."
+      );
     }
 
-    document.getElementById("keySection").classList.add("hidden");
-    document.getElementById("dashboardSection").classList.remove("hidden");
-    document.getElementById("heading").innerText = "Your AI Agent Bot Dashboard";
+    document.getElementById("keySection")
+      .classList.add("hidden");
+
+    document.getElementById("dashboardSection")
+      .classList.remove("hidden");
+
+    document.getElementById("heading").innerText =
+      "Your AI Agent Bot Dashboard";
+
     document.getElementById("description").innerText =
       "Your activation is complete. Welcome!";
+
     setStep(3);
-    message("Your license key has been verified successfully!", "#8ee6b0");
+
+    message(
+      "Your license key has been verified successfully!",
+      "#8ee6b0"
+    );
 
   } catch (error) {
     message(error.message);
@@ -554,5 +839,6 @@ async function activateKey() {
   }
 }
 </script>
+
 </body>
 </html>
