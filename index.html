@@ -1,30 +1,219 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Activation System</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activation Setup</title>
+
 <style>
-body{font-family:Arial;background:#f3f4f6;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}
-.box{background:white;padding:30px;border-radius:12px;width:85%;max-width:380px;box-shadow:0 2px 15px #ddd}
-h2{text-align:center}
-input,button{box-sizing:border-box;width:100%;padding:13px;margin-top:15px;border-radius:6px}
-input{border:1px solid #ccc}
-button{background:#1769e0;color:white;border:0;font-size:16px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 15% 15%, #172c62 0, transparent 38%),
+    radial-gradient(circle at 85% 85%, #321b59 0, transparent 35%),
+    #080d1b;
+}
+
+.container {
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+.logo {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  font-size: 30px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #2878ff, #8755ef);
+  box-shadow: 0 8px 35px #2878ff55;
+}
+
+h1 {
+  font-size: 30px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #a5b0c8;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.card {
+  padding: 32px 26px;
+  border: 1px solid #293654;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #151e33, #101729);
+  box-shadow: 0 20px 60px #0008;
+  text-align: left;
+}
+
+.step {
+  color: #75aaff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #a5b0c8;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #dce5f8;
+  margin-bottom: 9px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #354461;
+  background: #0b1222;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #438cff;
+  box-shadow: 0 0 0 3px #438cff22;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(100deg, #2878ff, #7653ed);
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+#msg {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #ffcc80;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.security {
+  margin-top: 22px;
+  color: #8492ad;
+  font-size: 12px;
+  text-align: center;
+}
+
+.footer {
+  margin-top: 25px;
+  color: #65728d;
+  font-size: 12px;
+}
 </style>
 </head>
+
 <body>
-<div class="box">
-<h2>Activation System</h2>
-<p>Enter your email to continue.</p>
-<input type="email" id="email" placeholder="Your Email">
-<button onclick="sendOTP()">Continue</button>
-<p id="msg"></p>
+
+<div class="container">
+
+  <div class="logo">A</div>
+
+  <h1>ACTIVATION SETUP</h1>
+
+  <p class="subtitle">
+    Secure access starts here.<br>
+    Enter your email to begin.
+  </p>
+
+  <div class="card">
+
+    <div class="step">STEP 01 / 03</div>
+
+    <h2>Email Verification</h2>
+
+    <p class="description">
+      Enter your registered email address to start the activation process.
+    </p>
+
+    <label for="email">Email Address</label>
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Enter your email address"
+      autocomplete="email"
+    >
+
+    <button onclick="sendOTP()">Continue</button>
+
+    <p id="msg"></p>
+
+    <div class="security">
+      🔒 Your access is protected.
+    </div>
+
+  </div>
+
+  <div class="footer">
+    © 2026 Activation Setup. All rights reserved.
+  </div>
+
 </div>
+
 <script>
-function sendOTP(){
-document.getElementById('msg').innerText=
-"Email verification setup is not connected yet.";
+function sendOTP() {
+  const email = document.getElementById("email").value.trim();
+  const msg = document.getElementById("msg");
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    msg.innerText = "Please enter a valid email address.";
+    return;
+  }
+
+  msg.innerText = "Email verification setup is coming soon. Please check back later.";
 }
 </script>
+
 </body>
 </html>
