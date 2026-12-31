@@ -25,8 +25,6 @@ body {
   position: relative;
 }
 
-/* LIVE TRADING CHART BACKGROUND */
-
 #marketChart {
   position: fixed;
   inset: 0;
@@ -36,8 +34,6 @@ body {
   pointer-events: none;
   opacity: .42;
 }
-
-/* DARK OVERLAY */
 
 body::after {
   content: "";
@@ -50,8 +46,6 @@ body::after {
     linear-gradient(90deg,#070b1433,#070b1455);
 }
 
-/* MAIN LAYOUT */
-
 .main-layout {
   width: 100%;
   max-width: 1120px;
@@ -62,8 +56,6 @@ body::after {
   position: relative;
   z-index: 2;
 }
-
-/* LOGO SIDE */
 
 .brand-section {
   display: flex;
@@ -97,21 +89,15 @@ body::after {
     box-shadow: 0 0 10px #3185ff22;
   }
   to {
-    box-shadow:
-      0 0 22px #3185ff55,
-      0 0 38px #7653ed33;
+    box-shadow: 0 0 22px #3185ff55, 0 0 38px #7653ed33;
   }
 }
-
-/* RIGHT SIDE */
 
 .activation-section {
   width: 100%;
   max-width: 510px;
   justify-self: center;
 }
-
-/* HEADING ABOVE CARD */
 
 .heading-area {
   text-align: center;
@@ -140,9 +126,7 @@ body::after {
 }
 
 @keyframes headingShine {
-  to {
-    background-position: 200% center;
-  }
+  to { background-position: 200% center; }
 }
 
 .heading-area p {
@@ -152,30 +136,20 @@ body::after {
   margin-top: 12px;
 }
 
-/* ACTIVATION CARD */
-
 .card {
   width: 100%;
   padding: 30px 27px;
   border: 1px solid #34496b;
   border-radius: 20px;
   background: linear-gradient(145deg,#17233cef,#10182bed);
-  box-shadow:
-    0 22px 65px #000b,
-    0 0 30px #347aff16;
+  box-shadow: 0 22px 65px #000b, 0 0 30px #347aff16;
   backdrop-filter: blur(12px);
   animation: cardAppear .7s ease both;
 }
 
 @keyframes cardAppear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .progress {
@@ -264,9 +238,7 @@ button:hover {
   filter: brightness(1.13);
 }
 
-button:active {
-  transform: scale(.98);
-}
+button:active { transform: scale(.98); }
 
 button:disabled {
   opacity: .55;
@@ -296,9 +268,7 @@ button:disabled {
   text-align: center;
 }
 
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 .success-icon {
   width: 65px;
@@ -316,14 +286,8 @@ button:disabled {
 }
 
 @keyframes successPop {
-  from {
-    transform: scale(.2);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  from { transform: scale(.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }
 
 .dashboard-button {
@@ -345,12 +309,8 @@ button:disabled {
   box-shadow: 0 8px 22px #438cff55;
 }
 
-/* MOBILE */
-
 @media (max-width: 760px) {
-  body {
-    padding: 20px 14px;
-  }
+  body { padding: 20px 14px; }
 
   .main-layout {
     grid-template-columns: 1fr;
@@ -358,76 +318,40 @@ button:disabled {
     max-width: 490px;
   }
 
-  .brand-section {
-    min-height: auto;
-  }
-
-  .logo-frame {
-    padding: 8px;
-  }
+  .brand-section { min-height: auto; }
+  .logo-frame { padding: 8px; }
 
   .logo {
     max-width: min(100%,230px);
     max-height: 110px;
   }
 
-  .heading-area {
-    margin-bottom: 17px;
-  }
-
-  .heading-area h1 {
-    font-size: 25px;
-  }
-
-  .heading-area h2 {
-    font-size: 20px;
-  }
-
-  .card {
-    padding: 23px 19px;
-  }
-
-  .footer {
-    margin-top: 13px;
-  }
+  .heading-area { margin-bottom: 17px; }
+  .heading-area h1 { font-size: 25px; }
+  .heading-area h2 { font-size: 20px; }
+  .card { padding: 23px 19px; }
+  .footer { margin-top: 13px; }
 }
 
 @media (max-width: 380px) {
-  .heading-area h1 {
-    font-size: 22px;
-  }
-
-  .heading-area h2 {
-    font-size: 18px;
-  }
-
-  .card {
-    padding: 20px 16px;
-  }
+  .heading-area h1 { font-size: 22px; }
+  .heading-area h2 { font-size: 18px; }
+  .card { padding: 20px 16px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- LIVE MARKET CHART -->
 <canvas id="marketChart"></canvas>
 
 <div class="main-layout">
 
-  <!-- LEFT: LOGO ONLY -->
-
   <section class="brand-section">
     <div class="logo-frame">
-      <img
-        src="quotex-pro.png"
-        class="logo"
-        alt="QUOTEX PRO"
-      >
+      <img src="quotex-pro.png" class="logo" alt="QUOTEX PRO">
     </div>
   </section>
-
-  <!-- RIGHT: HEADING AND ACTIVATION -->
 
   <section class="activation-section">
 
@@ -459,12 +383,9 @@ button:disabled {
 
       <div id="emailSection">
         <label for="email">Quotex Email Address</label>
-        <input
-          type="email"
-          id="email"
+        <input type="email" id="email"
           placeholder="Enter your Quotex email"
-          autocomplete="email"
-        >
+          autocomplete="email">
         <button id="sendButton" onclick="sendOTP()">
           Send Verification Code
         </button>
@@ -472,21 +393,17 @@ button:disabled {
 
       <div id="otpSection" class="hidden">
         <label for="otp">Verification Code</label>
-        <input
-          type="text"
-          id="otp"
+        <input type="text" id="otp"
           placeholder="Enter 6-digit code"
           inputmode="numeric"
           maxlength="6"
-          autocomplete="one-time-code"
-        >
+          autocomplete="one-time-code">
         <button id="verifyButton" onclick="verifyOTP()">
           Verify Email
         </button>
       </div>
 
       <div id="keySection" class="hidden">
-
         <div class="success-icon">✓</div>
 
         <p style="text-align:center;color:#70e9a7;font-size:13px;margin-bottom:18px;">
@@ -494,21 +411,15 @@ button:disabled {
         </p>
 
         <label for="activationKey">Activation License Key</label>
-
-        <input
-          type="text"
-          id="activationKey"
-          placeholder="Enter your activation license key"
-        >
+        <input type="text" id="activationKey"
+          placeholder="Enter your activation license key">
 
         <button id="activateButton" onclick="activateKey()">
           Activate License
         </button>
-
       </div>
 
       <div id="dashboardSection" class="hidden">
-
         <div class="success-icon">✓</div>
 
         <h3 style="text-align:center;">
@@ -524,7 +435,6 @@ button:disabled {
         <p style="color:#8d9bb5;font-size:11px;text-align:center;margin-top:16px;">
           Your dashboard destinations will appear here once configured.
         </p>
-
       </div>
 
       <p id="msg"></p>
@@ -540,8 +450,10 @@ button:disabled {
     </div>
 
   </section>
-
 </div>
+
+<!-- SUPABASE LIBRARY: YE LINE ZAROORI HAI -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 /* ==================================
@@ -555,7 +467,6 @@ button:disabled {
   let width = 0;
   let height = 0;
   let candles = [];
-  let lastTime = 0;
   let lastPrice = 50;
   let candleStart = 0;
   let currentOpen = 50;
@@ -582,7 +493,6 @@ button:disabled {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const count = Math.ceil(width / 17) + 8;
-
     candles = [];
     let price = 50;
 
@@ -591,8 +501,8 @@ button:disabled {
       const close = open + random(-5, 5);
 
       candles.push({
-        open: open,
-        close: close,
+        open,
+        close,
         high: Math.max(open, close) + random(2, 7),
         low: Math.min(open, close) - random(2, 7)
       });
@@ -610,9 +520,7 @@ button:disabled {
   }
 
   function updateMarket(time) {
-    const elapsed = time - candleStart;
-
-    if (elapsed > currentDuration) {
+    if (time - candleStart > currentDuration) {
       candles.push({
         open: currentOpen,
         close: currentClose,
@@ -634,11 +542,7 @@ button:disabled {
       currentDuration = random(650, 1200);
     }
 
-    /* LIVE PRICE MOVEMENT */
-
-    const movement = random(-0.65, 0.65);
-    currentClose += movement;
-
+    currentClose += random(-0.65, 0.65);
     currentHigh = Math.max(currentHigh, currentClose);
     currentLow = Math.min(currentLow, currentClose);
   }
@@ -657,27 +561,15 @@ button:disabled {
 
     ctx.strokeStyle = color;
     ctx.lineWidth = 2;
-
-    /* CANDLE WICK */
-
     ctx.beginPath();
     ctx.moveTo(x + widthSize / 2, highY);
     ctx.lineTo(x + widthSize / 2, lowY);
     ctx.stroke();
 
-    /* CANDLE BODY */
-
     ctx.fillStyle = color;
     ctx.shadowColor = color;
     ctx.shadowBlur = 5;
-
-    ctx.fillRect(
-      x,
-      bodyTop,
-      widthSize,
-      bodyHeight
-    );
-
+    ctx.fillRect(x, bodyTop, widthSize, bodyHeight);
     ctx.shadowBlur = 0;
   }
 
@@ -707,30 +599,19 @@ button:disabled {
     lastFrame = time;
 
     updateMarket(time);
-
     ctx.clearRect(0, 0, width, height);
-
     ctx.save();
     ctx.globalAlpha = 0.72;
 
     drawGrid();
 
-    const minPrice = Math.min(
-      ...candles.map(c => c.low),
-      currentLow
-    );
-
-    const maxPrice = Math.max(
-      ...candles.map(c => c.high),
-      currentHigh
-    );
-
+    const minPrice = Math.min(...candles.map(c => c.low), currentLow);
+    const maxPrice = Math.max(...candles.map(c => c.high), currentHigh);
     const priceRange = Math.max(40, maxPrice - minPrice + 25);
     const scale = height / priceRange;
 
     const offset = Math.min(
-      (time - candleStart) / currentDuration,
-      1
+      (time - candleStart) / currentDuration, 1
     ) * 17;
 
     const candleWidth = 9;
@@ -738,16 +619,8 @@ button:disabled {
 
     candles.forEach((candle, i) => {
       const x = i * (candleWidth + gap) - offset;
-
-      drawCandle(
-        x,
-        candle,
-        scale,
-        candleWidth
-      );
+      drawCandle(x, candle, scale, candleWidth);
     });
-
-    /* CURRENT FORMING CANDLE */
 
     drawCandle(
       candles.length * (candleWidth + gap) - offset,
@@ -765,7 +638,6 @@ button:disabled {
   }
 
   window.addEventListener("resize", resize);
-
   resize();
   requestAnimationFrame(render);
 })();
@@ -780,7 +652,13 @@ const SUPABASE_URL =
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
 
-const client = window.supabase.createClient(
+if (!window.supabase || !window.supabase.createClient) {
+  document.getElementById("msg").innerText =
+    "Supabase library could not load. Please refresh the page.";
+  throw new Error("Supabase library not loaded.");
+}
+
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
@@ -790,10 +668,7 @@ let verifiedSession = null;
 function message(text, color) {
   const msg = document.getElementById("msg");
   msg.innerText = text;
-
-  if (color) {
-    msg.style.color = color;
-  }
+  msg.style.color = color || "#ffcc80";
 }
 
 function setStep(number) {
@@ -803,8 +678,7 @@ function setStep(number) {
     3: "3RD STEP / 03"
   };
 
-  document.getElementById("stepLabel").innerText =
-    labels[number];
+  document.getElementById("stepLabel").innerText = labels[number];
 
   for (let i = 1; i <= 3; i++) {
     document.getElementById("bar" + i)
@@ -815,11 +689,8 @@ function setStep(number) {
 /* SEND OTP */
 
 async function sendOTP() {
-  const email =
-    document.getElementById("email").value.trim();
-
-  const button =
-    document.getElementById("sendButton");
+  const email = document.getElementById("email").value.trim();
+  const button = document.getElementById("sendButton");
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     message("Please enter a valid email address.");
@@ -830,7 +701,7 @@ async function sendOTP() {
   message("Sending verification code...");
 
   try {
-    const { error } = await client.auth.signInWithOtp({
+    const { error } = await supabaseClient.auth.signInWithOtp({
       email: email,
       options: {
         emailRedirectTo:
@@ -840,11 +711,8 @@ async function sendOTP() {
 
     if (error) throw error;
 
-    document.getElementById("emailSection")
-      .classList.add("hidden");
-
-    document.getElementById("otpSection")
-      .classList.remove("hidden");
+    document.getElementById("emailSection").classList.add("hidden");
+    document.getElementById("otpSection").classList.remove("hidden");
 
     document.getElementById("heading").innerText =
       "Verify Your Quotex Email";
@@ -867,17 +735,12 @@ async function sendOTP() {
 /* VERIFY EMAIL */
 
 async function verifyOTP() {
-  const email =
-    document.getElementById("email").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const token = document.getElementById("otp").value.trim();
+  const button = document.getElementById("verifyButton");
 
-  const token =
-    document.getElementById("otp").value.trim();
-
-  const button =
-    document.getElementById("verifyButton");
-
-  if (!token) {
-    message("Please enter the verification code.");
+  if (!/^\d{6}$/.test(token)) {
+    message("Please enter the 6-digit verification code.");
     return;
   }
 
@@ -885,7 +748,7 @@ async function verifyOTP() {
   message("Verifying your email...");
 
   try {
-    const { data, error } = await client.auth.verifyOtp({
+    const { data, error } = await supabaseClient.auth.verifyOtp({
       email: email,
       token: token,
       type: "email"
@@ -901,11 +764,8 @@ async function verifyOTP() {
       );
     }
 
-    document.getElementById("otpSection")
-      .classList.add("hidden");
-
-    document.getElementById("keySection")
-      .classList.remove("hidden");
+    document.getElementById("otpSection").classList.add("hidden");
+    document.getElementById("keySection").classList.remove("hidden");
 
     document.getElementById("heading").innerText =
       "Enter Your Activation License Key";
@@ -926,11 +786,8 @@ async function verifyOTP() {
 /* ACTIVATE LICENSE */
 
 async function activateKey() {
-  const key =
-    document.getElementById("activationKey").value.trim();
-
-  const button =
-    document.getElementById("activateButton");
+  const key = document.getElementById("activationKey").value.trim();
+  const button = document.getElementById("activateButton");
 
   if (!key) {
     message("Please enter your activation license key.");
@@ -946,16 +803,16 @@ async function activateKey() {
   message("Checking your activation key...");
 
   try {
-    let deviceId =
-      localStorage.getItem("activation_device_id");
+    let deviceId = localStorage.getItem("activation_device_id");
 
     if (!deviceId) {
+      if (!crypto.randomUUID) {
+        throw new Error("Your browser does not support device verification.");
+      }
+
       deviceId = crypto.randomUUID();
 
-      localStorage.setItem(
-        "activation_device_id",
-        deviceId
-      );
+      localStorage.setItem("activation_device_id", deviceId);
     }
 
     const response = await fetch(
@@ -965,8 +822,7 @@ async function activateKey() {
         headers: {
           "Content-Type": "application/json",
           "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Authorization":
-            "Bearer " + verifiedSession.access_token
+          "Authorization": "Bearer " + verifiedSession.access_token
         },
         body: JSON.stringify({
           activation_key: key,
@@ -978,16 +834,11 @@ async function activateKey() {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(
-        result.error || "Activation failed."
-      );
+      throw new Error(result.error || "Activation failed.");
     }
 
-    document.getElementById("keySection")
-      .classList.add("hidden");
-
-    document.getElementById("dashboardSection")
-      .classList.remove("hidden");
+    document.getElementById("keySection").classList.add("hidden");
+    document.getElementById("dashboardSection").classList.remove("hidden");
 
     document.getElementById("heading").innerText =
       "Your AI Agent Bot Dashboard";
