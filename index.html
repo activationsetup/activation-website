@@ -33,17 +33,12 @@ body {
 }
 
 .logo {
-  width: 66px;
-  height: 66px;
+  display: block;
+  width: 220px;
+  max-width: 85%;
+  height: auto;
   margin: 0 auto 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 20px;
-  font-size: 30px;
-  font-weight: bold;
-  background: linear-gradient(135deg, #2878ff, #8755ef);
-  box-shadow: 0 8px 35px #2878ff55;
+  object-fit: contain;
 }
 
 h1 {
@@ -157,7 +152,11 @@ button:hover {
 
 <div class="container">
 
-  <div class="logo">A</div>
+  <img
+    src="quotex-pro.png"
+    class="logo"
+    alt="QUOTEX PRO Logo"
+  >
 
   <h1>ACTIVATION SETUP</h1>
 
@@ -211,7 +210,8 @@ function sendOTP() {
     return;
   }
 
-  msg.innerText = "Email verification setup is coming soon. Please check back later.";
+  msg.innerText =
+    "Email verification setup is coming soon. Please check back later.";
 }
 </script>
 
