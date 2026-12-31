@@ -23,6 +23,7 @@ body {
   justify-content: center;
   padding: 30px;
   position: relative;
+  isolation: isolate;
 }
 
 #marketChart {
@@ -30,20 +31,20 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
-  opacity: .42;
+  opacity: .75;
 }
 
 body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at center, transparent 15%, #070b1466 100%),
-    linear-gradient(90deg,#070b1433,#070b1455);
+    radial-gradient(ellipse at center, transparent 25%, #070b1433 100%),
+    linear-gradient(90deg,#070b1422,#070b1433);
 }
 
 .main-layout {
@@ -85,9 +86,7 @@ body::after {
 }
 
 @keyframes logoGlow {
-  from {
-    box-shadow: 0 0 10px #3185ff22;
-  }
+  from { box-shadow: 0 0 10px #3185ff22; }
   to {
     box-shadow: 0 0 22px #3185ff55, 0 0 38px #7653ed33;
   }
@@ -141,7 +140,7 @@ body::after {
   padding: 30px 27px;
   border: 1px solid #34496b;
   border-radius: 20px;
-  background: linear-gradient(145deg,#17233cef,#10182bed);
+  background: linear-gradient(145deg,#17233ce8,#10182be8);
   box-shadow: 0 22px 65px #000b, 0 0 30px #347aff16;
   backdrop-filter: blur(12px);
   animation: cardAppear .7s ease both;
@@ -452,13 +451,13 @@ button:disabled {
   </section>
 </div>
 
-<!-- SUPABASE LIBRARY: YE LINE ZAROORI HAI -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* ==================================
-   LIVE TRADING CANDLE ENGINE
-================================== */
+/* =========================================
+   PROFESSIONAL SIMULATED FUTURES CHART
+   Fixed center position - continuous motion
+========================================= */
 
 (function() {
   const canvas = document.getElementById("marketChart");
@@ -466,178 +465,378 @@ button:disabled {
 
   let width = 0;
   let height = 0;
+  let dpr = 1;
+
   let candles = [];
-  let lastPrice = 50;
-  let candleStart = 0;
-  let currentOpen = 50;
-  let currentClose = 50;
-  let currentHigh = 50;
-  let currentLow = 50;
-  let currentDuration = 850;
   let lastFrame = 0;
+  let lastTick = 0;
+  let candleStart = 0;
+
+  const candleWidth = 9;
+  const candleGap = 5;
+  const spacing = candleWidth + candleGap;
+
+  const candleDuration = 1400;
+  const marketMin = 15;
+  const marketMax = 85;
+
+  let price = 50;
+  let open = 50;
+  let close = 50;
+  let high = 50;
+  let low = 50;
+
+  let momentum = 0;
+  let marketTrend = 0;
+  let trendChangeAt = 0;
+  let candleProgress = 0;
 
   function random(min, max) {
     return Math.random() * (max - min) + min;
   }
 
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function chartArea() {
+    const chartHeight = height * 0.60;
+    const top = (height - chartHeight) / 2;
+    return { top, chartHeight };
+  }
+
+  function priceY(value) {
+    const area = chartArea();
+    const safePrice = clamp(value, 10, 90);
+
+    return area.top +
+      ((90 - safePrice) / 80) * area.chartHeight;
+  }
+
+  function makeHistoricalCandle(previousPrice) {
+    const direction = random(-1, 1);
+    const candleOpen = previousPrice;
+    const candleClose = clamp(
+      candleOpen + direction * random(1.5, 7),
+      marketMin,
+      marketMax
+    );
+
+    return {
+      open: candleOpen,
+      close: candleClose,
+      high: Math.min(
+        marketMax,
+        Math.max(candleOpen, candleClose) + random(1, 4)
+      ),
+      low: Math.max(
+        marketMin,
+        Math.min(candleOpen, candleClose) - random(1, 4)
+      )
+    };
+  }
+
+  function startNewCandle(time) {
+    open = price;
+    close = price;
+    high = price;
+    low = price;
+
+    candleStart = time;
+    candleProgress = 0;
+  }
+
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
     width = window.innerWidth;
     height = window.innerHeight;
 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
+
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.ceil(width / 17) + 8;
     candles = [];
-    let price = 50;
+
+    let historicalPrice = 50;
+    const count = Math.ceil(width / spacing) + 3;
 
     for (let i = 0; i < count; i++) {
-      const open = price;
-      const close = open + random(-5, 5);
-
-      candles.push({
-        open,
-        close,
-        high: Math.max(open, close) + random(2, 7),
-        low: Math.min(open, close) - random(2, 7)
-      });
-
-      price = close;
+      const candle = makeHistoricalCandle(historicalPrice);
+      candles.push(candle);
+      historicalPrice = candle.close;
     }
 
-    lastPrice = price;
-    currentOpen = price;
-    currentClose = price;
-    currentHigh = price;
-    currentLow = price;
-    candleStart = performance.now();
-    currentDuration = random(650, 1200);
+    price = clamp(historicalPrice, marketMin, marketMax);
+
+    momentum = 0;
+    marketTrend = 0;
+    trendChangeAt = performance.now() + random(3000, 7000);
+
+    startNewCandle(performance.now());
   }
 
   function updateMarket(time) {
-    if (time - candleStart > currentDuration) {
+    if (time - lastTick < 65) return;
+
+    const elapsed = lastTick ? Math.min((time - lastTick) / 65, 3) : 1;
+    lastTick = time;
+
+    if (time > trendChangeAt) {
+      marketTrend = random(-1, 1);
+
+      if (Math.abs(marketTrend) < 0.3) {
+        marketTrend = 0;
+      }
+
+      trendChangeAt = time + random(3500, 8000);
+    }
+
+    const center = 50;
+    const meanReversion = (center - price) * 0.012;
+
+    const movement =
+      random(-0.95, 0.95) * elapsed +
+      marketTrend * 0.55 * elapsed +
+      momentum * 0.28 +
+      meanReversion;
+
+    momentum = clamp(
+      momentum * 0.68 + movement * 0.30,
+      -1.6,
+      1.6
+    );
+
+    price = clamp(
+      price + movement,
+      marketMin,
+      marketMax
+    );
+
+    close = price;
+
+    const wick = random(0.15, 0.85);
+
+    high = clamp(
+      Math.max(high, close + wick),
+      marketMin,
+      marketMax
+    );
+
+    low = clamp(
+      Math.min(low, close - wick),
+      marketMin,
+      marketMax
+    );
+
+    candleProgress = clamp(
+      (time - candleStart) / candleDuration,
+      0,
+      1
+    );
+
+    if (time - candleStart >= candleDuration) {
       candles.push({
-        open: currentOpen,
-        close: currentClose,
-        high: currentHigh,
-        low: currentLow
+        open: open,
+        close: close,
+        high: high,
+        low: low
       });
 
-      if (candles.length > Math.ceil(width / 17) + 8) {
+      const maxCount = Math.ceil(width / spacing) + 4;
+
+      if (candles.length > maxCount) {
         candles.shift();
       }
 
-      lastPrice = currentClose;
-      currentOpen = lastPrice;
-      currentClose = lastPrice;
-      currentHigh = lastPrice;
-      currentLow = lastPrice;
-
-      candleStart = time;
-      currentDuration = random(650, 1200);
+      startNewCandle(time);
     }
-
-    currentClose += random(-0.65, 0.65);
-    currentHigh = Math.max(currentHigh, currentClose);
-    currentLow = Math.min(currentLow, currentClose);
-  }
-
-  function drawCandle(x, candle, scale, widthSize) {
-    const green = candle.close >= candle.open;
-    const color = green ? "#00e6a0" : "#ff4969";
-
-    const highY = height - candle.high * scale;
-    const lowY = height - candle.low * scale;
-    const openY = height - candle.open * scale;
-    const closeY = height - candle.close * scale;
-
-    const bodyTop = Math.min(openY, closeY);
-    const bodyHeight = Math.max(3, Math.abs(openY - closeY));
-
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x + widthSize / 2, highY);
-    ctx.lineTo(x + widthSize / 2, lowY);
-    ctx.stroke();
-
-    ctx.fillStyle = color;
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 5;
-    ctx.fillRect(x, bodyTop, widthSize, bodyHeight);
-    ctx.shadowBlur = 0;
   }
 
   function drawGrid() {
-    ctx.strokeStyle = "#66809d18";
+    const area = chartArea();
+
+    ctx.save();
+
+    ctx.strokeStyle = "rgba(112,145,190,0.12)";
     ctx.lineWidth = 1;
 
-    for (let y = 0; y < height; y += 55) {
+    const horizontalGap = 55;
+    const verticalGap = 65;
+
+    for (
+      let y = area.top;
+      y <= area.top + area.chartHeight;
+      y += horizontalGap
+    ) {
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(width, y);
       ctx.stroke();
     }
 
-    for (let x = 0; x < width; x += 65) {
+    for (let x = 0; x < width; x += verticalGap) {
       ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
+      ctx.moveTo(x, area.top);
+      ctx.lineTo(x, area.top + area.chartHeight);
       ctx.stroke();
     }
+
+    ctx.restore();
+  }
+
+  function drawCandle(x, candle, alpha) {
+    const green = candle.close >= candle.open;
+
+    const color = green ? "#00e6a0" : "#ff4969";
+
+    const centerX = x + candleWidth / 2;
+
+    const highY = priceY(candle.high);
+    const lowY = priceY(candle.low);
+    const openY = priceY(candle.open);
+    const closeY = priceY(candle.close);
+
+    const bodyTop = Math.min(openY, closeY);
+    const bodyHeight = Math.max(
+      3,
+      Math.abs(openY - closeY)
+    );
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    /* Candle wick */
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+
+    ctx.beginPath();
+    ctx.moveTo(centerX, highY);
+    ctx.lineTo(centerX, lowY);
+    ctx.stroke();
+
+    /* Candle body */
+
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 8;
+
+    ctx.fillRect(
+      x,
+      bodyTop,
+      candleWidth,
+      bodyHeight
+    );
+
+    ctx.shadowBlur = 0;
+
+    ctx.restore();
+  }
+
+  function drawCurrentCandle(time) {
+    const elapsed = clamp(
+      (time - candleStart) / candleDuration,
+      0,
+      1
+    );
+
+    /*
+      Current candle moves smoothly
+      from right side toward its final position.
+    */
+
+    const x = width - spacing - elapsed * spacing;
+
+    drawCandle(
+      x,
+      {
+        open: open,
+        close: close,
+        high: high,
+        low: low
+      },
+      1
+    );
+  }
+
+  function drawHistoricalCandles(time) {
+    const elapsed = clamp(
+      (time - candleStart) / candleDuration,
+      0,
+      1
+    );
+
+    const offset = elapsed * spacing;
+
+    candles.forEach(function(candle, index) {
+      const distanceFromRight = candles.length - index;
+
+      const x =
+        width -
+        spacing * (distanceFromRight + 1) -
+        offset;
+
+      if (x > -spacing && x < width) {
+        const alpha = x > width * 0.72 ? 0.95 : 0.78;
+        drawCandle(x, candle, alpha);
+      }
+    });
+  }
+
+  function drawPriceGuide() {
+    const y = priceY(price);
+
+    ctx.save();
+
+    ctx.setLineDash([4, 5]);
+    ctx.strokeStyle = "rgba(0,230,160,0.38)";
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#00e6a0";
+    ctx.beginPath();
+    ctx.arc(width - 4, y, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
   }
 
   function render(time) {
     requestAnimationFrame(render);
 
-    if (time - lastFrame < 25) return;
+    if (time - lastFrame < 16) return;
     lastFrame = time;
 
     updateMarket(time);
+
     ctx.clearRect(0, 0, width, height);
-    ctx.save();
-    ctx.globalAlpha = 0.72;
 
     drawGrid();
-
-    const minPrice = Math.min(...candles.map(c => c.low), currentLow);
-    const maxPrice = Math.max(...candles.map(c => c.high), currentHigh);
-    const priceRange = Math.max(40, maxPrice - minPrice + 25);
-    const scale = height / priceRange;
-
-    const offset = Math.min(
-      (time - candleStart) / currentDuration, 1
-    ) * 17;
-
-    const candleWidth = 9;
-    const gap = 8;
-
-    candles.forEach((candle, i) => {
-      const x = i * (candleWidth + gap) - offset;
-      drawCandle(x, candle, scale, candleWidth);
-    });
-
-    drawCandle(
-      candles.length * (candleWidth + gap) - offset,
-      {
-        open: currentOpen,
-        close: currentClose,
-        high: currentHigh,
-        low: currentLow
-      },
-      scale,
-      candleWidth
-    );
-
-    ctx.restore();
+    drawHistoricalCandles(time);
+    drawCurrentCandle(time);
+    drawPriceGuide();
   }
 
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) {
+      lastFrame = 0;
+      lastTick = 0;
+    }
+  });
+
   window.addEventListener("resize", resize);
+
   resize();
   requestAnimationFrame(render);
 })();
@@ -655,6 +854,7 @@ const SUPABASE_PUBLISHABLE_KEY =
 if (!window.supabase || !window.supabase.createClient) {
   document.getElementById("msg").innerText =
     "Supabase library could not load. Please refresh the page.";
+
   throw new Error("Supabase library not loaded.");
 }
 
