@@ -3,89 +3,384 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Activation Setup</title>
+<title>AI Agent Bot Activation Setup</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-font-family:Arial,sans-serif;min-height:100vh;
-display:flex;align-items:center;justify-content:center;
-padding:20px;color:white;
-background:radial-gradient(circle at 15% 15%,#172c62,transparent 38%),
-radial-gradient(circle at 85% 85%,#321b59,transparent 35%),#080d1b
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-.container{width:100%;max-width:460px;text-align:center}
-.logo{display:block;width:220px;max-width:85%;height:auto;margin:0 auto 22px}
-h1{font-size:28px;letter-spacing:1px;margin-bottom:12px}
-.subtitle{color:#a5b0c8;font-size:15px;line-height:1.6;margin-bottom:30px}
-.card{
-padding:32px 26px;border:1px solid #293654;border-radius:20px;
-background:linear-gradient(145deg,#151e33,#101729);
-box-shadow:0 20px 60px #0008;text-align:left
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  color: white;
+  background: #070c1a;
+  overflow-x: hidden;
+  position: relative;
 }
-.step{color:#75aaff;font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}
-h2{font-size:21px;margin-bottom:10px}
-.description{color:#a5b0c8;font-size:14px;line-height:1.6;margin-bottom:24px}
-label{display:block;font-size:13px;color:#dce5f8;margin-bottom:9px}
-input{
-width:100%;padding:15px;border-radius:10px;border:1px solid #354461;
-background:#0b1222;color:white;font-size:15px;outline:none;margin-bottom:16px
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .24;
+  z-index: -1;
+  animation: lights 9s ease-in-out infinite alternate;
 }
-input:focus{border-color:#438cff}
-button{
-width:100%;padding:15px;margin-top:4px;border:0;border-radius:10px;
-color:white;font-size:16px;font-weight:bold;cursor:pointer;
-background:linear-gradient(100deg,#2878ff,#7653ed)
+
+body::before {
+  background: #176bff;
+  top: -160px;
+  left: -120px;
 }
-button:disabled{opacity:.55;cursor:wait}
-#msg{margin-top:16px;font-size:13px;color:#ffcc80;line-height:1.5;text-align:center}
-.security{margin-top:22px;color:#8492ad;font-size:12px;text-align:center}
-.footer{margin-top:25px;color:#65728d;font-size:12px}
-.hidden{display:none}
+
+body::after {
+  background: #8b35ff;
+  bottom: -180px;
+  right: -120px;
+  animation-delay: -4s;
+}
+
+@keyframes lights {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(100px,70px) scale(1.3); }
+}
+
+.container {
+  width: 100%;
+  max-width: 490px;
+  text-align: center;
+  position: relative;
+}
+
+.logo-wrap {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.logo {
+  display: block;
+  width: 155px;
+  max-width: 65vw;
+  height: auto;
+  filter: drop-shadow(0 0 12px #448aff55);
+  animation: logoGlow 3s ease-in-out infinite alternate;
+}
+
+.logo-wrap::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff88,
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: shine 4s infinite;
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  35%,100% { left: 160%; }
+}
+
+@keyframes logoGlow {
+  from { filter: drop-shadow(0 0 5px #438cff55); }
+  to { filter: drop-shadow(0 0 18px #438cffaa); }
+}
+
+h1 {
+  font-size: clamp(21px, 5vw, 27px);
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+  background: linear-gradient(90deg,#fff,#8ebaff,#d4b2ff,#fff);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: textShine 5s linear infinite;
+}
+
+@keyframes textShine {
+  to { background-position: 200% center; }
+}
+
+.subtitle {
+  color: #9baac7;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+
+.card {
+  padding: 27px 25px;
+  border: 1px solid #33466b;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#17233cdd,#10182bdd);
+  box-shadow: 0 20px 65px #0009, 0 0 30px #347aff12;
+  text-align: left;
+  backdrop-filter: blur(16px);
+  animation: cardAppear .7s ease both;
+}
+
+@keyframes cardAppear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.progress {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 23px;
+}
+
+.progress span {
+  height: 4px;
+  flex: 1;
+  border-radius: 10px;
+  background: #34415b;
+  transition: .4s;
+}
+
+.progress span.active {
+  background: linear-gradient(90deg,#348aff,#a06aff);
+  box-shadow: 0 0 10px #568bff99;
+}
+
+.step {
+  color: #83b4ff;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.description {
+  color: #a5b3ce;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 23px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #dce7fa;
+  margin-bottom: 9px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #354a6e;
+  background: #0a1223;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 15px;
+  transition: .3s;
+}
+
+input:focus {
+  border-color: #5797ff;
+  box-shadow: 0 0 0 3px #438cff20;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(100deg,#2878ff,#7653ed);
+  box-shadow: 0 7px 20px #367aff35;
+  transition: transform .25s, box-shadow .25s, filter .25s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 27px #558bff55;
+  filter: brightness(1.13);
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+  transform: none;
+}
+
+#msg {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #ffcc80;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.security {
+  margin-top: 20px;
+  color: #8492ad;
+  font-size: 11px;
+  text-align: center;
+}
+
+.footer {
+  margin-top: 19px;
+  color: #65728d;
+  font-size: 11px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: 2px solid #42e69a;
+  color: #42e69a;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  box-shadow: 0 0 25px #42e69a44;
+  animation: successPop .55s ease both;
+}
+
+@keyframes successPop {
+  from { transform: scale(.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.dashboard-button {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  background: linear-gradient(100deg,#2878ff,#7653ed);
+  transition: .25s;
+}
+
+.dashboard-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px #438cff55;
+}
+
+@media (max-width: 480px) {
+  body { padding: 12px; }
+  .logo { width: 125px; }
+  .card { padding: 22px 18px; }
+  .subtitle { margin-bottom: 17px; }
+}
 </style>
 </head>
 
 <body>
 <div class="container">
 
-<img src="quotex-pro.png" class="logo" alt="QUOTEX PRO">
+<div class="logo-wrap">
+  <img src="quotex-pro.png" class="logo" alt="QUOTEX PRO">
+</div>
 
-<h1>ACTIVATION SETUP</h1>
-<p class="subtitle">Secure access starts here.<br>Verify your email to continue.</p>
+<h1>AI AGENT BOT ACTIVATION SETUP</h1>
+<p class="subtitle">Secure access to your AI Agent Bot starts here.</p>
 
 <div class="card">
 
-<div class="step" id="stepLabel">STEP 01 / 03</div>
-<h2 id="heading">Email Verification</h2>
+<div class="progress">
+  <span id="bar1" class="active"></span>
+  <span id="bar2"></span>
+  <span id="bar3"></span>
+</div>
+
+<div class="step" id="stepLabel">1ST STEP / 03</div>
+
+<h2 id="heading">Verify Your Quotex Email</h2>
 
 <p class="description" id="description">
-Enter your registered email address. We will send you a verification code.
+Enter your registered Quotex email address. We will send you a verification code.
 </p>
 
 <div id="emailSection">
-<label for="email">Email Address</label>
-<input type="email" id="email" placeholder="Enter your email" autocomplete="email">
-<button id="sendButton" onclick="sendOTP()">Send Verification Code</button>
+  <label for="email">Quotex Email Address</label>
+  <input type="email" id="email" placeholder="Enter your Quotex email" autocomplete="email">
+  <button id="sendButton" onclick="sendOTP()">Send Verification Code</button>
 </div>
 
 <div id="otpSection" class="hidden">
-<label for="otp">Verification Code</label>
-<input type="text" id="otp" placeholder="Enter email code" inputmode="numeric" autocomplete="one-time-code">
-<button id="verifyButton" onclick="verifyOTP()">Verify Email</button>
+  <label for="otp">Verification Code</label>
+  <input type="text" id="otp" placeholder="Enter 6-digit code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+  <button id="verifyButton" onclick="verifyOTP()">Verify Email</button>
 </div>
 
 <div id="keySection" class="hidden">
-<label for="activationKey">Activation Key</label>
-<input type="text" id="activationKey" placeholder="Enter your activation key">
-<button id="activateButton" onclick="activateKey()">Activate</button>
+  <div class="success-icon">✓</div>
+  <p style="text-align:center;color:#70e9a7;font-size:13px;margin-bottom:18px;">
+    Your Email Has Been Verified Successfully!
+  </p>
+  <label for="activationKey">Activation License Key</label>
+  <input type="text" id="activationKey" placeholder="Enter your activation license key">
+  <button id="activateButton" onclick="activateKey()">Activate License</button>
+</div>
+
+<div id="dashboardSection" class="hidden">
+  <div class="success-icon">✓</div>
+  <h2 style="text-align:center;">Activation Successful!</h2>
+  <p class="description" style="text-align:center;">
+    Your AI Agent Bot access has been activated successfully.
+  </p>
+  <div id="destinationButtons"></div>
+  <p style="color:#8d9bb5;font-size:11px;text-align:center;margin-top:16px;">
+    Your dashboard destinations will appear here once configured.
+  </p>
 </div>
 
 <p id="msg"></p>
 
-<div class="security">🔒 Your access is protected.</div>
+<div class="security">🔒 Your access is protected and secure.</div>
 </div>
 
-<div class="footer">© 2026 Activation Setup. All rights reserved.</div>
+<div class="footer">© 2026 AI Agent Bot Activation Setup. All rights reserved.</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -105,6 +400,15 @@ function message(text, color) {
   const msg = document.getElementById("msg");
   msg.innerText = text;
   if (color) msg.style.color = color;
+}
+
+function setStep(number) {
+  document.getElementById("stepLabel").innerText =
+    number + (number === 1 ? "ST" : number === 2 ? "ND" : "RD") + " STEP / 03";
+
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById("bar" + i).classList.toggle("active", i <= number);
+  }
 }
 
 async function sendOTP() {
@@ -131,8 +435,7 @@ async function sendOTP() {
 
     document.getElementById("emailSection").classList.add("hidden");
     document.getElementById("otpSection").classList.remove("hidden");
-    document.getElementById("stepLabel").innerText = "STEP 02 / 03";
-    document.getElementById("heading").innerText = "Verify Your Email";
+    document.getElementById("heading").innerText = "Verify Your Quotex Email";
     document.getElementById("description").innerText =
       "Enter the verification code sent to your email.";
     message("Verification code sent. Please check your inbox.", "#8ee6b0");
@@ -174,11 +477,13 @@ async function verifyOTP() {
 
     document.getElementById("otpSection").classList.add("hidden");
     document.getElementById("keySection").classList.remove("hidden");
-    document.getElementById("stepLabel").innerText = "STEP 03 / 03";
-    document.getElementById("heading").innerText = "Activation Key";
+    document.getElementById("heading").innerText =
+      "Enter Your Activation License Key";
     document.getElementById("description").innerText =
-      "Your email is verified. Enter your assigned activation key.";
-    message("Email verified successfully!", "#8ee6b0");
+      "Your email is verified. Enter your assigned activation license key.";
+
+    setStep(2);
+    message("", "#8ee6b0");
 
   } catch (error) {
     message(error.message);
@@ -192,7 +497,7 @@ async function activateKey() {
   const button = document.getElementById("activateButton");
 
   if (!key) {
-    message("Please enter your activation key.");
+    message("Please enter your activation license key.");
     return;
   }
 
@@ -234,7 +539,13 @@ async function activateKey() {
       throw new Error(result.error || "Activation failed.");
     }
 
-    message("Activation successful! Your key has been verified.", "#8ee6b0");
+    document.getElementById("keySection").classList.add("hidden");
+    document.getElementById("dashboardSection").classList.remove("hidden");
+    document.getElementById("heading").innerText = "Your AI Agent Bot Dashboard";
+    document.getElementById("description").innerText =
+      "Your activation is complete. Welcome!";
+    setStep(3);
+    message("Your license key has been verified successfully!", "#8ee6b0");
 
   } catch (error) {
     message(error.message);
