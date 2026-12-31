@@ -21,75 +21,33 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 35px;
+  padding: 30px;
   position: relative;
 }
 
-/* TRADING CHART BACKGROUND */
+/* LIVE TRADING CHART BACKGROUND */
 
-.trading-background {
+#marketChart {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
-  overflow: hidden;
   pointer-events: none;
-  opacity: .52;
-  background:
-    linear-gradient(#101a2a55 1px, transparent 1px),
-    linear-gradient(90deg,#101a2a55 1px, transparent 1px);
-  background-size: 55px 55px;
+  opacity: .42;
 }
 
-.candle-track {
-  position: absolute;
-  inset: -100px -30px;
-  display: flex;
-  justify-content: space-around;
-  align-items: stretch;
-  gap: 17px;
-  animation: chartMove 18s linear infinite;
-}
+/* DARK OVERLAY */
 
-@keyframes chartMove {
-  from { transform: translateY(0); }
-  to { transform: translateY(65px); }
-}
-
-.candle {
-  position: relative;
-  width: 13px;
-  height: var(--height);
-  top: var(--top);
-  flex-shrink: 0;
-  border-radius: 2px;
-  animation: candleMove var(--speed) ease-in-out infinite alternate;
-}
-
-.candle::before {
+body::after {
   content: "";
-  position: absolute;
-  width: 2px;
-  height: var(--wick);
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%,-50%);
-  background: inherit;
-  opacity: .8;
-}
-
-.candle.green {
-  background: #00d995;
-  box-shadow: 0 0 12px #00d99533;
-}
-
-.candle.red {
-  background: #ff4567;
-  box-shadow: 0 0 12px #ff456733;
-}
-
-@keyframes candleMove {
-  from { transform: translateY(-13px); }
-  to { transform: translateY(17px); }
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 15%, #070b1466 100%),
+    linear-gradient(90deg,#070b1433,#070b1455);
 }
 
 /* MAIN LAYOUT */
@@ -98,7 +56,7 @@ body {
   width: 100%;
   max-width: 1120px;
   display: grid;
-  grid-template-columns: minmax(250px, .85fr) minmax(380px, 1.15fr);
+  grid-template-columns: minmax(220px,.75fr) minmax(390px,1.25fr);
   align-items: center;
   gap: 65px;
   position: relative;
@@ -108,18 +66,20 @@ body {
 /* LOGO SIDE */
 
 .brand-section {
-  text-align: center;
-  padding: 25px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
 }
 
 .logo-frame {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
-  padding: 14px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
   border-radius: 18px;
-  animation: logoLight 3s ease-in-out infinite alternate;
+  animation: logoGlow 3s ease-in-out infinite alternate;
 }
 
 .logo {
@@ -127,38 +87,50 @@ body {
   width: auto;
   height: auto;
   max-width: 100%;
+  max-height: 280px;
   object-fit: contain;
   filter: none;
-  image-rendering: auto;
 }
 
-@keyframes logoLight {
+@keyframes logoGlow {
   from {
     box-shadow: 0 0 10px #3185ff22;
   }
   to {
-    box-shadow: 0 0 28px #3185ff66, 0 0 45px #7653ed22;
+    box-shadow:
+      0 0 22px #3185ff55,
+      0 0 38px #7653ed33;
   }
 }
 
-.brand-title {
-  margin-top: 25px;
-  line-height: 1.3;
+/* RIGHT SIDE */
+
+.activation-section {
+  width: 100%;
+  max-width: 510px;
+  justify-self: center;
 }
 
-.brand-title h1 {
-  font-size: clamp(28px, 4vw, 40px);
+/* HEADING ABOVE CARD */
+
+.heading-area {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.heading-area h1 {
+  font-size: clamp(25px,4vw,36px);
   font-weight: 800;
   letter-spacing: 2px;
-  color: #ffffff;
-  text-shadow: 0 0 18px #478dff44;
+  color: #fff;
+  text-shadow: 0 0 18px #478dff55;
+  margin-bottom: 7px;
 }
 
-.brand-title h2 {
-  font-size: clamp(21px, 3vw, 29px);
+.heading-area h2 {
+  font-size: clamp(20px,3vw,27px);
   font-weight: 700;
   letter-spacing: 3px;
-  margin-top: 7px;
   background: linear-gradient(90deg,#69aaff,#b18aff,#69aaff);
   background-size: 200% auto;
   color: transparent;
@@ -168,27 +140,23 @@ body {
 }
 
 @keyframes headingShine {
-  to { background-position: 200% center; }
+  to {
+    background-position: 200% center;
+  }
 }
 
-.brand-description {
-  color: #8e9db7;
+.heading-area p {
+  color: #9baac4;
   font-size: 13px;
-  line-height: 1.7;
-  margin-top: 18px;
+  line-height: 1.6;
+  margin-top: 12px;
 }
 
 /* ACTIVATION CARD */
 
-.activation-section {
-  width: 100%;
-  max-width: 490px;
-  justify-self: center;
-}
-
 .card {
   width: 100%;
-  padding: 32px 28px;
+  padding: 30px 27px;
   border: 1px solid #34496b;
   border-radius: 20px;
   background: linear-gradient(145deg,#17233cef,#10182bed);
@@ -348,8 +316,14 @@ button:disabled {
 }
 
 @keyframes successPop {
-  from { transform: scale(.2); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .dashboard-button {
@@ -371,52 +345,42 @@ button:disabled {
   box-shadow: 0 8px 22px #438cff55;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 760px) {
   body {
     padding: 20px 14px;
-    align-items: center;
   }
 
   .main-layout {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 15px;
     max-width: 490px;
   }
 
   .brand-section {
-    padding: 5px 5px 0;
+    min-height: auto;
   }
 
   .logo-frame {
-    padding: 9px;
+    padding: 8px;
   }
 
   .logo {
-    max-width: min(100%, 250px);
-    max-height: 125px;
+    max-width: min(100%,230px);
+    max-height: 110px;
   }
 
-  .brand-title {
-    margin-top: 9px;
+  .heading-area {
+    margin-bottom: 17px;
   }
 
-  .brand-title h1 {
-    font-size: 26px;
+  .heading-area h1 {
+    font-size: 25px;
   }
 
-  .brand-title h2 {
+  .heading-area h2 {
     font-size: 20px;
-    margin-top: 4px;
-  }
-
-  .brand-description {
-    display: none;
-  }
-
-  .activation-section {
-    max-width: 460px;
   }
 
   .card {
@@ -429,11 +393,11 @@ button:disabled {
 }
 
 @media (max-width: 380px) {
-  .brand-title h1 {
+  .heading-area h1 {
     font-size: 22px;
   }
 
-  .brand-title h2 {
+  .heading-area h2 {
     font-size: 18px;
   }
 
@@ -446,43 +410,14 @@ button:disabled {
 
 <body>
 
-<!-- ANIMATED TRADING CANDLES -->
-
-<div class="trading-background" aria-hidden="true">
-  <div class="candle-track">
-    <span class="candle green" style="--height:42px;--wick:78px;--top:12%;--speed:2.1s"></span>
-    <span class="candle red" style="--height:65px;--wick:105px;--top:28%;--speed:2.7s"></span>
-    <span class="candle green" style="--height:52px;--wick:92px;--top:18%;--speed:2.4s"></span>
-    <span class="candle red" style="--height:75px;--wick:120px;--top:40%;--speed:3s"></span>
-    <span class="candle green" style="--height:45px;--wick:80px;--top:15%;--speed:2.2s"></span>
-    <span class="candle red" style="--height:58px;--wick:100px;--top:52%;--speed:2.8s"></span>
-    <span class="candle green" style="--height:82px;--wick:125px;--top:22%;--speed:2.5s"></span>
-    <span class="candle red" style="--height:48px;--wick:90px;--top:36%;--speed:3.1s"></span>
-    <span class="candle green" style="--height:68px;--wick:110px;--top:60%;--speed:2.3s"></span>
-    <span class="candle red" style="--height:40px;--wick:75px;--top:25%;--speed:2.9s"></span>
-    <span class="candle green" style="--height:72px;--wick:115px;--top:45%;--speed:2.6s"></span>
-    <span class="candle red" style="--height:55px;--wick:95px;--top:10%;--speed:2.2s"></span>
-    <span class="candle green" style="--height:60px;--wick:100px;--top:55%;--speed:3s"></span>
-    <span class="candle red" style="--height:85px;--wick:130px;--top:30%;--speed:2.4s"></span>
-    <span class="candle green" style="--height:47px;--wick:85px;--top:20%;--speed:2.8s"></span>
-    <span class="candle red" style="--height:70px;--wick:115px;--top:48%;--speed:2.3s"></span>
-    <span class="candle green" style="--height:56px;--wick:95px;--top:14%;--speed:3.1s"></span>
-    <span class="candle red" style="--height:78px;--wick:120px;--top:58%;--speed:2.5s"></span>
-    <span class="candle green" style="--height:44px;--wick:80px;--top:32%;--speed:2.7s"></span>
-    <span class="candle red" style="--height:63px;--wick:105px;--top:18%;--speed:2.2s"></span>
-    <span class="candle green" style="--height:76px;--wick:120px;--top:42%;--speed:2.9s"></span>
-    <span class="candle red" style="--height:49px;--wick:88px;--top:24%;--speed:2.4s"></span>
-    <span class="candle green" style="--height:67px;--wick:110px;--top:52%;--speed:3s"></span>
-    <span class="candle red" style="--height:54px;--wick:95px;--top:35%;--speed:2.6s"></span>
-  </div>
-</div>
+<!-- LIVE MARKET CHART -->
+<canvas id="marketChart"></canvas>
 
 <div class="main-layout">
 
-  <!-- LEFT SIDE: LOGO AND BRAND -->
+  <!-- LEFT: LOGO ONLY -->
 
   <section class="brand-section">
-
     <div class="logo-frame">
       <img
         src="quotex-pro.png"
@@ -490,22 +425,20 @@ button:disabled {
         alt="QUOTEX PRO"
       >
     </div>
-
-    <div class="brand-title">
-      <h1>AI AGENT BOT</h1>
-      <h2>ACTIVATION SETUP</h2>
-    </div>
-
-    <p class="brand-description">
-      Secure access to your AI Agent Bot.<br>
-      Verify your email and activate your license.
-    </p>
-
   </section>
 
-  <!-- RIGHT SIDE: ACTIVATION FORM -->
+  <!-- RIGHT: HEADING AND ACTIVATION -->
 
   <section class="activation-section">
+
+    <div class="heading-area">
+      <h1>AI AGENT BOT</h1>
+      <h2>ACTIVATION SETUP</h2>
+      <p>
+        Secure access to your AI Agent Bot.<br>
+        Verify your email and activate your license.
+      </p>
+    </div>
 
     <div class="card">
 
@@ -610,9 +543,237 @@ button:disabled {
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
+/* ==================================
+   LIVE TRADING CANDLE ENGINE
+================================== */
+
+(function() {
+  const canvas = document.getElementById("marketChart");
+  const ctx = canvas.getContext("2d");
+
+  let width = 0;
+  let height = 0;
+  let candles = [];
+  let lastTime = 0;
+  let lastPrice = 50;
+  let candleStart = 0;
+  let currentOpen = 50;
+  let currentClose = 50;
+  let currentHigh = 50;
+  let currentLow = 50;
+  let currentDuration = 850;
+  let lastFrame = 0;
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.ceil(width / 17) + 8;
+
+    candles = [];
+    let price = 50;
+
+    for (let i = 0; i < count; i++) {
+      const open = price;
+      const close = open + random(-5, 5);
+
+      candles.push({
+        open: open,
+        close: close,
+        high: Math.max(open, close) + random(2, 7),
+        low: Math.min(open, close) - random(2, 7)
+      });
+
+      price = close;
+    }
+
+    lastPrice = price;
+    currentOpen = price;
+    currentClose = price;
+    currentHigh = price;
+    currentLow = price;
+    candleStart = performance.now();
+    currentDuration = random(650, 1200);
+  }
+
+  function updateMarket(time) {
+    const elapsed = time - candleStart;
+
+    if (elapsed > currentDuration) {
+      candles.push({
+        open: currentOpen,
+        close: currentClose,
+        high: currentHigh,
+        low: currentLow
+      });
+
+      if (candles.length > Math.ceil(width / 17) + 8) {
+        candles.shift();
+      }
+
+      lastPrice = currentClose;
+      currentOpen = lastPrice;
+      currentClose = lastPrice;
+      currentHigh = lastPrice;
+      currentLow = lastPrice;
+
+      candleStart = time;
+      currentDuration = random(650, 1200);
+    }
+
+    /* LIVE PRICE MOVEMENT */
+
+    const movement = random(-0.65, 0.65);
+    currentClose += movement;
+
+    currentHigh = Math.max(currentHigh, currentClose);
+    currentLow = Math.min(currentLow, currentClose);
+  }
+
+  function drawCandle(x, candle, scale, widthSize) {
+    const green = candle.close >= candle.open;
+    const color = green ? "#00e6a0" : "#ff4969";
+
+    const highY = height - candle.high * scale;
+    const lowY = height - candle.low * scale;
+    const openY = height - candle.open * scale;
+    const closeY = height - candle.close * scale;
+
+    const bodyTop = Math.min(openY, closeY);
+    const bodyHeight = Math.max(3, Math.abs(openY - closeY));
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+
+    /* CANDLE WICK */
+
+    ctx.beginPath();
+    ctx.moveTo(x + widthSize / 2, highY);
+    ctx.lineTo(x + widthSize / 2, lowY);
+    ctx.stroke();
+
+    /* CANDLE BODY */
+
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 5;
+
+    ctx.fillRect(
+      x,
+      bodyTop,
+      widthSize,
+      bodyHeight
+    );
+
+    ctx.shadowBlur = 0;
+  }
+
+  function drawGrid() {
+    ctx.strokeStyle = "#66809d18";
+    ctx.lineWidth = 1;
+
+    for (let y = 0; y < height; y += 55) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+    }
+
+    for (let x = 0; x < width; x += 65) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+      ctx.stroke();
+    }
+  }
+
+  function render(time) {
+    requestAnimationFrame(render);
+
+    if (time - lastFrame < 25) return;
+    lastFrame = time;
+
+    updateMarket(time);
+
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.save();
+    ctx.globalAlpha = 0.72;
+
+    drawGrid();
+
+    const minPrice = Math.min(
+      ...candles.map(c => c.low),
+      currentLow
+    );
+
+    const maxPrice = Math.max(
+      ...candles.map(c => c.high),
+      currentHigh
+    );
+
+    const priceRange = Math.max(40, maxPrice - minPrice + 25);
+    const scale = height / priceRange;
+
+    const offset = Math.min(
+      (time - candleStart) / currentDuration,
+      1
+    ) * 17;
+
+    const candleWidth = 9;
+    const gap = 8;
+
+    candles.forEach((candle, i) => {
+      const x = i * (candleWidth + gap) - offset;
+
+      drawCandle(
+        x,
+        candle,
+        scale,
+        candleWidth
+      );
+    });
+
+    /* CURRENT FORMING CANDLE */
+
+    drawCandle(
+      candles.length * (candleWidth + gap) - offset,
+      {
+        open: currentOpen,
+        close: currentClose,
+        high: currentHigh,
+        low: currentLow
+      },
+      scale,
+      candleWidth
+    );
+
+    ctx.restore();
+  }
+
+  window.addEventListener("resize", resize);
+
+  resize();
+  requestAnimationFrame(render);
+})();
+
+/* ==================================
+   SUPABASE CONNECTION
+================================== */
+
 const SUPABASE_URL =
   "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
 
@@ -629,7 +790,10 @@ let verifiedSession = null;
 function message(text, color) {
   const msg = document.getElementById("msg");
   msg.innerText = text;
-  if (color) msg.style.color = color;
+
+  if (color) {
+    msg.style.color = color;
+  }
 }
 
 function setStep(number) {
@@ -647,6 +811,8 @@ function setStep(number) {
       .classList.toggle("active", i <= number);
   }
 }
+
+/* SEND OTP */
 
 async function sendOTP() {
   const email =
@@ -697,6 +863,8 @@ async function sendOTP() {
     button.disabled = false;
   }
 }
+
+/* VERIFY EMAIL */
 
 async function verifyOTP() {
   const email =
@@ -754,6 +922,8 @@ async function verifyOTP() {
     button.disabled = false;
   }
 }
+
+/* ACTIVATE LICENSE */
 
 async function activateKey() {
   const key =
