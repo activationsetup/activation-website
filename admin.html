@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Bot - Admin Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080f1d;color:#eaf1ff;font-family:Arial,sans-serif;padding:25px}
+.container{max-width:1000px;margin:auto}
+h1{color:#55d6a3;margin-bottom:5px}
+.sub{color:#91a3bd;margin-bottom:25px}
+.card{background:#111d30;border:1px solid #263750;border-radius:14px;padding:22px;margin:18px 0}
+input{width:100%;padding:13px;margin:8px 0;background:#091426;border:1px solid #344963;border-radius:8px;color:white;font-size:15px}
+button{padding:12px 18px;border:0;border-radius:8px;background:#19b981;color:#06150f;font-weight:bold;cursor:pointer;margin:5px 3px}
+button.secondary{background:#344963;color:white}
+button.danger{background:#b83c4c;color:white}
+.hidden{display:none}
+.status{color:#55d6a3}
+.customer{border-top:1px solid #344963;padding:16px 0}
+small{color:#9aacc5}
+#message{white-space:pre-wrap;color:#55d6a3;margin:12px 0}
+.keybox{background:#071326;padding:15px;border:1px dashed #55d6a3;border-radius:8px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI AGENT BOT</h1>
+<div class="sub">ACTIVATION SETUP — ADMIN PANEL</div>
+
+<div id="loginBox" class="card">
+<h2>Admin Login</h2>
+<p>Enter your authorized admin email.</p>
+<input id="adminEmail" type="email" placeholder="Admin email">
+<button onclick="sendOTP()">Send OTP</button>
+<div id="otpArea" class="hidden">
+<input id="otp" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP">
+<button onclick="verifyOTP()">Verify OTP</button>
+</div>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="card">
+<h2>Create New Customer</h2>
+<input id="name" placeholder="Customer Name">
+<input id="email" type="email" placeholder="Customer Quotex Email">
+<input id="displayTitle" placeholder="Dashboard Button Title">
+<input id="displayUrl" type="url" placeholder="Dashboard Button URL (https://...)">
+<button onclick="createCustomer()">Generate Activation Key</button>
+<div id="newKey" class="hidden">
+<p class="status">Customer created successfully. Save this key now:</p>
+<div class="keybox" id="keyText"></div>
+<button onclick="copyKey()">Copy Activation Key</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Customers & Activation Keys</h2>
+<button class="secondary" onclick="loadCustomers()">Refresh List</button>
+<div id="customers">Loading...</div>
+</div>
+<button class="danger" onclick="logout()">Logout</button>
+</div>
+<div id="message"></div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
+const ADMIN_FUNCTION = SUPABASE_URL + "/functions/v1/admin-manage";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let generatedKey = "";
+
+function msg(text){
+ document.getElementById("message").textContent = text;
+}
+
+async function sendOTP(){
+ const email = document.getElementById("adminEmail").value.trim();
+ if(!email){msg("Please enter admin email.");return;}
+ msg("Sending OTP...");
+ const {error} = await db.auth.signInWithOtp({email});
+ if(error){msg(error.message);return;}
+ document.getElementById("otpArea").classList.remove("hidden");
+ msg("OTP sent. Check your email.");
+}
+
+async function verifyOTP(){
+ const email = document.getElementById("adminEmail").value.trim();
+ const token = document.getElementById("otp").value.trim();
+ if(!token){msg("Enter your OTP.");return;}
+ msg("Verifying...");
+ const {data,error} = await db.auth.verifyOtp({
+  email, token, type:"email"
+ });
+ if(error){msg(error.message);return;}
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ msg("Login successful.");
+ loadCustomers();
+}
+
+async function adminRequest(body){
+ const {data:{session}} = await db.auth.getSession();
+ if(!session){throw new Error("Session expired. Please login again.");}
+ const response = await fetch(ADMIN_FUNCTION,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":SUPABASE_KEY,
+   "Authorization":"Bearer "+session.access_token
+  },
+  body:JSON.stringify(body)
+ });
+ const result = await response.json();
+ if(!response.ok || result.success === false){
+  throw new Error(result.message || result.error || "Request failed.");
+ }
+ return result;
+}
+
+async function createCustomer(){
+ const name = document.getElementById("name").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const display_title = document.getElementById("displayTitle").value.trim();
+ const display_url = document.getElementById("displayUrl").value.trim();
+
+ if(!name || !email || !display_title || !display_url){
+  msg("Please fill in all four fields.");return;
+ }
+ if(!/^https:\/\//i.test(display_url)){
+  msg("Dashboard URL must start with https://");return;
+ }
+
+ msg("Creating customer and generating key...");
+ try{
+  const result = await adminRequest({
+   action:"create",name,email,display_title,display_url
+  });
+  generatedKey = result.activation_key;
+  if(!generatedKey) throw new Error("Key was not returned. Check admin-manage function.");
+  document.getElementById("keyText").textContent = generatedKey;
+  document.getElementById("newKey").classList.remove("hidden");
+  document.getElementById("name").value="";
+  document.getElementById("email").value="";
+  document.getElementById("displayTitle").value="";
+  document.getElementById("displayUrl").value="";
+  msg("Customer created. Copy and save the key; it is shown only once.");
+  loadCustomers();
+ }catch(e){msg(e.message);}
+}
+
+function copyKey(){
+ if(!generatedKey)return;
+ navigator.clipboard.writeText(generatedKey)
+ .then(()=>msg("Activation key copied."))
+ .catch(()=>msg("Copy failed. Please select and copy the key manually."));
+}
+
+async function loadCustomers(){
+ const area = document.getElementById("customers");
+ area.textContent = "Loading...";
+ try{
+  const result = await adminRequest({action:"list"});
+  const customers = result.customers || [];
+  area.innerHTML="";
+  if(!customers.length){
+   area.textContent="No customers found.";return;
+  }
+  customers.forEach(customer=>{
+   const div=document.createElement("div");
+   div.className="customer";
+   const heading=document.createElement("h3");
+   heading.textContent=customer.name || "Customer";
+   const details=document.createElement("p");
+   details.textContent=customer.email || "";
+   const title=document.createElement("p");
+   title.textContent="Dashboard: "+(customer.display_title || "-");
+   div.append(heading,details,title);
+
+   (customer.activation_keys || []).forEach(key=>{
+    const line=document.createElement("p");
+    line.textContent="Key: "+(key.key_prefix || "")+" — Status: "+key.status;
+    div.appendChild(line);
+
+    const toggle=document.createElement("button");
+    toggle.className="secondary";
+    toggle.textContent=key.status==="active"?"Disable Key":"Activate Key";
+    toggle.onclick=()=>changeStatus(key.id,key.status==="active"?"disabled":"active");
+    div.appendChild(toggle);
+
+    const del=document.createElement("button");
+    del.className="danger";
+    del.textContent="Delete Key";
+    del.onclick=()=>deleteKey(key.id);
+    div.appendChild(del);
+   });
+   area.appendChild(div);
+  });
+ }catch(e){area.textContent=e.message;}
+}
+
+async function changeStatus(key_id,status){
+ try{
+  await adminRequest({action:"status",key_id,status});
+  msg("Key status updated.");
+  loadCustomers();
+ }catch(e){msg(e.message);}
+}
+
+async function deleteKey(key_id){
+ if(!confirm("Are you sure you want to delete this activation key?"))return;
+ try{
+  await adminRequest({action:"delete",key_id});
+  msg("Activation key deleted.");
+  loadCustomers();
+ }catch(e){msg(e.message);}
+}
+
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
+}
+
+db.auth.getSession().then(({data})=>{
+ if(data.session){
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  loadCustomers();
+ }
+});
+</script>
+</body>
+</html>
