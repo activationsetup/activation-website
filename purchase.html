@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pay Now | AI Agent Bot</title>
+<title>New Year 2027 Offer | AI Agent Bot</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -24,6 +24,7 @@ body{
   isolation:isolate;
 }
 
+/* ORIGINAL FIXED MARKET BACKGROUND */
 #marketChart{
   position:fixed;
   inset:0;
@@ -56,11 +57,18 @@ body::after{
   z-index:2;
 }
 
+/* FIXED LEFT LOGO */
 .brand-section{
+  position:fixed;
+  left:max(24px,calc((100vw - 1120px)/2));
+  top:50vh;
+  transform:translateY(-50%);
+  width:220px;
   display:flex;
   align-items:center;
   justify-content:center;
-  min-height:300px;
+  min-height:0;
+  z-index:3;
 }
 
 .logo-frame{
@@ -91,6 +99,7 @@ body::after{
   width:100%;
   max-width:530px;
   justify-self:center;
+  grid-column:2;
 }
 
 .heading-area{
@@ -101,7 +110,7 @@ body::after{
 .heading-area h1{
   font-size:clamp(24px,4vw,34px);
   font-weight:800;
-  letter-spacing:1px;
+  letter-spacing:.5px;
   line-height:1.35;
   color:#fff;
   text-shadow:0 0 18px #478dff55;
@@ -261,11 +270,6 @@ button:hover{
 button:active{transform:scale(.98)}
 button:disabled{opacity:.55;cursor:wait;transform:none}
 
-.secondary-button{
-  background:linear-gradient(100deg,#263b59,#394b70);
-  box-shadow:none;
-}
-
 #msg,.error{
   margin-top:13px;
   font-size:12px;
@@ -296,6 +300,140 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 
 .hidden{display:none!important}
 
+/* NEW YEAR OFFER */
+.offer-card{
+  position:relative;
+  overflow:hidden;
+  padding:20px 18px;
+  margin-bottom:22px;
+  border-radius:15px;
+  border:1px solid #80612c;
+  background:
+    radial-gradient(ellipse at top right,#9a6a242c,transparent 65%),
+    linear-gradient(145deg,#24213a,#171a2b);
+  box-shadow:0 10px 28px #0003,inset 0 1px #ffffff12;
+}
+
+.offer-top{
+  text-align:center;
+  color:#ffd477;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:14px;
+}
+
+.offer-heading{
+  text-align:center;
+  font-size:19px;
+  font-weight:800;
+  line-height:1.4;
+  margin-bottom:7px;
+}
+
+.offer-subtitle{
+  text-align:center;
+  color:#aab8d0;
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:17px;
+}
+
+.price-area{
+  text-align:center;
+  padding:14px;
+  border-radius:12px;
+  background:#090f1c99;
+  border:1px solid #ffffff12;
+}
+
+.regular-label{
+  color:#aab8d0;
+  font-size:11px;
+  margin-bottom:5px;
+}
+
+.old-price{
+  font-size:22px;
+  color:#aab4c7;
+  text-decoration:line-through;
+  text-decoration-color:#ff7272;
+  text-decoration-thickness:2px;
+}
+
+.offer-label{
+  color:#b8c8df;
+  font-size:11px;
+  margin-top:12px;
+  margin-bottom:3px;
+}
+
+.new-price{
+  color:#64efa9;
+  font-size:39px;
+  font-weight:900;
+  letter-spacing:-1px;
+  text-shadow:0 0 20px #42e69a33;
+}
+
+.savings{
+  display:inline-block;
+  margin-top:8px;
+  padding:6px 13px;
+  border-radius:30px;
+  background:#174b38;
+  border:1px solid #318b65;
+  color:#8bffc1;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.offer-benefits{
+  margin-top:17px;
+  display:grid;
+  gap:12px;
+}
+
+.benefit{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  color:#e4edfc;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.benefit-icon{
+  flex-shrink:0;
+  color:#53e7a2;
+  font-size:16px;
+}
+
+.benefit strong{
+  color:#fff;
+}
+
+.free-tag{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 6px;
+  border-radius:4px;
+  background:#174b38;
+  color:#8bffc1;
+  font-size:9px;
+  font-weight:bold;
+}
+
+.offer-note{
+  color:#94a5c1;
+  font-size:10px;
+  line-height:1.6;
+  text-align:center;
+  margin-top:15px;
+}
+
+/* BINANCE */
 .binance-card{
   display:flex;
   align-items:center;
@@ -326,6 +464,37 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
   color:#a5b3ce;
   margin-top:5px;
   font-size:12px;
+}
+
+.payment-amount{
+  border:1px solid #4c704e;
+  background:linear-gradient(135deg,#142d29,#101f29);
+  border-radius:13px;
+  padding:17px;
+  text-align:center;
+  margin-bottom:18px;
+}
+
+.payment-amount small{
+  display:block;
+  color:#a8c5b5;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-bottom:6px;
+}
+
+.payment-amount strong{
+  display:block;
+  color:#65efa9;
+  font-size:30px;
+  font-weight:900;
+}
+
+.payment-amount span{
+  display:block;
+  color:#a9bdd0;
+  font-size:11px;
+  margin-top:5px;
 }
 
 .uid-box{
@@ -454,32 +623,70 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 .success-text{
   text-align:center;
   color:#70e9a7;
-  font-size:19px;
+  font-size:22px;
   font-weight:bold;
   margin-bottom:13px;
 }
 
 .pending{
+  display:block;
   color:#f0c45b;
   text-align:center;
   font-size:12px;
   font-weight:bold;
   margin-top:18px;
   letter-spacing:1px;
+  padding:12px;
+  background:#302813;
+  border:1px solid #65552d;
+  border-radius:10px;
 }
 
-.hidden{display:none!important}
+.success-detail{
+  margin-top:18px;
+  padding:14px;
+  background:#0b1727;
+  border:1px solid #34496b;
+  border-radius:11px;
+  color:#c3d2e9;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.success-detail strong{
+  color:#fff;
+}
 
 @media(max-width:760px){
-  body{padding:20px 14px}
+  body{
+    padding:20px 14px;
+    align-items:flex-start;
+  }
+
   .main-layout{
     grid-template-columns:1fr;
     gap:15px;
     max-width:490px;
   }
-  .brand-section{min-height:auto}
+
+  .brand-section{
+    position:relative;
+    top:auto;
+    left:auto;
+    transform:none;
+    width:auto;
+    min-height:auto;
+    margin:0 auto;
+  }
+
   .logo-frame{padding:8px}
   .logo{max-width:min(100%,230px);max-height:110px}
+
+  .activation-section{
+    grid-column:1;
+    max-width:530px;
+  }
+
   .heading-area{margin-bottom:17px}
   .heading-area h1{font-size:25px}
   .heading-area h2{font-size:18px}
@@ -490,6 +697,7 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 @media(max-width:380px){
   .heading-area h1{font-size:22px}
   .card{padding:20px 16px}
+  .new-price{font-size:34px}
 }
 </style>
 </head>
@@ -509,11 +717,11 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
   <section class="activation-section">
 
     <div class="heading-area">
-      <h1>Pay Now & Get AI Agent Bot Activation License Key</h1>
-      <h2>SECURE PAYMENT CHECKOUT</h2>
+      <h1>Get Access to 2 AI Bots with One Activation!</h1>
+      <h2>NEW YEAR 2027 SPECIAL OFFER</h2>
       <p>
-        Complete your payment securely.<br>
-        Submit your payment proof for verification.
+        One special offer. Two powerful AI Bots.<br>
+        Get started with your activation today.
       </p>
     </div>
 
@@ -525,16 +733,70 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
         <span id="bar3"></span>
       </div>
 
-      <!-- STEP 1 -->
+      <!-- STEP 1: CUSTOMER DETAILS AND OFFER -->
 
       <div id="stepOne">
 
         <div class="step">STEP 01 / 03</div>
 
+        <div class="offer-card">
+
+          <div class="offer-top">
+            ✨ NEW YEAR 2027 SPECIAL OFFER ✨
+          </div>
+
+          <div class="offer-heading">
+            Unlock Access to 2 AI Bots!
+          </div>
+
+          <div class="offer-subtitle">
+            Get both AI Bots with one special New Year deal.
+          </div>
+
+          <div class="price-area">
+
+            <div class="regular-label">REGULAR VALUE</div>
+            <div class="old-price">$150</div>
+
+            <div class="offer-label">YOUR SPECIAL OFFER</div>
+            <div class="new-price">$50 USD</div>
+
+            <div class="savings">SAVE $100</div>
+
+          </div>
+
+          <div class="offer-benefits">
+
+            <div class="benefit">
+              <span class="benefit-icon">✓</span>
+              <div>
+                <strong>QX Pro – AI Agent Bot</strong><br>
+                Get access after successful activation.
+              </div>
+            </div>
+
+            <div class="benefit">
+              <span class="benefit-icon">🎁</span>
+              <div>
+                <strong>AI Winning Candles Bot</strong>
+                <span class="free-tag">FREE</span><br>
+                Latest 2027 Version – Included in this offer.
+              </div>
+            </div>
+
+          </div>
+
+          <div class="offer-note">
+            Both bot access details will be provided after successful payment verification and activation.
+          </div>
+
+        </div>
+
         <h3>Let's Get Started</h3>
 
         <p class="description">
           Enter your details below to continue to the secure payment page.
+          Use the email address where you want to receive your activation update.
         </p>
 
         <label for="customerName">Full Name</label>
@@ -553,7 +815,7 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 
       </div>
 
-      <!-- STEP 2 -->
+      <!-- STEP 2: BINANCE PAY -->
 
       <div id="stepTwo" class="hidden">
 
@@ -562,9 +824,15 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
         <h3>Complete Your Payment</h3>
 
         <p class="description">
-          Use Binance Pay to send your payment to the receiver below.
-          Please verify the recipient before confirming.
+          You are getting access to both AI Bots through our New Year 2027 offer.
+          Follow the payment instructions below.
         </p>
+
+        <div class="payment-amount">
+          <small>YOUR NEW YEAR OFFER AMOUNT</small>
+          <strong>$50 USD</strong>
+          <span>One payment for access to both AI Bots</span>
+        </div>
 
         <div class="binance-card">
 
@@ -580,7 +848,7 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 
           <div class="binance-info">
             <strong>Binance Pay</strong>
-            <small>Official payment method</small>
+            <small>Selected payment method</small>
           </div>
 
         </div>
@@ -588,25 +856,29 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
         <div class="uid-box">
           <div class="uid-label">BINANCE PAY RECEIVER UID</div>
           <div class="uid-number">1062095122</div>
-          <div class="copy-note" id="copyNote">Tap the UID to select it, or copy it manually.</div>
+          <div class="copy-note" id="copyNote">
+            Tap and hold the UID to select and copy it.
+          </div>
         </div>
 
-        <h3 style="font-size:16px">Payment Instructions</h3>
+        <h3 style="font-size:16px">How to Pay</h3>
 
         <ol class="instructions">
           <li>Open your Binance application.</li>
           <li>Go to Binance Pay and select Send.</li>
           <li>Select Binance ID as the recipient type.</li>
-          <li>Enter the receiver UID shown above.</li>
-          <li>Verify the recipient's name carefully.</li>
-          <li>Enter the required payment amount and confirm.</li>
+          <li>Enter the receiver UID shown above: 1062095122.</li>
+          <li>Carefully check the UID and payment details displayed in your Binance app.</li>
+          <li>Enter the equivalent of $50 USD and confirm the payment.</li>
+          <li>Keep your transaction reference and payment screenshot for the next step.</li>
         </ol>
 
         <div class="notice">
-          <strong>Payment Security Notice</strong><br>
-          Always verify the receiver's identity inside Binance before
-          sending money. Only proceed if the displayed recipient is correct.
-          Never share your Binance password, OTP or PIN.
+          <strong>Important Payment Notice</strong><br>
+          Before confirming your payment, make sure the Binance Pay UID
+          and displayed payment details match the information on this page.
+          Do not proceed if anything looks incorrect. Never share your
+          Binance password, OTP or PIN.
         </div>
 
         <button id="sentButton" onclick="showProofStep()">
@@ -615,18 +887,24 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 
       </div>
 
-      <!-- STEP 3 -->
+      <!-- STEP 3: PAYMENT PROOF -->
 
       <div id="stepThree" class="hidden">
 
         <div class="step">STEP 03 / 03</div>
 
-        <h3>Submit Payment Confirmation</h3>
+        <h3>Submit Your Payment Proof</h3>
 
         <p class="description">
-          Enter your Binance transaction reference and upload your
-          payment screenshot for manual verification.
+          Please provide your Binance transaction reference and upload
+          a screenshot of your $50 payment so our team can review it.
         </p>
+
+        <div class="payment-amount">
+          <small>PAYMENT BEING SUBMITTED</small>
+          <strong>$50 USD</strong>
+          <span>New Year 2027 Special Offer</span>
+        </div>
 
         <label for="proofName">Full Name</label>
         <input id="proofName" type="text" readonly>
@@ -646,16 +924,19 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
         <div class="upload-box">
           <input id="paymentScreenshot" type="file"
             accept="image/png,image/jpeg,image/webp">
+
           <p class="description" style="margin:8px 0 0;font-size:11px">
             Accepted formats: JPG, PNG, WEBP. Maximum size: 5 MB.
           </p>
+
           <img id="imagePreview" class="preview hidden" alt="Payment preview">
         </div>
 
         <div class="notice">
-          Your payment proof will be reviewed by our admin team.
-          Submission does not mean that your payment has already been approved.
-          Your activation key will be issued only after successful verification.
+          Your payment proof will be sent to our team for manual verification.
+          Submitting proof does not mean your payment has already been approved.
+          Your activation key and bot access details will be provided after
+          successful payment verification.
         </div>
 
         <button id="submitButton" onclick="submitProof()">
@@ -666,22 +947,43 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 
       </div>
 
-      <!-- SUCCESS -->
+      <!-- FINAL SCREEN: VERIFICATION STATUS -->
 
       <div id="successStep" class="hidden">
 
         <div class="success-icon">✓</div>
 
-        <div class="success-text">Payment Proof Received</div>
+        <div class="success-text">Thank You!</div>
+
+        <h3 style="text-align:center;font-size:19px;margin-bottom:12px">
+          Your Payment Proof Has Been Received
+        </h3>
 
         <p class="description" style="text-align:center">
-          Your payment proof has been submitted.
-          Our team will review your transaction.
-          If approved, your activation license key will be sent
-          to your registered email address.
+          Thank you for choosing our New Year 2027 Special Offer.
+          Your payment details have been submitted successfully
+          and are now waiting for review.
         </p>
 
-        <div class="pending">STATUS: PENDING VERIFICATION</div>
+        <div class="pending">
+          ⏳ PAYMENT VERIFICATION IN PROGRESS
+        </div>
+
+        <div class="success-detail">
+          <strong>What Happens Next?</strong><br><br>
+
+          1. Our team will review your payment screenshot and transaction reference.<br><br>
+
+          2. Once your payment is verified, your activation key will be generated.<br><br>
+
+          3. You will receive an email with your activation key and further
+          access instructions for both AI Bots.
+        </div>
+
+        <p class="description" style="text-align:center;margin-top:18px;margin-bottom:0">
+          Please check your email inbox for the verification update.
+          You may also check your spam or junk folder.
+        </p>
 
       </div>
 
@@ -695,7 +997,7 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
     </div>
 
     <div class="footer">
-      © 2026 AI Agent Bot Activation Setup. All rights reserved.
+      © 2027 AI Agent Bot Activation Setup. All rights reserved.
     </div>
 
   </section>
@@ -703,7 +1005,8 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 
 <script>
 /* =========================================
-   ANIMATED MARKET CANDLESTICK BACKGROUND
+   ORIGINAL ANIMATED MARKET CANDLESTICK BACKGROUND
+   PRESERVED WITHOUT CHANGES
 ========================================= */
 
 (function(){
@@ -965,12 +1268,16 @@ document.getElementById("paymentScreenshot")
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
     error.textContent="Please select a JPG, PNG or WEBP image.";
     this.value="";
+    preview.classList.add("hidden");
+    preview.removeAttribute("src");
     return;
   }
 
   if(file.size>5*1024*1024){
     error.textContent="Image size must be less than 5 MB.";
     this.value="";
+    preview.classList.add("hidden");
+    preview.removeAttribute("src");
     return;
   }
 
@@ -1021,6 +1328,7 @@ async function submitProof(){
 
   try{
     const extension=selectedFile.name.split(".").pop().toLowerCase();
+
     const safeExtension=["jpg","jpeg","png","webp"].includes(extension)
       ?extension:"jpg";
 
@@ -1059,7 +1367,11 @@ async function submitProof(){
     console.error(e);
 
     if(uploadedPath){
-      await db.storage.from(STORAGE_BUCKET).remove([uploadedPath]);
+      try{
+        await db.storage.from(STORAGE_BUCKET).remove([uploadedPath]);
+      }catch(cleanupError){
+        console.error("Upload cleanup failed:",cleanupError);
+      }
     }
 
     error.textContent=
