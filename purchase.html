@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,13 +56,17 @@ body::after{
   z-index:2;
 }
 
-/* UPDATED QUOTEX PRO LOGO SETTINGS */
-
 .brand-section{
+  position:fixed;
+  left:max(24px,calc((100vw - 1120px)/2));
+  top:50vh;
+  transform:translateY(-50%);
+  width:220px;
   display:flex;
   align-items:center;
   justify-content:center;
-  min-height:300px;
+  min-height:0;
+  z-index:3;
 }
 
 .logo-frame{
@@ -83,7 +86,6 @@ body::after{
   max-width:100%;
   max-height:280px;
   object-fit:contain;
-  filter:none;
 }
 
 @keyframes logoGlow{
@@ -670,7 +672,13 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
   }
 
   .brand-section{
+    position:relative;
+    top:auto;
+    left:auto;
+    transform:none;
+    width:auto;
     min-height:auto;
+    margin:0 auto;
   }
 
   .logo-frame{padding:8px}
@@ -993,7 +1001,337 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
     </div>
 
   </section>
-
 </div>
+
+<script>
+/* =========================================
+   ORIGINAL ANIMATED MARKET CANDLESTICK BACKGROUND
+   PRESERVED WITHOUT CHANGES
+========================================= */
+
+(function(){
+  const canvas=document.getElementById("marketChart");
+  const ctx=canvas.getContext("2d");
+
+  let width=0,height=0,dpr=1;
+  let candles=[];
+  let price=50;
+  let lastTick=0;
+  let candleStart=0;
+  let open=50,close=50,high=50,low=50;
+  let trend=0,nextTrend=0;
+
+  const candleWidth=9;
+  const spacing=14;
+  const duration=1400;
+
+  function random(min,max){
+    return Math.random()*(max-min)+min;
+  }
+
+  function clamp(v,min,max){
+    return Math.max(min,Math.min(max,v));
+  }
+
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    width=window.innerWidth;
+    height=window.innerHeight;
+
+    canvas.width=width*dpr;
+    canvas.height=height*dpr;
+    canvas.style.width=width+"px";
+    canvas.style.height=height+"px";
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    candles=[];
+    let p=50;
+
+    for(let i=0;i<Math.ceil(width/spacing)+5;i++){
+      const c=makeCandle(p);
+      candles.push(c);
+      p=c.close;
+    }
+
+    price=p;
+    startCandle(performance.now());
+  }
+
+  function makeCandle(p){
+    const c=clamp(p+random(-5,5),15,85);
+    return{
+      open:p,
+      close:c,
+      high:Math.min(90,Math.max(p,c)+random(1,3)),
+      low:Math.max(10,Math.min(p,c)-random(1,3))
+    };
+  }
+
+  function startCandle(t){
+    open=price;
+    close=price;
+    high=price;
+    low=price;
+    candleStart=t;
+  }
+
+  function y(v){
+    const h=height*.60;
+    const top=(height-h)/2;
+    return top+((90-v)/80)*h;
+  }
+
+  function drawGrid(){
+    const h=height*.60;
+    const top=(height-h)/2;
+
+    ctx.save();
+    ctx.strokeStyle="rgba(112,145,190,.12)";
+    ctx.lineWidth=1;
+
+    for(let yy=top;yy<=top+h;yy+=55){
+      ctx.beginPath();
+      ctx.moveTo(0,yy);
+      ctx.lineTo(width,yy);
+      ctx.stroke();
+    }
+
+    for(let x=0;x<width;x+=65){
+      ctx.beginPath();
+      ctx.moveTo(x,top);
+      ctx.lineTo(x,top+h);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawCandle(x,c,alpha){
+    const green=c.close>=c.open;
+    const color=green?"#00e6a0":"#ff4969";
+    const top=Math.min(y(c.open),y(c.close));
+    const body=Math.max(3,Math.abs(y(c.open)-y(c.close)));
+
+    ctx.save();
+    ctx.globalAlpha=alpha;
+    ctx.strokeStyle=color;
+    ctx.fillStyle=color;
+    ctx.lineWidth=1.5;
+
+    ctx.beginPath();
+    ctx.moveTo(x+candleWidth/2,y(c.high));
+    ctx.lineTo(x+candleWidth/2,y(c.low));
+    ctx.stroke();
+
+    ctx.shadowColor=color;
+    ctx.shadowBlur=8;
+    ctx.fillRect(x,top,candleWidth,body);
+    ctx.restore();
+  }
+
+  function update(t){
+    if(t-lastTick<65)return;
+
+    const elapsed=lastTick?Math.min((t-lastTick)/65,3):1;
+    lastTick=t;
+
+    if(t>nextTrend){
+      trend=random(-.8,.8);
+      nextTrend=t+random(3500,8000);
+    }
+
+    const movement=random(-.95,.95)*elapsed+
+      trend*.55*elapsed+(50-price)*.012;
+
+    price=clamp(price+movement,15,85);
+    close=price;
+    high=Math.max(high,close+random(0,.6));
+    low=Math.min(low,close-random(0,.6));
+
+    if(t-candleStart>=duration){
+      candles.push({open,close,high,low});
+      if(candles.length>Math.ceil(width/spacing)+5)candles.shift();
+      startCandle(t);
+    }
+  }
+
+  function render(t){
+    requestAnimationFrame(render);
+    update(t);
+    ctx.clearRect(0,0,width,height);
+    drawGrid();
+
+    const progress=clamp((t-candleStart)/duration,0,1);
+    const offset=progress*spacing;
+
+    candles.forEach((c,i)=>{
+      const distance=candles.length-i;
+      const x=width-spacing*(distance+1)-offset;
+      if(x>-spacing&&x<width)drawCandle(x,c,.82);
+    });
+
+    drawCandle(width-spacing-offset,
+      {open,close,high,low},1);
+
+    ctx.save();
+    ctx.setLineDash([4,5]);
+    ctx.strokeStyle="rgba(0,230,160,.35)";
+    ctx.beginPath();
+    ctx.moveTo(0,y(price));
+    ctx.lineTo(width,y(price));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  window.addEventListener("resize",resize);
+  resize();
+  requestAnimationFrame(render);
+})();
+
+/* =========================================
+   STEP NAVIGATION
+========================================= */
+
+let customer={};
+
+function showStep(step){
+  ["stepOne","stepTwo","stepThree","successStep"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById(step).classList.remove("hidden");
+
+  const number={
+    stepOne:1,
+    stepTwo:2,
+    stepThree:3,
+    successStep:3
+  }[step];
+
+  for(let i=1;i<=3;i++){
+    document.getElementById("bar"+i)
+      .classList.toggle("active",i<=number);
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function continuePurchase(){
+  const name=document.getElementById("customerName").value.trim();
+  const email=document.getElementById("customerEmail").value.trim();
+  const msg=document.getElementById("msg");
+
+  msg.textContent="";
+
+  if(name.length<2){
+    msg.textContent="Please enter your full name.";
+    return;
+  }
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    msg.textContent="Please enter a valid email address.";
+    return;
+  }
+
+  customer={name,email};
+
+  document.getElementById("proofName").value=name;
+  document.getElementById("proofEmail").value=email;
+
+  showStep("stepTwo");
+}
+
+function showProofStep(){
+  showStep("stepThree");
+}
+
+/* =========================================
+   SUPABASE PAYMENT SUBMISSION
+   SCREENSHOT UPLOAD REMOVED
+========================================= */
+
+const SUPABASE_URL=
+  "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
+
+const SUPABASE_KEY=
+  "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
+
+const TABLE_NAME="payment_submissions";
+
+const db=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function submitProof(){
+
+  const error=document.getElementById("proofError");
+  const button=document.getElementById("submitButton");
+
+  const txid=document.getElementById("transactionId").value.trim();
+  const paymentDateTime=document.getElementById("paymentDateTime").value;
+
+  error.textContent="";
+
+  if(!txid){
+    error.textContent="Please enter your Binance transaction reference.";
+    return;
+  }
+
+  if(txid.length<5){
+    error.textContent="Please enter a valid transaction reference.";
+    return;
+  }
+
+  if(!paymentDateTime){
+    error.textContent="Please select your payment date and time.";
+    return;
+  }
+
+  const selectedDate=new Date(paymentDateTime);
+
+  if(Number.isNaN(selectedDate.getTime())){
+    error.textContent="Please enter a valid payment date and time.";
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="SUBMITTING DETAILS...";
+
+  try{
+
+    const {error:insertError}=await db
+      .from(TABLE_NAME)
+      .insert({
+        customer_name:customer.name,
+        customer_email:customer.email,
+        payment_method:"Binance Pay",
+        binance_uid:"1062095122",
+        transaction_id:txid,
+        screenshot_path:null,
+        payment_datetime:selectedDate.toISOString(),
+        status:"pending"
+      });
+
+    if(insertError)throw insertError;
+
+    showStep("successStep");
+
+  }catch(e){
+
+    console.error("Payment submission error:",e);
+
+    error.textContent=
+      "Your details could not be submitted. Please try again or contact support.";
+
+  }finally{
+
+    button.disabled=false;
+    button.textContent="SUBMIT PAYMENT PROOF";
+
+  }
+}
+</script>
+
 </body>
 </html>
