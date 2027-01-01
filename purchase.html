@@ -69,24 +69,23 @@ body::after{
   z-index:3;
 }
 
-.logo-frame {
-  position: relative;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px;
-  border-radius: 18px;
-  animation: logoGlow 2s ease-in-out infinite alternate;
+.logo-frame{
+  position:relative;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:12px;
+  border-radius:18px;
+  animation:logoGlow 3s ease-in-out infinite alternate;
 }
 
-.logo {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 150%;
-  max-height: 250px;
-  object-fit: contain;
-  filter: none;
+.logo{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:150%;
+  max-height:250px;
+  object-fit:contain;
 }
 
 @keyframes logoGlow{
@@ -672,13 +671,14 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
     max-width:490px;
   }
 
-  .brand-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 300px;
-}
-}
+  .brand-section{
+    position:relative;
+    top:auto;
+    left:auto;
+    transform:none;
+    width:auto;
+    min-height:auto;
+    margin:0 auto;
   }
 
   .logo-frame{padding:8px}
