@@ -24,7 +24,6 @@ body{
   isolation:isolate;
 }
 
-/* ORIGINAL FIXED MARKET BACKGROUND */
 #marketChart{
   position:fixed;
   inset:0;
@@ -57,7 +56,6 @@ body::after{
   z-index:2;
 }
 
-/* FIXED LEFT LOGO */
 .brand-section{
   position:fixed;
   left:max(24px,calc((100vw - 1120px)/2));
@@ -218,6 +216,7 @@ input{
   outline:none;
   margin-bottom:17px;
   transition:.3s;
+  color-scheme:dark;
 }
 
 input:focus{
@@ -410,9 +409,7 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
   font-size:16px;
 }
 
-.benefit strong{
-  color:#fff;
-}
+.benefit strong{color:#fff}
 
 .free-tag{
   display:inline-block;
@@ -574,50 +571,31 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
   margin:17px 0;
 }
 
-.upload-box{
-  border:1px dashed #52729d;
-  background:#0a1425;
-  border-radius:12px;
-  padding:16px;
-  margin-bottom:16px;
-}
-
-.upload-box input{
-  border:0;
-  background:transparent;
-  padding:7px 0;
-  margin:0;
-  font-size:12px;
-}
-
-.preview{
-  display:block;
-  width:100%;
-  max-height:250px;
-  object-fit:contain;
-  border-radius:10px;
-  margin-top:12px;
-  background:#07111f;
-}
-
+/* SUCCESS SCREEN ANIMATION */
 .success-icon{
-  width:65px;
-  height:65px;
+  width:72px;
+  height:72px;
   border-radius:50%;
   border:2px solid #42e69a;
   color:#42e69a;
-  font-size:36px;
+  font-size:39px;
   display:flex;
   align-items:center;
   justify-content:center;
   margin:0 auto 18px;
   box-shadow:0 0 25px #42e69a44;
-  animation:successPop .55s ease both;
+  animation:successPop .65s cubic-bezier(.17,.67,.3,1.3) both,
+            successGlow 2s ease-in-out 1s infinite alternate;
 }
 
 @keyframes successPop{
-  from{transform:scale(.2);opacity:0}
-  to{transform:scale(1);opacity:1}
+  from{transform:scale(.2) rotate(-30deg);opacity:0}
+  to{transform:scale(1) rotate(0);opacity:1}
+}
+
+@keyframes successGlow{
+  from{box-shadow:0 0 12px #42e69a33}
+  to{box-shadow:0 0 30px #42e69a99,0 0 55px #42e69a33}
 }
 
 .success-text{
@@ -629,17 +607,35 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 }
 
 .pending{
-  display:block;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
   color:#f0c45b;
   text-align:center;
   font-size:12px;
   font-weight:bold;
   margin-top:18px;
   letter-spacing:1px;
-  padding:12px;
+  padding:14px;
   background:#302813;
   border:1px solid #65552d;
   border-radius:10px;
+}
+
+.pending-dot{
+  width:9px;
+  height:9px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#f0c45b;
+  box-shadow:0 0 10px #f0c45b;
+  animation:pendingPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pendingPulse{
+  0%,100%{opacity:.45;transform:scale(.8)}
+  50%{opacity:1;transform:scale(1.2)}
 }
 
 .success-detail{
@@ -653,8 +649,14 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
   line-height:1.8;
 }
 
-.success-detail strong{
-  color:#fff;
+.success-detail strong{color:#fff}
+
+.success-thanks{
+  color:#8fa4c1;
+  font-size:12px;
+  line-height:1.7;
+  text-align:center;
+  margin-top:18px;
 }
 
 @media(max-width:760px){
@@ -733,7 +735,7 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
         <span id="bar3"></span>
       </div>
 
-      <!-- STEP 1: CUSTOMER DETAILS AND OFFER -->
+      <!-- STEP 1 -->
 
       <div id="stepOne">
 
@@ -870,7 +872,7 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
           <li>Enter the receiver UID shown above: 1062095122.</li>
           <li>Carefully check the UID and payment details displayed in your Binance app.</li>
           <li>Enter the equivalent of $50 USD and confirm the payment.</li>
-          <li>Keep your transaction reference and payment screenshot for the next step.</li>
+          <li>Keep your Binance transaction reference for the next step.</li>
         </ol>
 
         <div class="notice">
@@ -887,17 +889,17 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 
       </div>
 
-      <!-- STEP 3: PAYMENT PROOF -->
+      <!-- STEP 3: PAYMENT DETAILS -->
 
       <div id="stepThree" class="hidden">
 
         <div class="step">STEP 03 / 03</div>
 
-        <h3>Submit Your Payment Proof</h3>
+        <h3>Submit Your Payment Details</h3>
 
         <p class="description">
-          Please provide your Binance transaction reference and upload
-          a screenshot of your $50 payment so our team can review it.
+          Enter your Binance transaction reference and the date and time
+          of your payment so our team can review your submission.
         </p>
 
         <div class="payment-amount">
@@ -917,26 +919,20 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 
         <label for="transactionId">Transaction ID / Reference</label>
         <input id="transactionId" type="text"
-          placeholder="Enter Binance transaction reference">
+          placeholder="Enter Binance transaction reference"
+          autocomplete="off">
 
-        <label for="paymentScreenshot">Payment Screenshot</label>
+        <label for="paymentDateTime">Payment Date &amp; Time</label>
+        <input id="paymentDateTime" type="datetime-local">
 
-        <div class="upload-box">
-          <input id="paymentScreenshot" type="file"
-            accept="image/png,image/jpeg,image/webp">
-
-          <p class="description" style="margin:8px 0 0;font-size:11px">
-            Accepted formats: JPG, PNG, WEBP. Maximum size: 5 MB.
-          </p>
-
-          <img id="imagePreview" class="preview hidden" alt="Payment preview">
-        </div>
+        <p class="description" style="font-size:11px;margin-top:-7px;margin-bottom:15px">
+          Select the date and time when you sent your Binance payment.
+        </p>
 
         <div class="notice">
-          Your payment proof will be sent to our team for manual verification.
-          Submitting proof does not mean your payment has already been approved.
-          Your activation key and bot access details will be provided after
-          successful payment verification.
+          Your transaction details will be submitted to our team for manual
+          verification. Submitting these details does not mean your payment
+          has already been approved.
         </div>
 
         <button id="submitButton" onclick="submitProof()">
@@ -947,42 +943,46 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 
       </div>
 
-      <!-- FINAL SCREEN: VERIFICATION STATUS -->
+      <!-- FINAL SCREEN -->
 
       <div id="successStep" class="hidden">
 
         <div class="success-icon">✓</div>
 
-        <div class="success-text">Thank You!</div>
+        <div class="success-text">Submission Successful!</div>
 
         <h3 style="text-align:center;font-size:19px;margin-bottom:12px">
-          Your Payment Proof Has Been Received
+          Your Payment Is Under Review
         </h3>
 
         <p class="description" style="text-align:center">
-          Thank you for choosing our New Year 2027 Special Offer.
-          Your payment details have been submitted successfully
-          and are now waiting for review.
+          We have successfully received your payment details.
+          Your submission is now waiting for verification by our team.
         </p>
 
         <div class="pending">
-          ⏳ PAYMENT VERIFICATION IN PROGRESS
+          <span class="pending-dot"></span>
+          PAYMENT VERIFICATION IN PROGRESS
         </div>
 
         <div class="success-detail">
           <strong>What Happens Next?</strong><br><br>
 
-          1. Our team will review your payment screenshot and transaction reference.<br><br>
+          1. Our team will review your Binance transaction details.<br><br>
 
-          2. Once your payment is verified, your activation key will be generated.<br><br>
+          2. Your payment will normally be verified within 24 to 48 hours.<br><br>
 
-          3. You will receive an email with your activation key and further
-          access instructions for both AI Bots.
+          3. Once your payment is successfully verified and approved,
+          your activation key will be issued.<br><br>
+
+          4. You will receive an email containing your activation key
+          and access instructions for both AI Bots.
         </div>
 
-        <p class="description" style="text-align:center;margin-top:18px;margin-bottom:0">
-          Please check your email inbox for the verification update.
-          You may also check your spam or junk folder.
+        <p class="success-thanks">
+          Please check your email inbox after the verification period.
+          Also check your spam or junk folder if needed.<br><br>
+          Thank you for your patience and for choosing our AI Bots!
         </p>
 
       </div>
@@ -1193,7 +1193,6 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 ========================================= */
 
 let customer={};
-let selectedFile=null;
 
 function showStep(step){
   ["stepOne","stepTwo","stepThree","successStep"].forEach(id=>{
@@ -1247,47 +1246,8 @@ function showProofStep(){
 }
 
 /* =========================================
-   SCREENSHOT PREVIEW
-========================================= */
-
-document.getElementById("paymentScreenshot")
-.addEventListener("change",function(){
-  const file=this.files[0];
-  const error=document.getElementById("proofError");
-  const preview=document.getElementById("imagePreview");
-
-  error.textContent="";
-  selectedFile=null;
-
-  if(!file){
-    preview.classList.add("hidden");
-    preview.removeAttribute("src");
-    return;
-  }
-
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-    error.textContent="Please select a JPG, PNG or WEBP image.";
-    this.value="";
-    preview.classList.add("hidden");
-    preview.removeAttribute("src");
-    return;
-  }
-
-  if(file.size>5*1024*1024){
-    error.textContent="Image size must be less than 5 MB.";
-    this.value="";
-    preview.classList.add("hidden");
-    preview.removeAttribute("src");
-    return;
-  }
-
-  selectedFile=file;
-  preview.src=URL.createObjectURL(file);
-  preview.classList.remove("hidden");
-});
-
-/* =========================================
    SUPABASE PAYMENT SUBMISSION
+   SCREENSHOT UPLOAD REMOVED
 ========================================= */
 
 const SUPABASE_URL=
@@ -1296,7 +1256,6 @@ const SUPABASE_URL=
 const SUPABASE_KEY=
   "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
 
-const STORAGE_BUCKET="payment-proofs";
 const TABLE_NAME="payment_submissions";
 
 const db=window.supabase.createClient(
@@ -1305,9 +1264,12 @@ const db=window.supabase.createClient(
 );
 
 async function submitProof(){
+
   const error=document.getElementById("proofError");
   const button=document.getElementById("submitButton");
+
   const txid=document.getElementById("transactionId").value.trim();
+  const paymentDateTime=document.getElementById("paymentDateTime").value;
 
   error.textContent="";
 
@@ -1316,36 +1278,27 @@ async function submitProof(){
     return;
   }
 
-  if(!selectedFile){
-    error.textContent="Please upload your payment screenshot.";
+  if(txid.length<5){
+    error.textContent="Please enter a valid transaction reference.";
+    return;
+  }
+
+  if(!paymentDateTime){
+    error.textContent="Please select your payment date and time.";
+    return;
+  }
+
+  const selectedDate=new Date(paymentDateTime);
+
+  if(Number.isNaN(selectedDate.getTime())){
+    error.textContent="Please enter a valid payment date and time.";
     return;
   }
 
   button.disabled=true;
-  button.textContent="SUBMITTING PAYMENT PROOF...";
-
-  let uploadedPath=null;
+  button.textContent="SUBMITTING DETAILS...";
 
   try{
-    const extension=selectedFile.name.split(".").pop().toLowerCase();
-
-    const safeExtension=["jpg","jpeg","png","webp"].includes(extension)
-      ?extension:"jpg";
-
-    if(!crypto.randomUUID){
-      throw new Error("Your browser does not support secure file uploads.");
-    }
-
-    uploadedPath=crypto.randomUUID()+"."+safeExtension;
-
-    const {error:uploadError}=await db.storage
-      .from(STORAGE_BUCKET)
-      .upload(uploadedPath,selectedFile,{
-        contentType:selectedFile.type,
-        upsert:false
-      });
-
-    if(uploadError)throw uploadError;
 
     const {error:insertError}=await db
       .from(TABLE_NAME)
@@ -1355,7 +1308,8 @@ async function submitProof(){
         payment_method:"Binance Pay",
         binance_uid:"1062095122",
         transaction_id:txid,
-        screenshot_path:uploadedPath,
+        screenshot_path:null,
+        payment_datetime:selectedDate.toISOString(),
         status:"pending"
       });
 
@@ -1364,22 +1318,17 @@ async function submitProof(){
     showStep("successStep");
 
   }catch(e){
-    console.error(e);
 
-    if(uploadedPath){
-      try{
-        await db.storage.from(STORAGE_BUCKET).remove([uploadedPath]);
-      }catch(cleanupError){
-        console.error("Upload cleanup failed:",cleanupError);
-      }
-    }
+    console.error("Payment submission error:",e);
 
     error.textContent=
-      "Your proof could not be submitted. Please try again or contact support.";
+      "Your details could not be submitted. Please try again or contact support.";
 
   }finally{
+
     button.disabled=false;
     button.textContent="SUBMIT PAYMENT PROOF";
+
   }
 }
 </script>
