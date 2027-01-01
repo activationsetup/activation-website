@@ -58,7 +58,7 @@ body::after{
 
 .brand-section{
   position:fixed;
-  left:medium(24px,calc((100vw - 1120px)/2));
+  left: clamp(50px, calc((100vw - 1120px)/2 + 50px), 100px);
   top:50vh;
   transform:translateY(-50%);
   width:220px;
