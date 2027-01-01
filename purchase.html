@@ -4,1015 +4,249 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>New Year 2027 Offer | AI Agent Bot</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
-body{
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-  color:#fff;
-  background:#070b14;
-  overflow-x:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:30px;
-  position:relative;
-  isolation:isolate;
-}
-
-#marketChart{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:-1;
-  pointer-events:none;
-  opacity:.75;
-}
-
-body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at center,transparent 25%,#070b1433 100%),
-    linear-gradient(90deg,#070b1422,#070b1433);
-}
-
-.main-layout{
-  width:100%;
-  max-width:1120px;
-  display:grid;
-  grid-template-columns:minmax(220px,.75fr) minmax(390px,1.25fr);
-  align-items:center;
-  gap:65px;
-  position:relative;
-  z-index:2;
-}
-
-.brand-section{
-  position:fixed;
-  left:max(24px,calc((100vw - 1120px)/2));
-  top:50vh;
-  transform:translateY(-50%);
-  width:220px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:0;
-  z-index:3;
-}
-
-.logo-frame{
-  position:relative;
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  padding:12px;
-  border-radius:18px;
-  animation:logoGlow 3s ease-in-out infinite alternate;
-}
-
-.logo{
-  display:block;
-  width:auto;
-  height:auto;
-  max-width:100%;
-  max-height:280px;
-  object-fit:contain;
-}
-
-@keyframes logoGlow{
-  from{box-shadow:0 0 10px #3185ff22}
-  to{box-shadow:0 0 22px #3185ff55,0 0 38px #7653ed33}
-}
-
-.activation-section{
-  width:100%;
-  max-width:530px;
-  justify-self:center;
-  grid-column:2;
-}
-
-.heading-area{
-  text-align:center;
-  margin-bottom:22px;
-}
-
-.heading-area h1{
-  font-size:clamp(24px,4vw,34px);
-  font-weight:800;
-  letter-spacing:.5px;
-  line-height:1.35;
-  color:#fff;
-  text-shadow:0 0 18px #478dff55;
-  margin-bottom:9px;
-}
-
-.heading-area h2{
-  font-size:clamp(17px,3vw,22px);
-  font-weight:700;
-  letter-spacing:2px;
-  background:linear-gradient(90deg,#69aaff,#b18aff,#69aaff);
-  background-size:200% auto;
-  color:transparent;
-  background-clip:text;
-  -webkit-background-clip:text;
-  animation:headingShine 5s linear infinite;
-}
-
-@keyframes headingShine{
-  to{background-position:200% center}
-}
-
-.heading-area p{
-  color:#9baac4;
-  font-size:13px;
-  line-height:1.7;
-  margin-top:12px;
-}
-
-.card{
-  width:100%;
-  padding:30px 27px;
-  border:1px solid #34496b;
-  border-radius:20px;
-  background:linear-gradient(145deg,#17233cf2,#10182bf2);
-  box-shadow:
-    0 22px 65px #000b,
-    0 0 30px #347aff16,
-    inset 0 1px 1px #ffffff12;
-  backdrop-filter:blur(14px);
-  animation:cardAppear .7s ease both;
-  transform-style:preserve-3d;
-}
-
-@keyframes cardAppear{
-  from{opacity:0;transform:translateY(20px) scale(.98)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-
-.progress{
-  display:flex;
-  gap:8px;
-  margin-bottom:25px;
-}
-
-.progress span{
-  height:5px;
-  flex:1;
-  border-radius:10px;
-  background:#34415b;
-  transition:.4s;
-}
-
-.progress span.active{
-  background:linear-gradient(90deg,#348aff,#a06aff);
-  box-shadow:0 0 12px #568bff99;
-}
-
-.step{
-  color:#83b4ff;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:2px;
-  margin-bottom:12px;
-}
-
-.card h3{
-  font-size:21px;
-  line-height:1.4;
-  margin-bottom:10px;
-}
-
-.description{
-  color:#a5b3ce;
-  font-size:13px;
-  line-height:1.7;
-  margin-bottom:22px;
-}
-
-label{
-  display:block;
-  font-size:13px;
-  color:#dce7fa;
-  margin-bottom:9px;
-}
-
-input{
-  width:100%;
-  padding:14px;
-  border-radius:10px;
-  border:1px solid #354a6e;
-  background:#0a1223;
-  color:white;
-  font-size:15px;
-  outline:none;
-  margin-bottom:17px;
-  transition:.3s;
-  color-scheme:dark;
-}
-
-input:focus{
-  border-color:#5797ff;
-  box-shadow:0 0 0 3px #438cff20;
-}
-
+body{font-family:Arial,sans-serif;min-height:100vh;color:#fff;background:#070b14;overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:30px;position:relative;isolation:isolate}
+#marketChart{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.75}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,#070b1433 100%),linear-gradient(90deg,#070b1422,#070b1433)}
+.main-layout{width:100%;max-width:1120px;display:grid;grid-template-columns:minmax(220px,.75fr) minmax(390px,1.25fr);align-items:center;gap:65px;position:relative;z-index:2}
+.brand-section{position:fixed;left:max(24px,calc((100vw - 1120px)/2));top:50vh;transform:translateY(-50%);width:220px;display:flex;align-items:center;justify-content:center;min-height:0;z-index:3}
+.logo-frame{position:relative;display:inline-flex;justify-content:center;align-items:center;padding:12px;border-radius:18px;animation:logoGlow 3s ease-in-out infinite alternate}
+.logo{display:block;width:auto;height:auto;max-width:100%;max-height:280px;object-fit:contain}
+@keyframes logoGlow{from{box-shadow:0 0 10px #3185ff22}to{box-shadow:0 0 22px #3185ff55,0 0 38px #7653ed33}}
+.activation-section{width:100%;max-width:530px;justify-self:center;grid-column:2}
+.heading-area{text-align:center;margin-bottom:22px}
+.heading-area h1{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:.5px;line-height:1.35;color:#fff;text-shadow:0 0 18px #478dff55;margin-bottom:9px}
+.heading-area h2{font-size:clamp(17px,3vw,22px);font-weight:700;letter-spacing:2px;background:linear-gradient(90deg,#69aaff,#b18aff,#69aaff);background-size:200% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:headingShine 5s linear infinite}
+@keyframes headingShine{to{background-position:200% center}}
+.heading-area p{color:#9baac4;font-size:13px;line-height:1.7;margin-top:12px}
+.card{width:100%;padding:30px 27px;border:1px solid #34496b;border-radius:20px;background:linear-gradient(145deg,#17233cf2,#10182bf2);box-shadow:0 22px 65px #000b,0 0 30px #347aff16,inset 0 1px 1px #ffffff12;backdrop-filter:blur(14px);animation:cardAppear .7s ease both;transform-style:preserve-3d}
+@keyframes cardAppear{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.progress{display:flex;gap:8px;margin-bottom:25px}
+.progress span{height:5px;flex:1;border-radius:10px;background:#34415b;transition:.4s}
+.progress span.active{background:linear-gradient(90deg,#348aff,#a06aff);box-shadow:0 0 12px #568bff99}
+.step{color:#83b4ff;font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}
+.card h3{font-size:21px;line-height:1.4;margin-bottom:10px}
+.description{color:#a5b3ce;font-size:13px;line-height:1.7;margin-bottom:22px}
+label{display:block;font-size:13px;color:#dce7fa;margin-bottom:9px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #354a6e;background:#0a1223;color:white;font-size:15px;outline:none;margin-bottom:17px;transition:.3s;color-scheme:dark}
+input:focus{border-color:#5797ff;box-shadow:0 0 0 3px #438cff20}
 input::placeholder{color:#72839f}
-
-button{
-  width:100%;
-  padding:15px;
-  margin-top:5px;
-  border:0;
-  border-radius:10px;
-  color:white;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
-  background:linear-gradient(100deg,#2878ff,#7653ed);
-  box-shadow:0 7px 20px #367aff35;
-  transition:transform .25s,box-shadow .25s,filter .25s;
-  position:relative;
-  overflow:hidden;
-}
-
-button::before{
-  content:"";
-  position:absolute;
-  top:0;
-  left:-120%;
-  width:70%;
-  height:100%;
-  background:linear-gradient(110deg,transparent,#ffffff55,transparent);
-  transform:skewX(-25deg);
-  animation:buttonShine 4s infinite;
-}
-
-@keyframes buttonShine{
-  0%,55%{left:-120%}
-  100%{left:150%}
-}
-
-button:hover{
-  transform:translateY(-2px);
-  box-shadow:0 10px 27px #558bff55;
-  filter:brightness(1.13);
-}
-
+button{width:100%;padding:15px;margin-top:5px;border:0;border-radius:10px;color:white;font-size:14px;font-weight:bold;cursor:pointer;background:linear-gradient(100deg,#2878ff,#7653ed);box-shadow:0 7px 20px #367aff35;transition:transform .25s,box-shadow .25s,filter .25s;position:relative;overflow:hidden}
+button::before{content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;background:linear-gradient(110deg,transparent,#ffffff55,transparent);transform:skewX(-25deg);animation:buttonShine 4s infinite}
+@keyframes buttonShine{0%,55%{left:-120%}100%{left:150%}}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 27px #558bff55;filter:brightness(1.13)}
 button:active{transform:scale(.98)}
 button:disabled{opacity:.55;cursor:wait;transform:none}
-
-#msg,.error{
-  margin-top:13px;
-  font-size:12px;
-  color:#ffcc80;
-  line-height:1.6;
-  text-align:center;
-}
-
-.security{
-  margin-top:20px;
-  color:#a2b7d5;
-  font-size:12px;
-  text-align:center;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:7px;
-}
-
+#msg,.error{margin-top:13px;font-size:12px;color:#ffcc80;line-height:1.6;text-align:center}
+.security{margin-top:20px;color:#a2b7d5;font-size:12px;text-align:center;display:flex;justify-content:center;align-items:center;gap:7px}
 .security span{color:#42e69a;font-size:16px}
-
-.footer{
-  margin-top:19px;
-  color:#65728d;
-  font-size:11px;
-  text-align:center;
-}
-
+.footer{margin-top:19px;color:#65728d;font-size:11px;text-align:center}
 .hidden{display:none!important}
-
-/* NEW YEAR OFFER */
-.offer-card{
-  position:relative;
-  overflow:hidden;
-  padding:20px 18px;
-  margin-bottom:22px;
-  border-radius:15px;
-  border:1px solid #80612c;
-  background:
-    radial-gradient(ellipse at top right,#9a6a242c,transparent 65%),
-    linear-gradient(145deg,#24213a,#171a2b);
-  box-shadow:0 10px 28px #0003,inset 0 1px #ffffff12;
-}
-
-.offer-top{
-  text-align:center;
-  color:#ffd477;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2px;
-  margin-bottom:14px;
-}
-
-.offer-heading{
-  text-align:center;
-  font-size:19px;
-  font-weight:800;
-  line-height:1.4;
-  margin-bottom:7px;
-}
-
-.offer-subtitle{
-  text-align:center;
-  color:#aab8d0;
-  font-size:12px;
-  line-height:1.6;
-  margin-bottom:17px;
-}
-
-.price-area{
-  text-align:center;
-  padding:14px;
-  border-radius:12px;
-  background:#090f1c99;
-  border:1px solid #ffffff12;
-}
-
-.regular-label{
-  color:#aab8d0;
-  font-size:11px;
-  margin-bottom:5px;
-}
-
-.old-price{
-  font-size:22px;
-  color:#aab4c7;
-  text-decoration:line-through;
-  text-decoration-color:#ff7272;
-  text-decoration-thickness:2px;
-}
-
-.offer-label{
-  color:#b8c8df;
-  font-size:11px;
-  margin-top:12px;
-  margin-bottom:3px;
-}
-
-.new-price{
-  color:#64efa9;
-  font-size:39px;
-  font-weight:900;
-  letter-spacing:-1px;
-  text-shadow:0 0 20px #42e69a33;
-}
-
-.savings{
-  display:inline-block;
-  margin-top:8px;
-  padding:6px 13px;
-  border-radius:30px;
-  background:#174b38;
-  border:1px solid #318b65;
-  color:#8bffc1;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.5px;
-}
-
-.offer-benefits{
-  margin-top:17px;
-  display:grid;
-  gap:12px;
-}
-
-.benefit{
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  color:#e4edfc;
-  font-size:12px;
-  line-height:1.6;
-}
-
-.benefit-icon{
-  flex-shrink:0;
-  color:#53e7a2;
-  font-size:16px;
-}
-
+.offer-card{position:relative;overflow:hidden;padding:20px 18px;margin-bottom:22px;border-radius:15px;border:1px solid #80612c;background:radial-gradient(ellipse at top right,#9a6a242c,transparent 65%),linear-gradient(145deg,#24213a,#171a2b);box-shadow:0 10px 28px #0003,inset 0 1px #ffffff12}
+.offer-top{text-align:center;color:#ffd477;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:14px}
+.offer-heading{text-align:center;font-size:19px;font-weight:800;line-height:1.4;margin-bottom:7px}
+.offer-subtitle{text-align:center;color:#aab8d0;font-size:12px;line-height:1.6;margin-bottom:17px}
+.price-area{text-align:center;padding:14px;border-radius:12px;background:#090f1c99;border:1px solid #ffffff12}
+.regular-label{color:#aab8d0;font-size:11px;margin-bottom:5px}
+.old-price{font-size:22px;color:#aab4c7;text-decoration:line-through;text-decoration-color:#ff7272;text-decoration-thickness:2px}
+.offer-label{color:#b8c8df;font-size:11px;margin-top:12px;margin-bottom:3px}
+.new-price{color:#64efa9;font-size:39px;font-weight:900;letter-spacing:-1px;text-shadow:0 0 20px #42e69a33}
+.savings{display:inline-block;margin-top:8px;padding:6px 13px;border-radius:30px;background:#174b38;border:1px solid #318b65;color:#8bffc1;font-size:11px;font-weight:800;letter-spacing:.5px}
+.offer-benefits{margin-top:17px;display:grid;gap:12px}
+.benefit{display:flex;align-items:flex-start;gap:10px;color:#e4edfc;font-size:12px;line-height:1.6}
+.benefit-icon{flex-shrink:0;color:#53e7a2;font-size:16px}
 .benefit strong{color:#fff}
-
-.free-tag{
-  display:inline-block;
-  margin-left:5px;
-  padding:2px 6px;
-  border-radius:4px;
-  background:#174b38;
-  color:#8bffc1;
-  font-size:9px;
-  font-weight:bold;
-}
-
-.offer-note{
-  color:#94a5c1;
-  font-size:10px;
-  line-height:1.6;
-  text-align:center;
-  margin-top:15px;
-}
-
-/* BINANCE */
-.binance-card{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:17px;
-  border-radius:13px;
-  border:1px solid #34496b;
-  background:linear-gradient(145deg,#101d31,#0a1425);
-  box-shadow:inset 0 1px 0 #ffffff0b,0 8px 20px #0003;
-  margin-bottom:20px;
-}
-
-.binance-icon{
-  width:48px;
-  height:48px;
-  flex-shrink:0;
-  filter:drop-shadow(0 0 8px #f0b90b33);
-}
-
-.binance-info strong{
-  display:block;
-  font-size:17px;
-  letter-spacing:.3px;
-}
-
-.binance-info small{
-  display:block;
-  color:#a5b3ce;
-  margin-top:5px;
-  font-size:12px;
-}
-
-.payment-amount{
-  border:1px solid #4c704e;
-  background:linear-gradient(135deg,#142d29,#101f29);
-  border-radius:13px;
-  padding:17px;
-  text-align:center;
-  margin-bottom:18px;
-}
-
-.payment-amount small{
-  display:block;
-  color:#a8c5b5;
-  font-size:11px;
-  letter-spacing:1px;
-  margin-bottom:6px;
-}
-
-.payment-amount strong{
-  display:block;
-  color:#65efa9;
-  font-size:30px;
-  font-weight:900;
-}
-
-.payment-amount span{
-  display:block;
-  color:#a9bdd0;
-  font-size:11px;
-  margin-top:5px;
-}
-
-.uid-box{
-  background:#091625;
-  border:1px solid #34496b;
-  border-radius:12px;
-  padding:18px;
-  text-align:center;
-  margin:15px 0 20px;
-  box-shadow:inset 0 0 20px #0004;
-}
-
-.uid-label{
-  color:#9baac4;
-  font-size:11px;
-  letter-spacing:1.5px;
-  margin-bottom:10px;
-}
-
-.uid-number{
-  font-size:27px;
-  font-weight:800;
-  letter-spacing:2px;
-  color:#f0b90b;
-  text-shadow:0 0 15px #f0b90b33;
-  user-select:all;
-}
-
-.copy-note{
-  font-size:11px;
-  color:#8fa4c1;
-  margin-top:8px;
-  min-height:15px;
-}
-
-.instructions{
-  list-style:none;
-  counter-reset:payment;
-  margin:15px 0 18px;
-}
-
-.instructions li{
-  counter-increment:payment;
-  position:relative;
-  padding:9px 0 9px 39px;
-  color:#c7d4e8;
-  font-size:13px;
-  line-height:1.55;
-  border-bottom:1px solid #ffffff0b;
-}
-
-.instructions li:before{
-  content:counter(payment);
-  position:absolute;
-  left:0;
-  top:8px;
-  width:25px;
-  height:25px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#2878ff,#7653ed);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:11px;
-  font-weight:bold;
-  box-shadow:0 0 10px #367aff44;
-}
-
-.notice{
-  padding:13px;
-  border-radius:10px;
-  border:1px solid #65552d;
-  background:#302813;
-  color:#ffe5a0;
-  font-size:12px;
-  line-height:1.7;
-  margin:17px 0;
-}
-
-/* SUCCESS SCREEN ANIMATION */
-.success-icon{
-  width:72px;
-  height:72px;
-  border-radius:50%;
-  border:2px solid #42e69a;
-  color:#42e69a;
-  font-size:39px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin:0 auto 18px;
-  box-shadow:0 0 25px #42e69a44;
-  animation:successPop .65s cubic-bezier(.17,.67,.3,1.3) both,
-            successGlow 2s ease-in-out 1s infinite alternate;
-}
-
-@keyframes successPop{
-  from{transform:scale(.2) rotate(-30deg);opacity:0}
-  to{transform:scale(1) rotate(0);opacity:1}
-}
-
-@keyframes successGlow{
-  from{box-shadow:0 0 12px #42e69a33}
-  to{box-shadow:0 0 30px #42e69a99,0 0 55px #42e69a33}
-}
-
-.success-text{
-  text-align:center;
-  color:#70e9a7;
-  font-size:22px;
-  font-weight:bold;
-  margin-bottom:13px;
-}
-
-.pending{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  color:#f0c45b;
-  text-align:center;
-  font-size:12px;
-  font-weight:bold;
-  margin-top:18px;
-  letter-spacing:1px;
-  padding:14px;
-  background:#302813;
-  border:1px solid #65552d;
-  border-radius:10px;
-}
-
-.pending-dot{
-  width:9px;
-  height:9px;
-  flex-shrink:0;
-  border-radius:50%;
-  background:#f0c45b;
-  box-shadow:0 0 10px #f0c45b;
-  animation:pendingPulse 1.2s ease-in-out infinite;
-}
-
-@keyframes pendingPulse{
-  0%,100%{opacity:.45;transform:scale(.8)}
-  50%{opacity:1;transform:scale(1.2)}
-}
-
-.success-detail{
-  margin-top:18px;
-  padding:14px;
-  background:#0b1727;
-  border:1px solid #34496b;
-  border-radius:11px;
-  color:#c3d2e9;
-  font-size:12px;
-  line-height:1.8;
-}
-
+.free-tag{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:4px;background:#174b38;color:#8bffc1;font-size:9px;font-weight:bold}
+.offer-note{color:#94a5c1;font-size:10px;line-height:1.6;text-align:center;margin-top:15px}
+.binance-card{display:flex;align-items:center;gap:13px;padding:17px;border-radius:13px;border:1px solid #34496b;background:linear-gradient(145deg,#101d31,#0a1425);box-shadow:inset 0 1px 0 #ffffff0b,0 8px 20px #0003;margin-bottom:20px}
+.binance-icon{width:48px;height:48px;flex-shrink:0;filter:drop-shadow(0 0 8px #f0b90b33)}
+.binance-info strong{display:block;font-size:17px;letter-spacing:.3px}
+.binance-info small{display:block;color:#a5b3ce;margin-top:5px;font-size:12px}
+.payment-amount{border:1px solid #4c704e;background:linear-gradient(135deg,#142d29,#101f29);border-radius:13px;padding:17px;text-align:center;margin-bottom:18px}
+.payment-amount small{display:block;color:#a8c5b5;font-size:11px;letter-spacing:1px;margin-bottom:6px}
+.payment-amount strong{display:block;color:#65efa9;font-size:30px;font-weight:900}
+.payment-amount span{display:block;color:#a9bdd0;font-size:11px;margin-top:5px}
+.uid-box{background:#091625;border:1px solid #34496b;border-radius:12px;padding:18px;text-align:center;margin:15px 0 20px;box-shadow:inset 0 0 20px #0004}
+.uid-label{color:#9baac4;font-size:11px;letter-spacing:1.5px;margin-bottom:10px}
+.uid-number{font-size:27px;font-weight:800;letter-spacing:2px;color:#f0b90b;text-shadow:0 0 15px #f0b90b33;user-select:all}
+.copy-note{font-size:11px;color:#8fa4c1;margin-top:8px;min-height:15px}
+.instructions{list-style:none;counter-reset:payment;margin:15px 0 18px}
+.instructions li{counter-increment:payment;position:relative;padding:9px 0 9px 39px;color:#c7d4e8;font-size:13px;line-height:1.55;border-bottom:1px solid #ffffff0b}
+.instructions li:before{content:counter(payment);position:absolute;left:0;top:8px;width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,#2878ff,#7653ed);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:bold;box-shadow:0 0 10px #367aff44}
+.notice{padding:13px;border-radius:10px;border:1px solid #65552d;background:#302813;color:#ffe5a0;font-size:12px;line-height:1.7;margin:17px 0}
+.success-icon{width:72px;height:72px;border-radius:50%;border:2px solid #42e69a;color:#42e69a;font-size:39px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 0 25px #42e69a44;animation:successPop .65s cubic-bezier(.17,.67,.3,1.3) both,successGlow 2s ease-in-out 1s infinite alternate}
+@keyframes successPop{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes successGlow{from{box-shadow:0 0 12px #42e69a33}to{box-shadow:0 0 30px #42e69a99,0 0 55px #42e69a33}}
+.success-text{text-align:center;color:#70e9a7;font-size:22px;font-weight:bold;margin-bottom:13px}
+.pending{display:flex;align-items:center;justify-content:center;gap:9px;color:#f0c45b;text-align:center;font-size:12px;font-weight:bold;margin-top:18px;letter-spacing:1px;padding:14px;background:#302813;border:1px solid #65552d;border-radius:10px}
+.pending-dot{width:9px;height:9px;flex-shrink:0;border-radius:50%;background:#f0c45b;box-shadow:0 0 10px #f0c45b;animation:pendingPulse 1.2s ease-in-out infinite}
+@keyframes pendingPulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.success-detail{margin-top:18px;padding:14px;background:#0b1727;border:1px solid #34496b;border-radius:11px;color:#c3d2e9;font-size:12px;line-height:1.8}
 .success-detail strong{color:#fff}
-
-.success-thanks{
-  color:#8fa4c1;
-  font-size:12px;
-  line-height:1.7;
-  text-align:center;
-  margin-top:18px;
-}
-
+.success-thanks{color:#8fa4c1;font-size:12px;line-height:1.7;text-align:center;margin-top:18px}
+.email-notice{color:#ffcc80;font-size:12px;line-height:1.6;text-align:center;margin-top:12px}
+.activation-button{display:block;text-align:center;text-decoration:none;width:100%;padding:15px;margin-top:18px;border-radius:10px;color:white;font-size:14px;font-weight:bold;background:linear-gradient(100deg,#2878ff,#7653ed);box-shadow:0 7px 20px #367aff35}
 @media(max-width:760px){
-  body{
-    padding:20px 14px;
-    align-items:flex-start;
-  }
-
-  .main-layout{
-    grid-template-columns:1fr;
-    gap:15px;
-    max-width:490px;
-  }
-
-  .brand-section{
-    position:relative;
-    top:auto;
-    left:auto;
-    transform:none;
-    width:auto;
-    min-height:auto;
-    margin:0 auto;
-  }
-
-  .logo-frame{padding:8px}
-  .logo{max-width:min(100%,230px);max-height:110px}
-
-  .activation-section{
-    grid-column:1;
-    max-width:530px;
-  }
-
-  .heading-area{margin-bottom:17px}
-  .heading-area h1{font-size:25px}
-  .heading-area h2{font-size:18px}
-  .card{padding:23px 19px}
-  .footer{margin-top:13px}
+body{padding:20px 14px;align-items:flex-start}
+.main-layout{grid-template-columns:1fr;gap:15px;max-width:490px}
+.brand-section{position:relative;top:auto;left:auto;transform:none;width:auto;min-height:auto;margin:0 auto}
+.logo-frame{padding:8px}
+.logo{max-width:min(100%,230px);max-height:110px}
+.activation-section{grid-column:1;max-width:530px}
+.heading-area{margin-bottom:17px}
+.heading-area h1{font-size:25px}
+.heading-area h2{font-size:18px}
+.card{padding:23px 19px}
+.footer{margin-top:13px}
 }
-
-@media(max-width:380px){
-  .heading-area h1{font-size:22px}
-  .card{padding:20px 16px}
-  .new-price{font-size:34px}
-}
+@media(max-width:380px){.heading-area h1{font-size:22px}.card{padding:20px 16px}.new-price{font-size:34px}}
 </style>
 </head>
 
 <body>
-
 <canvas id="marketChart"></canvas>
 
 <div class="main-layout">
-
-  <section class="brand-section">
-    <div class="logo-frame">
-      <img src="quotex-pro.png" class="logo" alt="QUOTEX PRO">
-    </div>
-  </section>
-
-  <section class="activation-section">
-
-    <div class="heading-area">
-      <h1>Get Access to 2 AI Bots with One Activation!</h1>
-      <h2>NEW YEAR 2027 SPECIAL OFFER</h2>
-      <p>
-        One special offer. Two powerful AI Bots.<br>
-        Get started with your activation today.
-      </p>
-    </div>
-
-    <div class="card">
-
-      <div class="progress">
-        <span id="bar1" class="active"></span>
-        <span id="bar2"></span>
-        <span id="bar3"></span>
-      </div>
-
-      <!-- STEP 1 -->
-
-      <div id="stepOne">
-
-        <div class="step">STEP 01 / 03</div>
-
-        <div class="offer-card">
-
-          <div class="offer-top">
-            ✨ NEW YEAR 2027 SPECIAL OFFER ✨
-          </div>
-
-          <div class="offer-heading">
-            Unlock Access to 2 AI Bots!
-          </div>
-
-          <div class="offer-subtitle">
-            Get both AI Bots with one special New Year deal.
-          </div>
-
-          <div class="price-area">
-
-            <div class="regular-label">REGULAR VALUE</div>
-            <div class="old-price">$150</div>
-
-            <div class="offer-label">YOUR SPECIAL OFFER</div>
-            <div class="new-price">$50 USD</div>
-
-            <div class="savings">SAVE $100</div>
-
-          </div>
-
-          <div class="offer-benefits">
-
-            <div class="benefit">
-              <span class="benefit-icon">✓</span>
-              <div>
-                <strong>QX Pro – AI Agent Bot</strong><br>
-                Get access after successful activation.
-              </div>
-            </div>
-
-            <div class="benefit">
-              <span class="benefit-icon">🎁</span>
-              <div>
-                <strong>AI Winning Candles Bot</strong>
-                <span class="free-tag">FREE</span><br>
-                Latest 2027 Version – Included in this offer.
-              </div>
-            </div>
-
-          </div>
-
-          <div class="offer-note">
-            Both bot access details will be provided after successful payment verification and activation.
-          </div>
-
-        </div>
-
-        <h3>Let's Get Started</h3>
-
-        <p class="description">
-          Enter your details below to continue to the secure payment page.
-          Use the email address where you want to receive your activation update.
-        </p>
-
-        <label for="customerName">Full Name</label>
-        <input id="customerName" type="text"
-          placeholder="Enter your full name"
-          autocomplete="name">
-
-        <label for="customerEmail">Email Address</label>
-        <input id="customerEmail" type="email"
-          placeholder="Enter your email address"
-          autocomplete="email">
-
-        <button id="continueButton" onclick="continuePurchase()">
-          CONTINUE TO PAYMENT
-        </button>
-
-      </div>
-
-      <!-- STEP 2: BINANCE PAY -->
-
-      <div id="stepTwo" class="hidden">
-
-        <div class="step">STEP 02 / 03</div>
-
-        <h3>Complete Your Payment</h3>
-
-        <p class="description">
-          You are getting access to both AI Bots through our New Year 2027 offer.
-          Follow the payment instructions below.
-        </p>
-
-        <div class="payment-amount">
-          <small>YOUR NEW YEAR OFFER AMOUNT</small>
-          <strong>$50 USD</strong>
-          <span>One payment for access to both AI Bots</span>
-        </div>
-
-        <div class="binance-card">
-
-          <svg class="binance-icon" viewBox="0 0 100 100" aria-label="Binance Pay logo">
-            <g fill="#F0B90B">
-              <path d="M50 5 62 17 50 29 38 17Z"/>
-              <path d="M25 30 37 42 25 54 13 42Z"/>
-              <path d="M75 30 87 42 75 54 63 42Z"/>
-              <path d="M50 55 62 67 50 79 38 67Z"/>
-              <path d="M50 32 68 50 56 62 50 56 44 62 32 50Z"/>
-            </g>
-          </svg>
-
-          <div class="binance-info">
-            <strong>Binance Pay</strong>
-            <small>Selected payment method</small>
-          </div>
-
-        </div>
-
-        <div class="uid-box">
-          <div class="uid-label">BINANCE PAY RECEIVER UID</div>
-          <div class="uid-number">1062095122</div>
-          <div class="copy-note" id="copyNote">
-            Tap and hold the UID to select and copy it.
-          </div>
-        </div>
-
-        <h3 style="font-size:16px">How to Pay</h3>
-
-        <ol class="instructions">
-          <li>Open your Binance application.</li>
-          <li>Go to Binance Pay and select Send.</li>
-          <li>Select Binance ID as the recipient type.</li>
-          <li>Enter the receiver UID shown above: 1062095122.</li>
-          <li>Carefully check the UID and payment details displayed in your Binance app.</li>
-          <li>Enter the equivalent of $50 USD and confirm the payment.</li>
-          <li>Keep your Binance transaction reference for the next step.</li>
-        </ol>
-
-        <div class="notice">
-          <strong>Important Payment Notice</strong><br>
-          Before confirming your payment, make sure the Binance Pay UID
-          and displayed payment details match the information on this page.
-          Do not proceed if anything looks incorrect. Never share your
-          Binance password, OTP or PIN.
-        </div>
-
-        <button id="sentButton" onclick="showProofStep()">
-          I HAVE SENT THE PAYMENT
-        </button>
-
-      </div>
-
-      <!-- STEP 3: PAYMENT DETAILS -->
-
-      <div id="stepThree" class="hidden">
-
-        <div class="step">STEP 03 / 03</div>
-
-        <h3>Submit Your Payment Details</h3>
-
-        <p class="description">
-          Enter your Binance transaction reference and the date and time
-          of your payment so our team can review your submission.
-        </p>
-
-        <div class="payment-amount">
-          <small>PAYMENT BEING SUBMITTED</small>
-          <strong>$50 USD</strong>
-          <span>New Year 2027 Special Offer</span>
-        </div>
-
-        <label for="proofName">Full Name</label>
-        <input id="proofName" type="text" readonly>
-
-        <label for="proofEmail">Email Address</label>
-        <input id="proofEmail" type="email" readonly>
-
-        <label>Payment Method</label>
-        <input type="text" value="Binance Pay" readonly>
-
-        <label for="transactionId">Transaction ID / Reference</label>
-        <input id="transactionId" type="text"
-          placeholder="Enter Binance transaction reference"
-          autocomplete="off">
-
-        <label for="paymentDateTime">Payment Date &amp; Time</label>
-        <input id="paymentDateTime" type="datetime-local">
-
-        <p class="description" style="font-size:11px;margin-top:-7px;margin-bottom:15px">
-          Select the date and time when you sent your Binance payment.
-        </p>
-
-        <div class="notice">
-          Your transaction details will be submitted to our team for manual
-          verification. Submitting these details does not mean your payment
-          has already been approved.
-        </div>
-
-        <button id="submitButton" onclick="submitProof()">
-          SUBMIT PAYMENT PROOF
-        </button>
-
-        <div class="error" id="proofError"></div>
-
-      </div>
-
-      <!-- FINAL SCREEN -->
-
-      <div id="successStep" class="hidden">
-
-        <div class="success-icon">✓</div>
-
-        <div class="success-text">Submission Successful!</div>
-
-        <h3 style="text-align:center;font-size:19px;margin-bottom:12px">
-          Your Payment Is Under Review
-        </h3>
-
-        <p class="description" style="text-align:center">
-          We have successfully received your payment details.
-          Your submission is now waiting for verification by our team.
-        </p>
-
-        <div class="pending">
-          <span class="pending-dot"></span>
-          PAYMENT VERIFICATION IN PROGRESS
-        </div>
-
-        <div class="success-detail">
-          <strong>What Happens Next?</strong><br><br>
-
-          1. Our team will review your Binance transaction details.<br><br>
-
-          2. Your payment will normally be verified within 24 to 48 hours.<br><br>
-
-          3. Once your payment is successfully verified and approved,
-          your activation key will be issued.<br><br>
-
-          4. You will receive an email containing your activation key
-          and access instructions for both AI Bots.
-        </div>
-
-        <p class="success-thanks">
-          Please check your email inbox after the verification period.
-          Also check your spam or junk folder if needed.<br><br>
-          Thank you for your patience and for choosing our AI Bots!
-        </p>
-
-      </div>
-
-      <p id="msg"></p>
-
-      <div class="security">
-        <span>🔒</span>
-        Secure Checkout • Protected Submission
-      </div>
-
-    </div>
-
-    <div class="footer">
-      © 2027 AI Agent Bot Activation Setup. All rights reserved.
-    </div>
-
-  </section>
+<section class="brand-section">
+<div class="logo-frame">
+<img src="quotex-pro.png" class="logo" alt="QUOTEX PRO">
+</div>
+</section>
+
+<section class="activation-section">
+<div class="heading-area">
+<h1>Get Access to 2 AI Bots with One Activation!</h1>
+<h2>NEW YEAR 2027 SPECIAL OFFER</h2>
+<p>One special offer. Two powerful AI Bots.<br>Get started with your activation today.</p>
+</div>
+
+<div class="card">
+<div class="progress">
+<span id="bar1" class="active"></span>
+<span id="bar2"></span>
+<span id="bar3"></span>
+</div>
+
+<div id="stepOne">
+<div class="step">STEP 01 / 03</div>
+<div class="offer-card">
+<div class="offer-top">✨ NEW YEAR 2027 SPECIAL OFFER ✨</div>
+<div class="offer-heading">Unlock Access to 2 AI Bots!</div>
+<div class="offer-subtitle">Get both AI Bots with one special New Year deal.</div>
+<div class="price-area">
+<div class="regular-label">REGULAR VALUE</div>
+<div class="old-price">$150</div>
+<div class="offer-label">YOUR SPECIAL OFFER</div>
+<div class="new-price">$50 USD</div>
+<div class="savings">SAVE $100</div>
+</div>
+<div class="offer-benefits">
+<div class="benefit"><span class="benefit-icon">✓</span><div><strong>QX Pro – AI Agent Bot</strong><br>Get access after successful activation.</div></div>
+<div class="benefit"><span class="benefit-icon">🎁</span><div><strong>AI Winning Candles Bot</strong> <span class="free-tag">FREE</span><br>Latest 2027 Version – Included in this offer.</div></div>
+</div>
+<div class="offer-note">Both bot access details will be provided after successful payment verification and activation.</div>
+</div>
+
+<h3>Let's Get Started</h3>
+<p class="description">Enter your details below to continue to the secure payment page. Use the email address where you want to receive your activation update.</p>
+<label for="customerName">Full Name</label>
+<input id="customerName" type="text" placeholder="Enter your full name" autocomplete="name">
+<label for="customerEmail">Email Address</label>
+<input id="customerEmail" type="email" placeholder="Enter your email address" autocomplete="email">
+<button id="continueButton" onclick="continuePurchase()">CONTINUE TO PAYMENT</button>
+</div>
+
+<div id="stepTwo" class="hidden">
+<div class="step">STEP 02 / 03</div>
+<h3>Complete Your Payment</h3>
+<p class="description">You are getting access to both AI Bots through our New Year 2027 offer. Follow the payment instructions below.</p>
+<div class="payment-amount"><small>YOUR NEW YEAR OFFER AMOUNT</small><strong>$50 USD</strong><span>One payment for access to both AI Bots</span></div>
+<div class="binance-card">
+<svg class="binance-icon" viewBox="0 0 100 100" aria-label="Binance Pay logo">
+<g fill="#F0B90B">
+<path d="M50 5 62 17 50 29 38 17Z"/>
+<path d="M25 30 37 42 25 54 13 42Z"/>
+<path d="M75 30 87 42 75 54 63 42Z"/>
+<path d="M50 55 62 67 50 79 38 67Z"/>
+<path d="M50 32 68 50 56 62 50 56 44 62 32 50Z"/>
+</g>
+</svg>
+<div class="binance-info"><strong>Binance Pay</strong><small>Selected payment method</small></div>
+</div>
+<div class="uid-box">
+<div class="uid-label">BINANCE PAY RECEIVER UID</div>
+<div class="uid-number">1062095122</div>
+<div class="copy-note" id="copyNote">Tap and hold the UID to select and copy it.</div>
+</div>
+<h3 style="font-size:16px">How to Pay</h3>
+<ol class="instructions">
+<li>Open your Binance application.</li>
+<li>Go to Binance Pay and select Send.</li>
+<li>Select Binance ID as the recipient type.</li>
+<li>Enter the receiver UID shown above: 1062095122.</li>
+<li>Carefully check the UID and payment details displayed in your Binance app.</li>
+<li>Enter the equivalent of $50 USD and confirm the payment.</li>
+<li>Keep your Binance transaction reference for the next step.</li>
+</ol>
+<div class="notice"><strong>Important Payment Notice</strong><br>Before confirming your payment, make sure the Binance Pay UID and displayed payment details match the information on this page. Do not proceed if anything looks incorrect. Never share your Binance password, OTP or PIN.</div>
+<button id="sentButton" onclick="showProofStep()">I HAVE SENT THE PAYMENT</button>
+</div>
+
+<div id="stepThree" class="hidden">
+<div class="step">STEP 03 / 03</div>
+<h3>Submit Your Payment Details</h3>
+<p class="description">Enter your Binance transaction reference and the date and time of your payment so our team can review your submission.</p>
+<div class="payment-amount"><small>PAYMENT BEING SUBMITTED</small><strong>$50 USD</strong><span>New Year 2027 Special Offer</span></div>
+<label for="proofName">Full Name</label>
+<input id="proofName" type="text" readonly>
+<label for="proofEmail">Email Address</label>
+<input id="proofEmail" type="email" readonly>
+<label>Payment Method</label>
+<input type="text" value="Binance Pay" readonly>
+<label for="transactionId">Transaction ID / Reference</label>
+<input id="transactionId" type="text" placeholder="Enter Binance transaction reference" autocomplete="off">
+<label for="paymentDateTime">Payment Date &amp; Time</label>
+<input id="paymentDateTime" type="datetime-local">
+<p class="description" style="font-size:11px;margin-top:-7px;margin-bottom:15px">Select the date and time when you sent your Binance payment.</p>
+<div class="notice">Your transaction details will be submitted to our team for manual verification. Submitting these details does not mean your payment has already been approved.</div>
+<button id="submitButton" onclick="submitProof()">SUBMIT PAYMENT PROOF</button>
+<div class="error" id="proofError"></div>
+</div>
+
+<div id="successStep" class="hidden">
+<div class="success-icon">✓</div>
+<div class="success-text">Submission Successful!</div>
+<h3 style="text-align:center;font-size:19px;margin-bottom:12px">Your Payment Is Under Review</h3>
+<p class="description" style="text-align:center">We have successfully received your payment details. Your submission is now waiting for verification by our team.</p>
+<div class="pending"><span class="pending-dot"></span>PAYMENT VERIFICATION IN PROGRESS</div>
+<div class="success-detail">
+<strong>What Happens Next?</strong><br><br>
+1. Our team will review your Binance transaction details.<br><br>
+2. Your payment will normally be verified within 24 to 48 hours.<br><br>
+3. Once your payment is successfully verified and approved, your activation key will be issued.<br><br>
+4. You will receive an email containing your activation key and access instructions for both AI Bots.
+</div>
+<p class="success-thanks">Please check your email inbox after the verification period. Also check your spam or junk folder if needed.<br><br>Thank you for your patience and for choosing our AI Bots!</p>
+<div id="emailStatus" class="email-notice"></div>
+<a class="activation-button" href="https://activationsetup.github.io/activation-website/">GO TO ACTIVATION AREA</a>
+</div>
+
+<p id="msg"></p>
+<div class="security"><span>🔒</span>Secure Checkout • Protected Submission</div>
+</div>
+
+<div class="footer">© 2027 AI Agent Bot Activation Setup. All rights reserved.</div>
+</section>
 </div>
 
 <script>
-/* =========================================
-   ORIGINAL ANIMATED MARKET CANDLESTICK BACKGROUND
-   PRESERVED WITHOUT CHANGES
-========================================= */
-
+/* ORIGINAL ANIMATED MARKET CANDLESTICK BACKGROUND - UNCHANGED */
 (function(){
   const canvas=document.getElementById("marketChart");
   const ctx=canvas.getContext("2d");
-
   let width=0,height=0,dpr=1;
   let candles=[];
   let price=50;
@@ -1020,318 +254,147 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
   let candleStart=0;
   let open=50,close=50,high=50,low=50;
   let trend=0,nextTrend=0;
-
   const candleWidth=9;
   const spacing=14;
   const duration=1400;
-
-  function random(min,max){
-    return Math.random()*(max-min)+min;
-  }
-
-  function clamp(v,min,max){
-    return Math.max(min,Math.min(max,v));
-  }
-
+  function random(min,max){return Math.random()*(max-min)+min}
+  function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
   function resize(){
     dpr=Math.min(window.devicePixelRatio||1,2);
-    width=window.innerWidth;
-    height=window.innerHeight;
-
-    canvas.width=width*dpr;
-    canvas.height=height*dpr;
-    canvas.style.width=width+"px";
-    canvas.style.height=height+"px";
-
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=width*dpr;canvas.height=height*dpr;
+    canvas.style.width=width+"px";canvas.style.height=height+"px";
     ctx.setTransform(dpr,0,0,dpr,0,0);
-
-    candles=[];
-    let p=50;
-
-    for(let i=0;i<Math.ceil(width/spacing)+5;i++){
-      const c=makeCandle(p);
-      candles.push(c);
-      p=c.close;
-    }
-
-    price=p;
-    startCandle(performance.now());
+    candles=[];let p=50;
+    for(let i=0;i<Math.ceil(width/spacing)+5;i++){const c=makeCandle(p);candles.push(c);p=c.close}
+    price=p;startCandle(performance.now());
   }
-
   function makeCandle(p){
     const c=clamp(p+random(-5,5),15,85);
-    return{
-      open:p,
-      close:c,
-      high:Math.min(90,Math.max(p,c)+random(1,3)),
-      low:Math.max(10,Math.min(p,c)-random(1,3))
-    };
+    return{open:p,close:c,high:Math.min(90,Math.max(p,c)+random(1,3)),low:Math.max(10,Math.min(p,c)-random(1,3))};
   }
-
-  function startCandle(t){
-    open=price;
-    close=price;
-    high=price;
-    low=price;
-    candleStart=t;
-  }
-
-  function y(v){
-    const h=height*.60;
-    const top=(height-h)/2;
-    return top+((90-v)/80)*h;
-  }
-
+  function startCandle(t){open=price;close=price;high=price;low=price;candleStart=t}
+  function y(v){const h=height*.60;const top=(height-h)/2;return top+((90-v)/80)*h}
   function drawGrid(){
-    const h=height*.60;
-    const top=(height-h)/2;
-
-    ctx.save();
-    ctx.strokeStyle="rgba(112,145,190,.12)";
-    ctx.lineWidth=1;
-
-    for(let yy=top;yy<=top+h;yy+=55){
-      ctx.beginPath();
-      ctx.moveTo(0,yy);
-      ctx.lineTo(width,yy);
-      ctx.stroke();
-    }
-
-    for(let x=0;x<width;x+=65){
-      ctx.beginPath();
-      ctx.moveTo(x,top);
-      ctx.lineTo(x,top+h);
-      ctx.stroke();
-    }
+    const h=height*.60;const top=(height-h)/2;
+    ctx.save();ctx.strokeStyle="rgba(112,145,190,.12)";ctx.lineWidth=1;
+    for(let yy=top;yy<=top+h;yy+=55){ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(width,yy);ctx.stroke()}
+    for(let x=0;x<width;x+=65){ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+h);ctx.stroke()}
     ctx.restore();
   }
-
   function drawCandle(x,c,alpha){
-    const green=c.close>=c.open;
-    const color=green?"#00e6a0":"#ff4969";
-    const top=Math.min(y(c.open),y(c.close));
-    const body=Math.max(3,Math.abs(y(c.open)-y(c.close)));
-
-    ctx.save();
-    ctx.globalAlpha=alpha;
-    ctx.strokeStyle=color;
-    ctx.fillStyle=color;
-    ctx.lineWidth=1.5;
-
-    ctx.beginPath();
-    ctx.moveTo(x+candleWidth/2,y(c.high));
-    ctx.lineTo(x+candleWidth/2,y(c.low));
-    ctx.stroke();
-
-    ctx.shadowColor=color;
-    ctx.shadowBlur=8;
-    ctx.fillRect(x,top,candleWidth,body);
-    ctx.restore();
+    const green=c.close>=c.open;const color=green?"#00e6a0":"#ff4969";
+    const top=Math.min(y(c.open),y(c.close));const body=Math.max(3,Math.abs(y(c.open)-y(c.close)));
+    ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(x+candleWidth/2,y(c.high));ctx.lineTo(x+candleWidth/2,y(c.low));ctx.stroke();
+    ctx.shadowColor=color;ctx.shadowBlur=8;ctx.fillRect(x,top,candleWidth,body);ctx.restore();
   }
-
   function update(t){
     if(t-lastTick<65)return;
-
-    const elapsed=lastTick?Math.min((t-lastTick)/65,3):1;
-    lastTick=t;
-
-    if(t>nextTrend){
-      trend=random(-.8,.8);
-      nextTrend=t+random(3500,8000);
-    }
-
-    const movement=random(-.95,.95)*elapsed+
-      trend*.55*elapsed+(50-price)*.012;
-
-    price=clamp(price+movement,15,85);
-    close=price;
-    high=Math.max(high,close+random(0,.6));
-    low=Math.min(low,close-random(0,.6));
-
+    const elapsed=lastTick?Math.min((t-lastTick)/65,3):1;lastTick=t;
+    if(t>nextTrend){trend=random(-.8,.8);nextTrend=t+random(3500,8000)}
+    const movement=random(-.95,.95)elapsed+trend.55*elapsed+(50-price)*.012;
+    price=clamp(price+movement,15,85);close=price;
+    high=Math.max(high,close+random(0,.6));low=Math.min(low,close-random(0,.6));
     if(t-candleStart>=duration){
       candles.push({open,close,high,low});
       if(candles.length>Math.ceil(width/spacing)+5)candles.shift();
       startCandle(t);
     }
   }
-
   function render(t){
-    requestAnimationFrame(render);
-    update(t);
-    ctx.clearRect(0,0,width,height);
-    drawGrid();
-
-    const progress=clamp((t-candleStart)/duration,0,1);
-    const offset=progress*spacing;
-
+    requestAnimationFrame(render);update(t);ctx.clearRect(0,0,width,height);drawGrid();
+    const progress=clamp((t-candleStart)/duration,0,1);const offset=progress*spacing;
     candles.forEach((c,i)=>{
-      const distance=candles.length-i;
-      const x=width-spacing*(distance+1)-offset;
+      const distance=candles.length-i;const x=width-spacing*(distance+1)-offset;
       if(x>-spacing&&x<width)drawCandle(x,c,.82);
     });
-
-    drawCandle(width-spacing-offset,
-      {open,close,high,low},1);
-
-    ctx.save();
-    ctx.setLineDash([4,5]);
-    ctx.strokeStyle="rgba(0,230,160,.35)";
-    ctx.beginPath();
-    ctx.moveTo(0,y(price));
-    ctx.lineTo(width,y(price));
-    ctx.stroke();
-    ctx.restore();
+    drawCandle(width-spacing-offset,{open,close,high,low},1);
+    ctx.save();ctx.setLineDash([4,5]);ctx.strokeStyle="rgba(0,230,160,.35)";
+    ctx.beginPath();ctx.moveTo(0,y(price));ctx.lineTo(width,y(price));ctx.stroke();ctx.restore();
   }
-
-  window.addEventListener("resize",resize);
-  resize();
-  requestAnimationFrame(render);
+  window.addEventListener("resize",resize);resize();requestAnimationFrame(render);
 })();
 
-/* =========================================
-   STEP NAVIGATION
-========================================= */
-
+/* STEP NAVIGATION */
 let customer={};
-
 function showStep(step){
-  ["stepOne","stepTwo","stepThree","successStep"].forEach(id=>{
-    document.getElementById(id).classList.add("hidden");
-  });
-
+  ["stepOne","stepTwo","stepThree","successStep"].forEach(id=>document.getElementById(id).classList.add("hidden"));
   document.getElementById(step).classList.remove("hidden");
-
-  const number={
-    stepOne:1,
-    stepTwo:2,
-    stepThree:3,
-    successStep:3
-  }[step];
-
-  for(let i=1;i<=3;i++){
-    document.getElementById("bar"+i)
-      .classList.toggle("active",i<=number);
-  }
-
+  const number={stepOne:1,stepTwo:2,stepThree:3,successStep:3}[step];
+  for(let i=1;i<=3;i++)document.getElementById("bar"+i).classList.toggle("active",i<=number);
   window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function continuePurchase(){
   const name=document.getElementById("customerName").value.trim();
   const email=document.getElementById("customerEmail").value.trim();
-  const msg=document.getElementById("msg");
-
-  msg.textContent="";
-
-  if(name.length<2){
-    msg.textContent="Please enter your full name.";
-    return;
-  }
-
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    msg.textContent="Please enter a valid email address.";
-    return;
-  }
-
+  const msg=document.getElementById("msg");msg.textContent="";
+  if(name.length<2){msg.textContent="Please enter your full name.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="Please enter a valid email address.";return}
   customer={name,email};
-
   document.getElementById("proofName").value=name;
   document.getElementById("proofEmail").value=email;
-
   showStep("stepTwo");
 }
+function showProofStep(){showStep("stepThree")}
 
-function showProofStep(){
-  showStep("stepThree");
-}
-
-/* =========================================
-   SUPABASE PAYMENT SUBMISSION
-   SCREENSHOT UPLOAD REMOVED
-========================================= */
-
-const SUPABASE_URL=
-  "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
-
-const SUPABASE_KEY=
-  "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
-
+/* SUPABASE */
+const SUPABASE_URL="https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
+const SUPABASE_KEY="sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
 const TABLE_NAME="payment_submissions";
-
-const db=window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 async function submitProof(){
-
   const error=document.getElementById("proofError");
   const button=document.getElementById("submitButton");
-
   const txid=document.getElementById("transactionId").value.trim();
   const paymentDateTime=document.getElementById("paymentDateTime").value;
-
   error.textContent="";
-
-  if(!txid){
-    error.textContent="Please enter your Binance transaction reference.";
-    return;
-  }
-
-  if(txid.length<5){
-    error.textContent="Please enter a valid transaction reference.";
-    return;
-  }
-
-  if(!paymentDateTime){
-    error.textContent="Please select your payment date and time.";
-    return;
-  }
-
+  if(!txid){error.textContent="Please enter your Binance transaction reference.";return}
+  if(txid.length<5){error.textContent="Please enter a valid transaction reference.";return}
+  if(!paymentDateTime){error.textContent="Please select your payment date and time.";return}
   const selectedDate=new Date(paymentDateTime);
-
-  if(Number.isNaN(selectedDate.getTime())){
-    error.textContent="Please enter a valid payment date and time.";
-    return;
-  }
-
-  button.disabled=true;
-  button.textContent="SUBMITTING DETAILS...";
-
+  if(Number.isNaN(selectedDate.getTime())){error.textContent="Please enter a valid payment date and time.";return}
+  button.disabled=true;button.textContent="SUBMITTING DETAILS...";
   try{
-
-    const {error:insertError}=await db
-      .from(TABLE_NAME)
-      .insert({
-        customer_name:customer.name,
-        customer_email:customer.email,
-        payment_method:"Binance Pay",
-        binance_uid:"1062095122",
-        transaction_id:txid,
-        screenshot_path:null,
-        payment_datetime:selectedDate.toISOString(),
-        status:"pending"
-      });
-
+    const {error:insertError}=await db.from(TABLE_NAME).insert({
+      customer_name:customer.name,
+      customer_email:customer.email,
+      payment_method:"Binance Pay",
+      binance_uid:"1062095122",
+      transaction_id:txid,
+      screenshot_path:null,
+      payment_datetime:selectedDate.toISOString(),
+      status:"pending"
+    });
     if(insertError)throw insertError;
 
+    // Send confirmation email only after the payment submission is saved.
     showStep("successStep");
+    const emailStatus=document.getElementById("emailStatus");
+    emailStatus.textContent="Sending your submission confirmation email...";
 
+    try{
+      const {error:emailError}=await db.functions.invoke("send-payment-email",{
+        body:{
+          customer_name:customer.name,
+          customer_email:customer.email
+        }
+      });
+      if(emailError)throw emailError;
+      emailStatus.textContent="A confirmation email has been sent to your email address. Please also check your spam folder.";
+    }catch(emailError){
+      console.error("Confirmation email error:",emailError);
+      emailStatus.textContent="Your payment details were received, but the confirmation email could not be sent. Please check your email later or contact support.";
+    }
   }catch(e){
-
     console.error("Payment submission error:",e);
-
-    error.textContent=
-      "Your details could not be submitted. Please try again or contact support.";
-
+    error.textContent="Your details could not be submitted. Please try again or contact support.";
   }finally{
-
     button.disabled=false;
     button.textContent="SUBMIT PAYMENT PROOF";
-
   }
 }
 </script>
-
 </body>
 </html>
