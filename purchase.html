@@ -3,386 +3,1074 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Purchase Activation | Quotex Pro</title>
+<title>Pay Now | AI Agent Bot</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
+
 body{
   font-family:Arial,sans-serif;
-  background:#07111f;color:#fff;
-  min-height:100vh;padding:20px;
+  min-height:100vh;
+  color:#fff;
+  background:#070b14;
+  overflow-x:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  position:relative;
+  isolation:isolate;
 }
-body:before{
-  content:"";position:fixed;inset:0;z-index:-1;
+
+#marketChart{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.75;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
   background:
-  radial-gradient(circle at 20% 20%,#142d4a 0,transparent 40%),
-  radial-gradient(circle at 80% 80%,#102a3d 0,transparent 40%);
+    radial-gradient(ellipse at center,transparent 25%,#070b1433 100%),
+    linear-gradient(90deg,#070b1422,#070b1433);
 }
-.chart{
-  position:fixed;inset:0;z-index:-1;opacity:.12;
-  background:repeating-linear-gradient(120deg,
-  transparent 0 35px,#16c784 36px 37px,transparent 38px 70px);
-  animation:move 12s linear infinite;
+
+.main-layout{
+  width:100%;
+  max-width:1120px;
+  display:grid;
+  grid-template-columns:minmax(220px,.75fr) minmax(390px,1.25fr);
+  align-items:center;
+  gap:65px;
+  position:relative;
+  z-index:2;
 }
-@keyframes move{to{background-position:300px 0}}
-.container{max-width:560px;margin:20px auto}
-.header{text-align:center;margin-bottom:25px}
-.logo{width:95px;height:95px;object-fit:contain;margin-bottom:12px}
-.header h1{font-size:25px;color:#fff}
-.header p{color:#9aadc4;font-size:13px;margin-top:8px}
+
+.brand-section{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:300px;
+}
+
+.logo-frame{
+  position:relative;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:12px;
+  border-radius:18px;
+  animation:logoGlow 3s ease-in-out infinite alternate;
+}
+
+.logo{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:280px;
+  object-fit:contain;
+}
+
+@keyframes logoGlow{
+  from{box-shadow:0 0 10px #3185ff22}
+  to{box-shadow:0 0 22px #3185ff55,0 0 38px #7653ed33}
+}
+
+.activation-section{
+  width:100%;
+  max-width:530px;
+  justify-self:center;
+}
+
+.heading-area{
+  text-align:center;
+  margin-bottom:22px;
+}
+
+.heading-area h1{
+  font-size:clamp(24px,4vw,34px);
+  font-weight:800;
+  letter-spacing:1px;
+  line-height:1.35;
+  color:#fff;
+  text-shadow:0 0 18px #478dff55;
+  margin-bottom:9px;
+}
+
+.heading-area h2{
+  font-size:clamp(17px,3vw,22px);
+  font-weight:700;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#69aaff,#b18aff,#69aaff);
+  background-size:200% auto;
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:headingShine 5s linear infinite;
+}
+
+@keyframes headingShine{
+  to{background-position:200% center}
+}
+
+.heading-area p{
+  color:#9baac4;
+  font-size:13px;
+  line-height:1.7;
+  margin-top:12px;
+}
+
 .card{
-  background:#101e30;border:1px solid #243b56;
-  border-radius:16px;padding:23px;margin-bottom:17px;
-  box-shadow:0 12px 35px #0005;
+  width:100%;
+  padding:30px 27px;
+  border:1px solid #34496b;
+  border-radius:20px;
+  background:linear-gradient(145deg,#17233cf2,#10182bf2);
+  box-shadow:
+    0 22px 65px #000b,
+    0 0 30px #347aff16,
+    inset 0 1px 1px #ffffff12;
+  backdrop-filter:blur(14px);
+  animation:cardAppear .7s ease both;
+  transform-style:preserve-3d;
 }
-h2{font-size:19px;margin-bottom:17px}
-label{display:block;font-size:13px;color:#c2cede;margin:14px 0 7px}
+
+@keyframes cardAppear{
+  from{opacity:0;transform:translateY(20px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.progress{
+  display:flex;
+  gap:8px;
+  margin-bottom:25px;
+}
+
+.progress span{
+  height:5px;
+  flex:1;
+  border-radius:10px;
+  background:#34415b;
+  transition:.4s;
+}
+
+.progress span.active{
+  background:linear-gradient(90deg,#348aff,#a06aff);
+  box-shadow:0 0 12px #568bff99;
+}
+
+.step{
+  color:#83b4ff;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.card h3{
+  font-size:21px;
+  line-height:1.4;
+  margin-bottom:10px;
+}
+
+.description{
+  color:#a5b3ce;
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:22px;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  color:#dce7fa;
+  margin-bottom:9px;
+}
+
 input{
-  width:100%;padding:14px;border-radius:9px;
-  border:1px solid #344b65;background:#091625;
-  color:white;font-size:15px;outline:none;
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #354a6e;
+  background:#0a1223;
+  color:white;
+  font-size:15px;
+  outline:none;
+  margin-bottom:17px;
+  transition:.3s;
 }
-input:focus{border-color:#f0b90b}
+
+input:focus{
+  border-color:#5797ff;
+  box-shadow:0 0 0 3px #438cff20;
+}
+
+input::placeholder{color:#72839f}
+
 button{
-  width:100%;padding:14px;border:0;border-radius:9px;
-  font-size:14px;font-weight:bold;cursor:pointer;
-  margin-top:14px;transition:.2s;
+  width:100%;
+  padding:15px;
+  margin-top:5px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(100deg,#2878ff,#7653ed);
+  box-shadow:0 7px 20px #367aff35;
+  transition:transform .25s,box-shadow .25s,filter .25s;
+  position:relative;
+  overflow:hidden;
 }
-button:disabled{opacity:.55;cursor:not-allowed}
-.primary{background:#f0b90b;color:#111}
-.secondary{background:#20364e;color:white;border:1px solid #405570}
-.binance{
-  display:flex;align-items:center;gap:12px;
-  background:#0a1727;border:1px solid #344b65;
-  border-radius:12px;padding:15px;margin-bottom:18px;
+
+button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:70%;
+  height:100%;
+  background:linear-gradient(110deg,transparent,#ffffff55,transparent);
+  transform:skewX(-25deg);
+  animation:buttonShine 4s infinite;
 }
-.binance-icon{width:43px;height:43px;flex-shrink:0}
-.binance strong{font-size:16px}
-.binance small{display:block;color:#9aadc4;margin-top:5px}
-.uid{
-  background:#091625;border:1px dashed #f0b90b;
-  border-radius:10px;padding:16px;text-align:center;
-  margin:16px 0;
+
+@keyframes buttonShine{
+  0%,55%{left:-120%}
+  100%{left:150%}
 }
-.uid strong{font-size:25px;letter-spacing:2px;color:#f0b90b}
-.muted{color:#9aadc4;font-size:13px;line-height:1.7}
-.steps{padding-left:20px;color:#c5d2e1;font-size:14px;line-height:1.9}
-.notice{
-  background:#332a12;border:1px solid #80651c;
-  color:#ffe49b;padding:12px;border-radius:9px;
-  font-size:12px;line-height:1.6;margin-top:14px;
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 27px #558bff55;
+  filter:brightness(1.13);
 }
+
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+
+.secondary-button{
+  background:linear-gradient(100deg,#263b59,#394b70);
+  box-shadow:none;
+}
+
+#msg,.error{
+  margin-top:13px;
+  font-size:12px;
+  color:#ffcc80;
+  line-height:1.6;
+  text-align:center;
+}
+
+.security{
+  margin-top:20px;
+  color:#a2b7d5;
+  font-size:12px;
+  text-align:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+}
+
+.security span{color:#42e69a;font-size:16px}
+
+.footer{
+  margin-top:19px;
+  color:#65728d;
+  font-size:11px;
+  text-align:center;
+}
+
 .hidden{display:none!important}
-.preview{width:100%;max-height:260px;object-fit:contain;
-  margin-top:12px;border-radius:9px;background:#07111f}
-.status{text-align:center;line-height:1.8}
-.success{color:#40d99a;font-size:20px;font-weight:bold}
-.error{color:#ff7777;font-size:13px;margin-top:10px}
-footer{text-align:center;color:#71859d;font-size:12px;padding:15px}
+
+.binance-card{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:17px;
+  border-radius:13px;
+  border:1px solid #34496b;
+  background:linear-gradient(145deg,#101d31,#0a1425);
+  box-shadow:inset 0 1px 0 #ffffff0b,0 8px 20px #0003;
+  margin-bottom:20px;
+}
+
+.binance-icon{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  filter:drop-shadow(0 0 8px #f0b90b33);
+}
+
+.binance-info strong{
+  display:block;
+  font-size:17px;
+  letter-spacing:.3px;
+}
+
+.binance-info small{
+  display:block;
+  color:#a5b3ce;
+  margin-top:5px;
+  font-size:12px;
+}
+
+.uid-box{
+  background:#091625;
+  border:1px solid #34496b;
+  border-radius:12px;
+  padding:18px;
+  text-align:center;
+  margin:15px 0 20px;
+  box-shadow:inset 0 0 20px #0004;
+}
+
+.uid-label{
+  color:#9baac4;
+  font-size:11px;
+  letter-spacing:1.5px;
+  margin-bottom:10px;
+}
+
+.uid-number{
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#f0b90b;
+  text-shadow:0 0 15px #f0b90b33;
+  user-select:all;
+}
+
+.copy-note{
+  font-size:11px;
+  color:#8fa4c1;
+  margin-top:8px;
+  min-height:15px;
+}
+
+.instructions{
+  list-style:none;
+  counter-reset:payment;
+  margin:15px 0 18px;
+}
+
+.instructions li{
+  counter-increment:payment;
+  position:relative;
+  padding:9px 0 9px 39px;
+  color:#c7d4e8;
+  font-size:13px;
+  line-height:1.55;
+  border-bottom:1px solid #ffffff0b;
+}
+
+.instructions li:before{
+  content:counter(payment);
+  position:absolute;
+  left:0;
+  top:8px;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#2878ff,#7653ed);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:bold;
+  box-shadow:0 0 10px #367aff44;
+}
+
+.notice{
+  padding:13px;
+  border-radius:10px;
+  border:1px solid #65552d;
+  background:#302813;
+  color:#ffe5a0;
+  font-size:12px;
+  line-height:1.7;
+  margin:17px 0;
+}
+
+.upload-box{
+  border:1px dashed #52729d;
+  background:#0a1425;
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:16px;
+}
+
+.upload-box input{
+  border:0;
+  background:transparent;
+  padding:7px 0;
+  margin:0;
+  font-size:12px;
+}
+
+.preview{
+  display:block;
+  width:100%;
+  max-height:250px;
+  object-fit:contain;
+  border-radius:10px;
+  margin-top:12px;
+  background:#07111f;
+}
+
+.success-icon{
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  border:2px solid #42e69a;
+  color:#42e69a;
+  font-size:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 18px;
+  box-shadow:0 0 25px #42e69a44;
+  animation:successPop .55s ease both;
+}
+
+@keyframes successPop{
+  from{transform:scale(.2);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.success-text{
+  text-align:center;
+  color:#70e9a7;
+  font-size:19px;
+  font-weight:bold;
+  margin-bottom:13px;
+}
+
+.pending{
+  color:#f0c45b;
+  text-align:center;
+  font-size:12px;
+  font-weight:bold;
+  margin-top:18px;
+  letter-spacing:1px;
+}
+
+.hidden{display:none!important}
+
+@media(max-width:760px){
+  body{padding:20px 14px}
+  .main-layout{
+    grid-template-columns:1fr;
+    gap:15px;
+    max-width:490px;
+  }
+  .brand-section{min-height:auto}
+  .logo-frame{padding:8px}
+  .logo{max-width:min(100%,230px);max-height:110px}
+  .heading-area{margin-bottom:17px}
+  .heading-area h1{font-size:25px}
+  .heading-area h2{font-size:18px}
+  .card{padding:23px 19px}
+  .footer{margin-top:13px}
+}
+
+@media(max-width:380px){
+  .heading-area h1{font-size:22px}
+  .card{padding:20px 16px}
+}
 </style>
 </head>
 
 <body>
-<div class="chart"></div>
 
-<div class="container">
+<canvas id="marketChart"></canvas>
 
-<header class="header">
-  <img src="quotex-pro.png" class="logo" alt="Quotex Pro Logo">
-  <h1>ACTIVATION PURCHASE</h1>
-  <p>Secure Payment • Manual Verification • Official Activation</p>
-</header>
+<div class="main-layout">
 
-<section class="card" id="customerSection">
-  <h2>Customer Information</h2>
-  <p class="muted">Enter your details to continue with your activation purchase.</p>
-
-  <label>Full Name</label>
-  <input id="customerName" type="text" placeholder="Enter your full name" autocomplete="name">
-
-  <label>Email Address</label>
-  <input id="customerEmail" type="email" placeholder="Enter your email" autocomplete="email">
-
-  <button class="primary" id="continueBtn" onclick="continuePurchase()">
-    CONTINUE TO PAYMENT
-  </button>
-  <div class="error" id="customerError"></div>
-</section>
-
-<section class="card hidden" id="paymentSection">
-  <h2>Choose Payment Method</h2>
-
-  <div class="binance">
-    <svg class="binance-icon" viewBox="0 0 100 100" aria-label="Binance">
-      <g fill="#F0B90B">
-        <path d="M50 5 62 17 50 29 38 17Z"/>
-        <path d="M25 30 37 42 25 54 13 42Z"/>
-        <path d="M75 30 87 42 75 54 63 42Z"/>
-        <path d="M50 55 62 67 50 79 38 67Z"/>
-        <path d="M50 32 68 50 56 62 50 56 44 62 32 50Z"/>
-        <path d="M50 83 62 95 50 107 38 95Z"/>
-      </g>
-    </svg>
-    <div>
-      <strong>Binance Pay</strong>
-      <small>Pay securely using your Binance account</small>
+  <section class="brand-section">
+    <div class="logo-frame">
+      <img src="quotex-pro.png" class="logo" alt="QUOTEX PRO">
     </div>
-  </div>
+  </section>
 
-  <div class="uid">
-    <p class="muted">PAYMENT RECEIVER BINANCE UID</p>
-    <strong>1062095122</strong>
-    <button class="secondary" onclick="copyUID()">COPY BINANCE UID</button>
-    <p class="muted" id="copyMessage"></p>
-  </div>
+  <section class="activation-section">
 
-  <h2>How to Make Payment</h2>
-  <ol class="steps">
-    <li>Open your Binance application.</li>
-    <li>Open Binance Pay.</li>
-    <li>Choose the Send option.</li>
-    <li>Select Binance ID as the recipient type.</li>
-    <li>Enter UID: <b>1062095122</b>.</li>
-    <li>Check the receiver's name carefully.</li>
-    <li>Enter the purchase amount and confirm payment.</li>
-  </ol>
+    <div class="heading-area">
+      <h1>Pay Now & Get AI Agent Bot Activation License Key</h1>
+      <h2>SECURE PAYMENT CHECKOUT</h2>
+      <p>
+        Complete your payment securely.<br>
+        Submit your payment proof for verification.
+      </p>
+    </div>
 
-  <div class="notice">
-    Important: Only send payment after confirming the receiver's name
-    inside Binance. Never send money to an unverified recipient.
-    Make sure you pay the exact amount provided by the seller.
-  </div>
+    <div class="card">
 
-  <button class="primary" onclick="showProofForm()">
-    I HAVE SENT THE PAYMENT
-  </button>
-  <button class="secondary" onclick="goBack()">
-    GO BACK
-  </button>
-</section>
+      <div class="progress">
+        <span id="bar1" class="active"></span>
+        <span id="bar2"></span>
+        <span id="bar3"></span>
+      </div>
 
-<section class="card hidden" id="proofSection">
-  <h2>Submit Payment Proof</h2>
-  <p class="muted">Enter your transaction details and upload a clear payment screenshot.</p>
+      <!-- STEP 1 -->
 
-  <label>Full Name</label>
-  <input id="proofName" type="text" readonly>
+      <div id="stepOne">
 
-  <label>Email Address</label>
-  <input id="proofEmail" type="email" readonly>
+        <div class="step">STEP 01 / 03</div>
 
-  <label>Payment Method</label>
-  <input type="text" value="Binance Pay" readonly>
+        <h3>Let's Get Started</h3>
 
-  <label>Transaction ID / Binance Transaction Reference</label>
-  <input id="transactionId" type="text" placeholder="Enter your transaction reference">
+        <p class="description">
+          Enter your details below to continue to the secure payment page.
+        </p>
 
-  <label>Payment Screenshot</label>
-  <input id="paymentScreenshot" type="file" accept="image/png,image/jpeg,image/webp">
+        <label for="customerName">Full Name</label>
+        <input id="customerName" type="text"
+          placeholder="Enter your full name"
+          autocomplete="name">
 
-  <img id="imagePreview" class="preview hidden" alt="Payment screenshot preview">
+        <label for="customerEmail">Email Address</label>
+        <input id="customerEmail" type="email"
+          placeholder="Enter your email address"
+          autocomplete="email">
 
-  <button class="secondary hidden" id="removeImage" onclick="removeImage()">
-    REMOVE SCREENSHOT
-  </button>
+        <button id="continueButton" onclick="continuePurchase()">
+          CONTINUE TO PAYMENT
+        </button>
 
-  <div class="notice">
-    Please upload a genuine payment confirmation screenshot.
-    Your payment will be checked manually by the admin.
-    Uploading a screenshot does not mean your payment is approved.
-  </div>
+      </div>
 
-  <button class="primary" id="submitBtn" onclick="submitProof()">
-    I HAVE PAID — SUBMIT PAYMENT PROOF
-  </button>
+      <!-- STEP 2 -->
 
-  <button class="secondary" onclick="backToPayment()">
-    GO BACK
-  </button>
-  <div class="error" id="proofError"></div>
-</section>
+      <div id="stepTwo" class="hidden">
 
-<section class="card hidden status" id="successSection">
-  <div class="success">PAYMENT PROOF RECEIVED</div>
-  <p class="muted" style="margin-top:12px">
-    Your payment proof has been submitted successfully.
-    Our admin team will verify your payment.
-    Once approved, your activation key will be sent to your email.
-  </p>
-  <p style="margin-top:15px;color:#f0b90b;font-weight:bold">
-    STATUS: PENDING VERIFICATION
-  </p>
-  <p class="muted" style="margin-top:10px">
-    Please do not make another payment or submit the same proof again.
-  </p>
-</section>
+        <div class="step">STEP 02 / 03</div>
 
-<footer>
-  Quotex Pro • Secure Activation System
-</footer>
+        <h3>Complete Your Payment</h3>
 
+        <p class="description">
+          Use Binance Pay to send your payment to the receiver below.
+          Please verify the recipient before confirming.
+        </p>
+
+        <div class="binance-card">
+
+          <svg class="binance-icon" viewBox="0 0 100 100" aria-label="Binance Pay logo">
+            <g fill="#F0B90B">
+              <path d="M50 5 62 17 50 29 38 17Z"/>
+              <path d="M25 30 37 42 25 54 13 42Z"/>
+              <path d="M75 30 87 42 75 54 63 42Z"/>
+              <path d="M50 55 62 67 50 79 38 67Z"/>
+              <path d="M50 32 68 50 56 62 50 56 44 62 32 50Z"/>
+            </g>
+          </svg>
+
+          <div class="binance-info">
+            <strong>Binance Pay</strong>
+            <small>Official payment method</small>
+          </div>
+
+        </div>
+
+        <div class="uid-box">
+          <div class="uid-label">BINANCE PAY RECEIVER UID</div>
+          <div class="uid-number">1062095122</div>
+          <div class="copy-note" id="copyNote">Tap the UID to select it, or copy it manually.</div>
+        </div>
+
+        <h3 style="font-size:16px">Payment Instructions</h3>
+
+        <ol class="instructions">
+          <li>Open your Binance application.</li>
+          <li>Go to Binance Pay and select Send.</li>
+          <li>Select Binance ID as the recipient type.</li>
+          <li>Enter the receiver UID shown above.</li>
+          <li>Verify the recipient's name carefully.</li>
+          <li>Enter the required payment amount and confirm.</li>
+        </ol>
+
+        <div class="notice">
+          <strong>Payment Security Notice</strong><br>
+          Always verify the receiver's identity inside Binance before
+          sending money. Only proceed if the displayed recipient is correct.
+          Never share your Binance password, OTP or PIN.
+        </div>
+
+        <button id="sentButton" onclick="showProofStep()">
+          I HAVE SENT THE PAYMENT
+        </button>
+
+      </div>
+
+      <!-- STEP 3 -->
+
+      <div id="stepThree" class="hidden">
+
+        <div class="step">STEP 03 / 03</div>
+
+        <h3>Submit Payment Confirmation</h3>
+
+        <p class="description">
+          Enter your Binance transaction reference and upload your
+          payment screenshot for manual verification.
+        </p>
+
+        <label for="proofName">Full Name</label>
+        <input id="proofName" type="text" readonly>
+
+        <label for="proofEmail">Email Address</label>
+        <input id="proofEmail" type="email" readonly>
+
+        <label>Payment Method</label>
+        <input type="text" value="Binance Pay" readonly>
+
+        <label for="transactionId">Transaction ID / Reference</label>
+        <input id="transactionId" type="text"
+          placeholder="Enter Binance transaction reference">
+
+        <label for="paymentScreenshot">Payment Screenshot</label>
+
+        <div class="upload-box">
+          <input id="paymentScreenshot" type="file"
+            accept="image/png,image/jpeg,image/webp">
+          <p class="description" style="margin:8px 0 0;font-size:11px">
+            Accepted formats: JPG, PNG, WEBP. Maximum size: 5 MB.
+          </p>
+          <img id="imagePreview" class="preview hidden" alt="Payment preview">
+        </div>
+
+        <div class="notice">
+          Your payment proof will be reviewed by our admin team.
+          Submission does not mean that your payment has already been approved.
+          Your activation key will be issued only after successful verification.
+        </div>
+
+        <button id="submitButton" onclick="submitProof()">
+          SUBMIT PAYMENT PROOF
+        </button>
+
+        <div class="error" id="proofError"></div>
+
+      </div>
+
+      <!-- SUCCESS -->
+
+      <div id="successStep" class="hidden">
+
+        <div class="success-icon">✓</div>
+
+        <div class="success-text">Payment Proof Received</div>
+
+        <p class="description" style="text-align:center">
+          Your payment proof has been submitted.
+          Our team will review your transaction.
+          If approved, your activation license key will be sent
+          to your registered email address.
+        </p>
+
+        <div class="pending">STATUS: PENDING VERIFICATION</div>
+
+      </div>
+
+      <p id="msg"></p>
+
+      <div class="security">
+        <span>🔒</span>
+        Secure Checkout • Protected Submission
+      </div>
+
+    </div>
+
+    <div class="footer">
+      © 2026 AI Agent Bot Activation Setup. All rights reserved.
+    </div>
+
+  </section>
 </div>
 
 <script>
-const SUPABASE_URL = "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
+/* =========================================
+   ANIMATED MARKET CANDLESTICK BACKGROUND
+========================================= */
 
-const BUCKET = "payment-proofs";
-const TABLE = "payment_submissions";
+(function(){
+  const canvas=document.getElementById("marketChart");
+  const ctx=canvas.getContext("2d");
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  let width=0,height=0,dpr=1;
+  let candles=[];
+  let price=50;
+  let lastTick=0;
+  let candleStart=0;
+  let open=50,close=50,high=50,low=50;
+  let trend=0,nextTrend=0;
 
-let customer = {};
-let selectedFile = null;
+  const candleWidth=9;
+  const spacing=14;
+  const duration=1400;
 
-function show(id){
-  ["customerSection","paymentSection","proofSection","successSection"]
-  .forEach(x=>document.getElementById(x).classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
+  function random(min,max){
+    return Math.random()*(max-min)+min;
+  }
+
+  function clamp(v,min,max){
+    return Math.max(min,Math.min(max,v));
+  }
+
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    width=window.innerWidth;
+    height=window.innerHeight;
+
+    canvas.width=width*dpr;
+    canvas.height=height*dpr;
+    canvas.style.width=width+"px";
+    canvas.style.height=height+"px";
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    candles=[];
+    let p=50;
+
+    for(let i=0;i<Math.ceil(width/spacing)+5;i++){
+      const c=makeCandle(p);
+      candles.push(c);
+      p=c.close;
+    }
+
+    price=p;
+    startCandle(performance.now());
+  }
+
+  function makeCandle(p){
+    const c=clamp(p+random(-5,5),15,85);
+    return{
+      open:p,
+      close:c,
+      high:Math.min(90,Math.max(p,c)+random(1,3)),
+      low:Math.max(10,Math.min(p,c)-random(1,3))
+    };
+  }
+
+  function startCandle(t){
+    open=price;
+    close=price;
+    high=price;
+    low=price;
+    candleStart=t;
+  }
+
+  function y(v){
+    const h=height*.60;
+    const top=(height-h)/2;
+    return top+((90-v)/80)*h;
+  }
+
+  function drawGrid(){
+    const h=height*.60;
+    const top=(height-h)/2;
+
+    ctx.save();
+    ctx.strokeStyle="rgba(112,145,190,.12)";
+    ctx.lineWidth=1;
+
+    for(let yy=top;yy<=top+h;yy+=55){
+      ctx.beginPath();
+      ctx.moveTo(0,yy);
+      ctx.lineTo(width,yy);
+      ctx.stroke();
+    }
+
+    for(let x=0;x<width;x+=65){
+      ctx.beginPath();
+      ctx.moveTo(x,top);
+      ctx.lineTo(x,top+h);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawCandle(x,c,alpha){
+    const green=c.close>=c.open;
+    const color=green?"#00e6a0":"#ff4969";
+    const top=Math.min(y(c.open),y(c.close));
+    const body=Math.max(3,Math.abs(y(c.open)-y(c.close)));
+
+    ctx.save();
+    ctx.globalAlpha=alpha;
+    ctx.strokeStyle=color;
+    ctx.fillStyle=color;
+    ctx.lineWidth=1.5;
+
+    ctx.beginPath();
+    ctx.moveTo(x+candleWidth/2,y(c.high));
+    ctx.lineTo(x+candleWidth/2,y(c.low));
+    ctx.stroke();
+
+    ctx.shadowColor=color;
+    ctx.shadowBlur=8;
+    ctx.fillRect(x,top,candleWidth,body);
+    ctx.restore();
+  }
+
+  function update(t){
+    if(t-lastTick<65)return;
+
+    const elapsed=lastTick?Math.min((t-lastTick)/65,3):1;
+    lastTick=t;
+
+    if(t>nextTrend){
+      trend=random(-.8,.8);
+      nextTrend=t+random(3500,8000);
+    }
+
+    const movement=random(-.95,.95)*elapsed+
+      trend*.55*elapsed+(50-price)*.012;
+
+    price=clamp(price+movement,15,85);
+    close=price;
+    high=Math.max(high,close+random(0,.6));
+    low=Math.min(low,close-random(0,.6));
+
+    if(t-candleStart>=duration){
+      candles.push({open,close,high,low});
+      if(candles.length>Math.ceil(width/spacing)+5)candles.shift();
+      startCandle(t);
+    }
+  }
+
+  function render(t){
+    requestAnimationFrame(render);
+    update(t);
+    ctx.clearRect(0,0,width,height);
+    drawGrid();
+
+    const progress=clamp((t-candleStart)/duration,0,1);
+    const offset=progress*spacing;
+
+    candles.forEach((c,i)=>{
+      const distance=candles.length-i;
+      const x=width-spacing*(distance+1)-offset;
+      if(x>-spacing&&x<width)drawCandle(x,c,.82);
+    });
+
+    drawCandle(width-spacing-offset,
+      {open,close,high,low},1);
+
+    ctx.save();
+    ctx.setLineDash([4,5]);
+    ctx.strokeStyle="rgba(0,230,160,.35)";
+    ctx.beginPath();
+    ctx.moveTo(0,y(price));
+    ctx.lineTo(width,y(price));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  window.addEventListener("resize",resize);
+  resize();
+  requestAnimationFrame(render);
+})();
+
+/* =========================================
+   STEP NAVIGATION
+========================================= */
+
+let customer={};
+let selectedFile=null;
+
+function showStep(step){
+  ["stepOne","stepTwo","stepThree","successStep"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById(step).classList.remove("hidden");
+
+  const number={
+    stepOne:1,
+    stepTwo:2,
+    stepThree:3,
+    successStep:3
+  }[step];
+
+  for(let i=1;i<=3;i++){
+    document.getElementById("bar"+i)
+      .classList.toggle("active",i<=number);
+  }
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function continuePurchase(){
   const name=document.getElementById("customerName").value.trim();
   const email=document.getElementById("customerEmail").value.trim();
-  const error=document.getElementById("customerError");
+  const msg=document.getElementById("msg");
 
-  error.textContent="";
+  msg.textContent="";
 
   if(name.length<2){
-    error.textContent="Please enter your full name.";
+    msg.textContent="Please enter your full name.";
     return;
   }
+
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    error.textContent="Please enter a valid email address.";
+    msg.textContent="Please enter a valid email address.";
     return;
   }
 
   customer={name,email};
+
   document.getElementById("proofName").value=name;
   document.getElementById("proofEmail").value=email;
-  show("paymentSection");
+
+  showStep("stepTwo");
 }
 
-async function copyUID(){
-  const message=document.getElementById("copyMessage");
-  try{
-    await navigator.clipboard.writeText("1062095122");
-    message.textContent="Binance UID copied successfully!";
-  }catch(e){
-    message.textContent="Please copy this UID manually: 1062095122";
-  }
+function showProofStep(){
+  showStep("stepThree");
 }
 
-function showProofForm(){
-  show("proofSection");
-}
+/* =========================================
+   SCREENSHOT PREVIEW
+========================================= */
 
-function goBack(){show("customerSection")}
-function backToPayment(){show("paymentSection")}
-
-document.getElementById("paymentScreenshot").addEventListener("change",function(){
+document.getElementById("paymentScreenshot")
+.addEventListener("change",function(){
   const file=this.files[0];
   const error=document.getElementById("proofError");
+  const preview=document.getElementById("imagePreview");
+
   error.textContent="";
   selectedFile=null;
 
   if(!file){
-    removeImage();
+    preview.classList.add("hidden");
+    preview.removeAttribute("src");
     return;
   }
 
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-    error.textContent="Only JPG, PNG and WEBP images are allowed.";
+    error.textContent="Please select a JPG, PNG or WEBP image.";
     this.value="";
     return;
   }
 
   if(file.size>5*1024*1024){
-    error.textContent="Screenshot must be smaller than 5 MB.";
+    error.textContent="Image size must be less than 5 MB.";
     this.value="";
     return;
   }
 
   selectedFile=file;
-  document.getElementById("imagePreview").src=URL.createObjectURL(file);
-  document.getElementById("imagePreview").classList.remove("hidden");
-  document.getElementById("removeImage").classList.remove("hidden");
+  preview.src=URL.createObjectURL(file);
+  preview.classList.remove("hidden");
 });
 
-function removeImage(){
-  selectedFile=null;
-  document.getElementById("paymentScreenshot").value="";
-  document.getElementById("imagePreview").src="";
-  document.getElementById("imagePreview").classList.add("hidden");
-  document.getElementById("removeImage").classList.add("hidden");
-}
+/* =========================================
+   SUPABASE PAYMENT SUBMISSION
+========================================= */
+
+const SUPABASE_URL=
+  "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
+
+const SUPABASE_KEY=
+  "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
+
+const STORAGE_BUCKET="payment-proofs";
+const TABLE_NAME="payment_submissions";
+
+const db=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 async function submitProof(){
   const error=document.getElementById("proofError");
-  const button=document.getElementById("submitBtn");
+  const button=document.getElementById("submitButton");
   const txid=document.getElementById("transactionId").value.trim();
 
   error.textContent="";
 
   if(!txid){
-    error.textContent="Please enter your transaction reference.";
+    error.textContent="Please enter your Binance transaction reference.";
     return;
   }
+
   if(!selectedFile){
     error.textContent="Please upload your payment screenshot.";
     return;
   }
 
   button.disabled=true;
-  button.textContent="SUBMITTING...";
+  button.textContent="SUBMITTING PAYMENT PROOF...";
+
+  let uploadedPath=null;
 
   try{
     const extension=selectedFile.name.split(".").pop().toLowerCase();
     const safeExtension=["jpg","jpeg","png","webp"].includes(extension)
-      ? extension : "jpg";
+      ?extension:"jpg";
 
-    const filePath=crypto.randomUUID()+"."+safeExtension;
+    if(!crypto.randomUUID){
+      throw new Error("Your browser does not support secure file uploads.");
+    }
+
+    uploadedPath=crypto.randomUUID()+"."+safeExtension;
 
     const {error:uploadError}=await db.storage
-      .from(BUCKET)
-      .upload(filePath,selectedFile,{
+      .from(STORAGE_BUCKET)
+      .upload(uploadedPath,selectedFile,{
         contentType:selectedFile.type,
         upsert:false
       });
 
-    if(uploadError) throw uploadError;
+    if(uploadError)throw uploadError;
 
     const {error:insertError}=await db
-      .from(TABLE)
+      .from(TABLE_NAME)
       .insert({
         customer_name:customer.name,
         customer_email:customer.email,
         payment_method:"Binance Pay",
         binance_uid:"1062095122",
         transaction_id:txid,
-        screenshot_path:filePath,
+        screenshot_path:uploadedPath,
         status:"pending"
       });
 
-    if(insertError){
-      await db.storage.from(BUCKET).remove([filePath]);
-      throw insertError;
-    }
+    if(insertError)throw insertError;
 
-    show("successSection");
+    showStep("successStep");
 
   }catch(e){
     console.error(e);
+
+    if(uploadedPath){
+      await db.storage.from(STORAGE_BUCKET).remove([uploadedPath]);
+    }
+
     error.textContent=
-      "Submission could not be completed. Please try again later or contact support.";
+      "Your proof could not be submitted. Please try again or contact support.";
+
   }finally{
     button.disabled=false;
-    button.textContent="I HAVE PAID — SUBMIT PAYMENT PROOF";
+    button.textContent="SUBMIT PAYMENT PROOF";
   }
 }
 </script>
+
 </body>
 </html>
