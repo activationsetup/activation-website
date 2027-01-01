@@ -4,348 +4,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI AGENT BOT - ACTIVATION SETUP</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  color: white;
-  background: #070b14;
-  overflow-x: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  position: relative;
-  isolation: isolate;
-}
-
-#marketChart {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .75;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at center, transparent 25%, #070b1433 100%),
-    linear-gradient(90deg,#070b1422,#070b1433);
-}
-
-.main-layout {
-  width: 100%;
-  max-width: 1120px;
-  display: grid;
-  grid-template-columns: minmax(220px,.75fr) minmax(390px,1.25fr);
-  align-items: center;
-  gap: 65px;
-  position: relative;
-  z-index: 2;
-}
-
-.brand-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 300px;
-}
-
-.logo-frame {
-  position: relative;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 12px;
-  border-radius: 18px;
-  animation: logoGlow 3s ease-in-out infinite alternate;
-}
-
-.logo {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 280px;
-  object-fit: contain;
-  filter: none;
-}
-
-@keyframes logoGlow {
-  from { box-shadow: 0 0 10px #3185ff22; }
-  to {
-    box-shadow: 0 0 22px #3185ff55, 0 0 38px #7653ed33;
-  }
-}
-
-.activation-section {
-  width: 100%;
-  max-width: 510px;
-  justify-self: center;
-}
-
-.heading-area {
-  text-align: center;
-  margin-bottom: 22px;
-}
-
-.heading-area h1 {
-  font-size: clamp(25px,4vw,36px);
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #fff;
-  text-shadow: 0 0 18px #478dff55;
-  margin-bottom: 7px;
-}
-
-.heading-area h2 {
-  font-size: clamp(20px,3vw,27px);
-  font-weight: 700;
-  letter-spacing: 3px;
-  background: linear-gradient(90deg,#69aaff,#b18aff,#69aaff);
-  background-size: 200% auto;
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: headingShine 5s linear infinite;
-}
-
-@keyframes headingShine {
-  to { background-position: 200% center; }
-}
-
-.heading-area p {
-  color: #9baac4;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-top: 12px;
-}
-
-.card {
-  width: 100%;
-  padding: 30px 27px;
-  border: 1px solid #34496b;
-  border-radius: 20px;
-  background: linear-gradient(145deg,#17233ce8,#10182be8);
-  box-shadow: 0 22px 65px #000b, 0 0 30px #347aff16;
-  backdrop-filter: blur(12px);
-  animation: cardAppear .7s ease both;
-}
-
-@keyframes cardAppear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.progress {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.progress span {
-  height: 4px;
-  flex: 1;
-  border-radius: 10px;
-  background: #34415b;
-  transition: .4s;
-}
-
-.progress span.active {
-  background: linear-gradient(90deg,#348aff,#a06aff);
-  box-shadow: 0 0 10px #568bff99;
-}
-
-.step {
-  color: #83b4ff;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
-.card h3 {
-  font-size: 21px;
-  line-height: 1.4;
-  margin-bottom: 10px;
-}
-
-.description {
-  color: #a5b3ce;
-  font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 23px;
-}
-
-label {
-  display: block;
-  font-size: 13px;
-  color: #dce7fa;
-  margin-bottom: 9px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px solid #354a6e;
-  background: #0a1223;
-  color: white;
-  font-size: 15px;
-  outline: none;
-  margin-bottom: 15px;
-  transition: .3s;
-}
-
-input:focus {
-  border-color: #5797ff;
-  box-shadow: 0 0 0 3px #438cff20;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 4px;
-  border: 0;
-  border-radius: 10px;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  background: linear-gradient(100deg,#2878ff,#7653ed);
-  box-shadow: 0 7px 20px #367aff35;
-  transition: transform .25s, box-shadow .25s, filter .25s;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 27px #558bff55;
-  filter: brightness(1.13);
-}
-
-button:active { transform: scale(.98); }
-
-button:disabled {
-  opacity: .55;
-  cursor: wait;
-  transform: none;
-}
-
-#msg {
-  margin-top: 15px;
-  font-size: 12px;
-  color: #ffcc80;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.security {
-  margin-top: 20px;
-  color: #8492ad;
-  font-size: 11px;
-  text-align: center;
-}
-
-.footer {
-  margin-top: 19px;
-  color: #65728d;
-  font-size: 11px;
-  text-align: center;
-}
-
-.hidden { display: none !important; }
-
-.success-icon {
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  border: 2px solid #42e69a;
-  color: #42e69a;
-  font-size: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 18px;
-  box-shadow: 0 0 25px #42e69a44;
-  animation: successPop .55s ease both;
-}
-
-@keyframes successPop {
-  from { transform: scale(.2); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.dashboard-button {
-  display: block;
-  text-decoration: none;
-  text-align: center;
-  margin-top: 12px;
-  padding: 14px;
-  border-radius: 10px;
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  background: linear-gradient(100deg,#2878ff,#7653ed);
-  transition: .25s;
-}
-
-.dashboard-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px #438cff55;
-}
-
-@media (max-width: 760px) {
-  body { padding: 20px 14px; }
-
-  .main-layout {
-    grid-template-columns: 1fr;
-    gap: 15px;
-    max-width: 490px;
-  }
-
-  .brand-section { min-height: auto; }
-  .logo-frame { padding: 8px; }
-
-  .logo {
-    max-width: min(100%,230px);
-    max-height: 110px;
-  }
-
-  .heading-area { margin-bottom: 17px; }
-  .heading-area h1 { font-size: 25px; }
-  .heading-area h2 { font-size: 20px; }
-  .card { padding: 23px 19px; }
-  .footer { margin-top: 13px; }
-}
-
-@media (max-width: 380px) {
-  .heading-area h1 { font-size: 22px; }
-  .heading-area h2 { font-size: 18px; }
-  .card { padding: 20px 16px; }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;min-height:100vh;color:#fff;background:#070b14;overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:30px;position:relative;isolation:isolate}
+#marketChart{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.75}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,#070b1433 100%),linear-gradient(90deg,#070b1422,#070b1433)}
+.main-layout{width:100%;max-width:1120px;display:grid;grid-template-columns:minmax(220px,.75fr) minmax(390px,1.25fr);align-items:center;gap:65px;position:relative;z-index:2}
+.brand-section{display:flex;align-items:center;justify-content:center;min-height:300px}
+.logo-frame{position:relative;display:inline-flex;justify-content:center;align-items:center;padding:12px;border-radius:18px;animation:logoGlow 3s ease-in-out infinite alternate}
+.logo{display:block;width:auto;height:auto;max-width:100%;max-height:280px;object-fit:contain}
+@keyframes logoGlow{from{box-shadow:0 0 10px #3185ff22}to{box-shadow:0 0 22px #3185ff55,0 0 38px #7653ed33}}
+.activation-section{width:100%;max-width:510px;justify-self:center}
+.heading-area{text-align:center;margin-bottom:22px}
+.heading-area h1{font-size:clamp(25px,4vw,36px);font-weight:800;letter-spacing:2px;color:#fff;text-shadow:0 0 18px #478dff55;margin-bottom:7px}
+.heading-area h2{font-size:clamp(20px,3vw,27px);font-weight:700;letter-spacing:3px;background:linear-gradient(90deg,#69aaff,#b18aff,#69aaff);background-size:200% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:headingShine 5s linear infinite}
+@keyframes headingShine{to{background-position:200% center}}
+.heading-area p{color:#9baac4;font-size:13px;line-height:1.6;margin-top:12px}
+.card{width:100%;padding:30px 27px;border:1px solid #34496b;border-radius:20px;background:linear-gradient(145deg,#17233ce8,#10182be8);box-shadow:0 22px 65px #000b,0 0 30px #347aff16;backdrop-filter:blur(12px);animation:cardAppear .7s ease both}
+@keyframes cardAppear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.progress{display:flex;gap:8px;margin-bottom:24px}
+.progress span{height:4px;flex:1;border-radius:10px;background:#34415b;transition:.4s}
+.progress span.active{background:linear-gradient(90deg,#348aff,#a06aff);box-shadow:0 0 10px #568bff99}
+.step{color:#83b4ff;font-size:11px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}
+.card h3{font-size:21px;line-height:1.4;margin-bottom:10px}
+.description{color:#a5b3ce;font-size:13px;line-height:1.7;margin-bottom:23px}
+label{display:block;font-size:13px;color:#dce7fa;margin-bottom:9px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #354a6e;background:#0a1223;color:white;font-size:15px;outline:none;margin-bottom:15px;transition:.3s}
+input:focus{border-color:#5797ff;box-shadow:0 0 0 3px #438cff20}
+button{width:100%;padding:14px;margin-top:4px;border:0;border-radius:10px;color:white;font-size:14px;font-weight:bold;cursor:pointer;background:linear-gradient(100deg,#2878ff,#7653ed);box-shadow:0 7px 20px #367aff35;transition:transform .25s,box-shadow .25s,filter .25s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 27px #558bff55;filter:brightness(1.13)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+#msg{margin-top:15px;font-size:12px;color:#ffcc80;line-height:1.5;text-align:center}
+.security{margin-top:20px;color:#8492ad;font-size:11px;text-align:center}
+.footer{margin-top:19px;color:#65728d;font-size:11px;text-align:center}
+.hidden{display:none!important}
+.success-icon{width:65px;height:65px;border-radius:50%;border:2px solid #42e69a;color:#42e69a;font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 0 25px #42e69a44;animation:successPop .55s ease both}
+@keyframes successPop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.dashboard-button{display:block;text-decoration:none;text-align:center;margin-top:12px;padding:14px;border-radius:10px;color:white;font-size:14px;font-weight:bold;background:linear-gradient(100deg,#2878ff,#7653ed);transition:.25s}
+.dashboard-button:hover{transform:translateY(-2px);box-shadow:0 8px 22px #438cff55}
+.service-box{padding:16px;margin-top:15px;border:1px solid #354a6e;border-radius:13px;background:#0a122388}
+.service-box h4{font-size:16px;text-align:center;color:#e8f1ff;line-height:1.5}
+.purchase-link{margin-top:12px;background:linear-gradient(100deg,#13a878,#087d9e)}
+@media(max-width:760px){body{padding:20px 14px}.main-layout{grid-template-columns:1fr;gap:15px;max-width:490px}.brand-section{min-height:auto}.logo-frame{padding:8px}.logo{max-width:min(100%,230px);max-height:110px}.heading-area{margin-bottom:17px}.heading-area h1{font-size:25px}.heading-area h2{font-size:20px}.card{padding:23px 19px}.footer{margin-top:13px}}
+@media(max-width:380px){.heading-area h1{font-size:22px}.heading-area h2{font-size:18px}.card{padding:20px 16px}}
 </style>
 </head>
-
 <body>
-
 <canvas id="marketChart"></canvas>
-
 <div class="main-layout">
-
   <section class="brand-section">
     <div class="logo-frame">
       <img src="quotex-pro.png" class="logo" alt="QUOTEX PRO">
@@ -353,18 +60,13 @@ button:disabled {
   </section>
 
   <section class="activation-section">
-
     <div class="heading-area">
       <h1>AI AGENT BOT</h1>
       <h2>ACTIVATION SETUP</h2>
-      <p>
-        Secure access to your AI Agent Bot.<br>
-        Verify your email and activate your license.
-      </p>
+      <p>Secure access to your AI Agent Bot.<br>Verify your email and activate your license.</p>
     </div>
 
     <div class="card">
-
       <div class="progress">
         <span id="bar1" class="active"></span>
         <span id="bar2"></span>
@@ -372,694 +74,461 @@ button:disabled {
       </div>
 
       <div class="step" id="stepLabel">1ST STEP / 03</div>
-
       <h3 id="heading">Verify Your Quotex Email</h3>
-
       <p class="description" id="description">
-        Enter your registered Quotex email address.
-        We will send you a verification code.
+        Enter your registered Quotex email address. We will send you a verification code.
       </p>
 
       <div id="emailSection">
         <label for="email">Quotex Email Address</label>
-        <input type="email" id="email"
-          placeholder="Enter your Quotex email"
-          autocomplete="email">
-        <button id="sendButton" onclick="sendOTP()">
-          Send Verification Code
-        </button>
+        <input type="email" id="email" placeholder="Enter your Quotex email" autocomplete="email">
+        <button id="sendButton" onclick="sendOTP()">Send Verification Code</button>
       </div>
 
       <div id="otpSection" class="hidden">
         <label for="otp">Verification Code</label>
-        <input type="text" id="otp"
-          placeholder="Enter 6-digit code"
-          inputmode="numeric"
-          maxlength="6"
-          autocomplete="one-time-code">
-        <button id="verifyButton" onclick="verifyOTP()">
-          Verify Email
-        </button>
+        <input type="text" id="otp" placeholder="Enter 6-digit code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        <button id="verifyButton" onclick="verifyOTP()">Verify Email</button>
       </div>
 
       <div id="keySection" class="hidden">
         <div class="success-icon">✓</div>
-
         <p style="text-align:center;color:#70e9a7;font-size:13px;margin-bottom:18px;">
           Your Email Has Been Verified Successfully!
         </p>
 
         <label for="activationKey">Activation License Key</label>
-        <input type="text" id="activationKey"
-          placeholder="Enter your activation license key">
+        <input type="text" id="activationKey" placeholder="Enter your activation license key">
 
-        <button id="activateButton" onclick="activateKey()">
-          Activate License
-        </button>
+        <button id="activateButton" onclick="activateKey()">Activate License</button>
+
+        <a href="purchase.html" class="dashboard-button purchase-link">
+          GET ACTIVATION KEY
+        </a>
       </div>
 
       <div id="dashboardSection" class="hidden">
         <div class="success-icon">✓</div>
-
-        <h3 style="text-align:center;">
-          Activation Successful!
-        </h3>
-
+        <h3 style="text-align:center;">Activation Successful!</h3>
         <p class="description" style="text-align:center;">
           Your AI Agent Bot access has been activated successfully.
         </p>
 
-        <div id="destinationButtons"></div>
+        <div id="destinationButtons">
+          <div class="service-box">
+            <h4>QX Pro - AI AGENT BOT</h4>
+            <!-- Replace # with the real QX Pro login URL when available. -->
+            <a href="#" id="qxLoginButton" class="dashboard-button" target="_blank" rel="noopener noreferrer">
+              Login
+            </a>
+          </div>
 
-        <p style="color:#8d9bb5;font-size:11px;text-align:center;margin-top:16px;">
-          Your dashboard destinations will appear here once configured.
-        </p>
+          <div class="service-box">
+            <h4>Winning AI Bot</h4>
+            <!-- Replace # with the real Winning AI Bot URL when available. -->
+            <a href="#" id="winningBotButton" class="dashboard-button" target="_blank" rel="noopener noreferrer">
+              Open Now
+            </a>
+          </div>
+        </div>
       </div>
 
       <p id="msg"></p>
-
-      <div class="security">
-        🔒 Your access is protected and secure.
-      </div>
-
+      <div class="security">🔒 Your access is protected and secure.</div>
     </div>
 
     <div class="footer">
       © 2026 AI Agent Bot Activation Setup. All rights reserved.
     </div>
-
   </section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* =========================================
-   PROFESSIONAL SIMULATED FUTURES CHART
-   Fixed center position - continuous motion
-========================================= */
+/* Animated market candlestick background */
+(function(){
+  const canvas=document.getElementById("marketChart");
+  const ctx=canvas.getContext("2d");
 
-(function() {
-  const canvas = document.getElementById("marketChart");
-  const ctx = canvas.getContext("2d");
+  let w=0,h=0,dpr=1,candles=[],price=50,open=50,close=50,high=50,low=50;
+  let start=0,lastTick=0,lastFrame=0,momentum=0,trend=0,trendAt=0;
 
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
+  const cw=9,gap=5,spacing=cw+gap,duration=1400;
 
-  let candles = [];
-  let lastFrame = 0;
-  let lastTick = 0;
-  let candleStart = 0;
+  const rand=(a,b)=>Math.random()*(b-a)+a;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-  const candleWidth = 9;
-  const candleGap = 5;
-  const spacing = candleWidth + candleGap;
-
-  const candleDuration = 1400;
-  const marketMin = 15;
-  const marketMax = 85;
-
-  let price = 50;
-  let open = 50;
-  let close = 50;
-  let high = 50;
-  let low = 50;
-
-  let momentum = 0;
-  let marketTrend = 0;
-  let trendChangeAt = 0;
-  let candleProgress = 0;
-
-  function random(min, max) {
-    return Math.random() * (max - min) + min;
+  function area(){
+    const ch=h*.60;
+    return{top:(h-ch)/2,height:ch};
   }
 
-  function clamp(value, min, max) {
-    return Math.max(min, Math.min(max, value));
+  function py(v){
+    const a=area();
+    return a.top+((90-clamp(v,10,90))/80)*a.height;
   }
 
-  function chartArea() {
-    const chartHeight = height * 0.60;
-    const top = (height - chartHeight) / 2;
-    return { top, chartHeight };
-  }
-
-  function priceY(value) {
-    const area = chartArea();
-    const safePrice = clamp(value, 10, 90);
-
-    return area.top +
-      ((90 - safePrice) / 80) * area.chartHeight;
-  }
-
-  function makeHistoricalCandle(previousPrice) {
-    const direction = random(-1, 1);
-    const candleOpen = previousPrice;
-    const candleClose = clamp(
-      candleOpen + direction * random(1.5, 7),
-      marketMin,
-      marketMax
-    );
-
-    return {
-      open: candleOpen,
-      close: candleClose,
-      high: Math.min(
-        marketMax,
-        Math.max(candleOpen, candleClose) + random(1, 4)
-      ),
-      low: Math.max(
-        marketMin,
-        Math.min(candleOpen, candleClose) - random(1, 4)
-      )
+  function historic(p){
+    const c=clamp(p+rand(-1,1)*rand(1.5,7),15,85);
+    return{
+      open:p,
+      close:c,
+      high:Math.min(85,Math.max(p,c)+rand(1,4)),
+      low:Math.max(15,Math.min(p,c)-rand(1,4))
     };
   }
 
-  function startNewCandle(time) {
-    open = price;
-    close = price;
-    high = price;
-    low = price;
-
-    candleStart = time;
-    candleProgress = 0;
+  function newCandle(t){
+    open=price;
+    close=price;
+    high=price;
+    low=price;
+    start=t;
   }
 
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    w=innerWidth;
+    h=innerHeight;
 
-    width = window.innerWidth;
-    height = window.innerHeight;
+    canvas.width=Math.round(w*dpr);
+    canvas.height=Math.round(h*dpr);
+    canvas.style.width=w+"px";
+    canvas.style.height=h+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
 
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    candles=[];
+    let p=50;
 
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    candles = [];
-
-    let historicalPrice = 50;
-    const count = Math.ceil(width / spacing) + 3;
-
-    for (let i = 0; i < count; i++) {
-      const candle = makeHistoricalCandle(historicalPrice);
-      candles.push(candle);
-      historicalPrice = candle.close;
+    for(let i=0;i<Math.ceil(w/spacing)+3;i++){
+      const c=historic(p);
+      candles.push(c);
+      p=c.close;
     }
 
-    price = clamp(historicalPrice, marketMin, marketMax);
-
-    momentum = 0;
-    marketTrend = 0;
-    trendChangeAt = performance.now() + random(3000, 7000);
-
-    startNewCandle(performance.now());
+    price=clamp(p,15,85);
+    momentum=0;
+    trend=0;
+    trendAt=performance.now()+rand(3000,7000);
+    newCandle(performance.now());
   }
 
-  function updateMarket(time) {
-    if (time - lastTick < 65) return;
+  function update(t){
+    if(t-lastTick<65)return;
 
-    const elapsed = lastTick ? Math.min((time - lastTick) / 65, 3) : 1;
-    lastTick = time;
+    const elapsed=lastTick?Math.min((t-lastTick)/65,3):1;
+    lastTick=t;
 
-    if (time > trendChangeAt) {
-      marketTrend = random(-1, 1);
-
-      if (Math.abs(marketTrend) < 0.3) {
-        marketTrend = 0;
-      }
-
-      trendChangeAt = time + random(3500, 8000);
+    if(t>trendAt){
+      trend=rand(-1,1);
+      if(Math.abs(trend)<.3)trend=0;
+      trendAt=t+rand(3500,8000);
     }
 
-    const center = 50;
-    const meanReversion = (center - price) * 0.012;
+    const move=rand(-.95,.95)elapsed+trend.55*elapsed+momentum*.28+(50-price)*.012;
 
-    const movement =
-      random(-0.95, 0.95) * elapsed +
-      marketTrend * 0.55 * elapsed +
-      momentum * 0.28 +
-      meanReversion;
+    momentum=clamp(momentum*.68+move*.30,-1.6,1.6);
+    price=clamp(price+move,15,85);
+    close=price;
 
-    momentum = clamp(
-      momentum * 0.68 + movement * 0.30,
-      -1.6,
-      1.6
-    );
+    high=clamp(Math.max(high,close+rand(.15,.85)),15,85);
+    low=clamp(Math.min(low,close-rand(.15,.85)),15,85);
 
-    price = clamp(
-      price + movement,
-      marketMin,
-      marketMax
-    );
+    if(t-start>=duration){
+      candles.push({open,close,high,low});
 
-    close = price;
-
-    const wick = random(0.15, 0.85);
-
-    high = clamp(
-      Math.max(high, close + wick),
-      marketMin,
-      marketMax
-    );
-
-    low = clamp(
-      Math.min(low, close - wick),
-      marketMin,
-      marketMax
-    );
-
-    candleProgress = clamp(
-      (time - candleStart) / candleDuration,
-      0,
-      1
-    );
-
-    if (time - candleStart >= candleDuration) {
-      candles.push({
-        open: open,
-        close: close,
-        high: high,
-        low: low
-      });
-
-      const maxCount = Math.ceil(width / spacing) + 4;
-
-      if (candles.length > maxCount) {
+      if(candles.length>Math.ceil(w/spacing)+4){
         candles.shift();
       }
 
-      startNewCandle(time);
+      newCandle(t);
     }
   }
 
-  function drawGrid() {
-    const area = chartArea();
+  function drawCandle(x,c,alpha){
+    const green=c.close>=c.open;
+    const color=green?"#00e6a0":"#ff4969";
+    const cx=x+cw/2;
+
+    const hy=py(c.high);
+    const ly=py(c.low);
+    const oy=py(c.open);
+    const cy=py(c.close);
 
     ctx.save();
-
-    ctx.strokeStyle = "rgba(112,145,190,0.12)";
-    ctx.lineWidth = 1;
-
-    const horizontalGap = 55;
-    const verticalGap = 65;
-
-    for (
-      let y = area.top;
-      y <= area.top + area.chartHeight;
-      y += horizontalGap
-    ) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(width, y);
-      ctx.stroke();
-    }
-
-    for (let x = 0; x < width; x += verticalGap) {
-      ctx.beginPath();
-      ctx.moveTo(x, area.top);
-      ctx.lineTo(x, area.top + area.chartHeight);
-      ctx.stroke();
-    }
-
-    ctx.restore();
-  }
-
-  function drawCandle(x, candle, alpha) {
-    const green = candle.close >= candle.open;
-
-    const color = green ? "#00e6a0" : "#ff4969";
-
-    const centerX = x + candleWidth / 2;
-
-    const highY = priceY(candle.high);
-    const lowY = priceY(candle.low);
-    const openY = priceY(candle.open);
-    const closeY = priceY(candle.close);
-
-    const bodyTop = Math.min(openY, closeY);
-    const bodyHeight = Math.max(
-      3,
-      Math.abs(openY - closeY)
-    );
-
-    ctx.save();
-    ctx.globalAlpha = alpha;
-
-    /* Candle wick */
-
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.5;
-
+    ctx.globalAlpha=alpha;
+    ctx.strokeStyle=color;
+    ctx.lineWidth=1.5;
     ctx.beginPath();
-    ctx.moveTo(centerX, highY);
-    ctx.lineTo(centerX, lowY);
+    ctx.moveTo(cx,hy);
+    ctx.lineTo(cx,ly);
     ctx.stroke();
 
-    /* Candle body */
-
-    ctx.fillStyle = color;
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 8;
-
-    ctx.fillRect(
-      x,
-      bodyTop,
-      candleWidth,
-      bodyHeight
-    );
-
-    ctx.shadowBlur = 0;
-
+    ctx.fillStyle=color;
+    ctx.shadowColor=color;
+    ctx.shadowBlur=8;
+    ctx.fillRect(x,Math.min(oy,cy),cw,Math.max(3,Math.abs(oy-cy)));
     ctx.restore();
   }
 
-  function drawCurrentCandle(time) {
-    const elapsed = clamp(
-      (time - candleStart) / candleDuration,
-      0,
-      1
-    );
-
-    /*
-      Current candle moves smoothly
-      from right side toward its final position.
-    */
-
-    const x = width - spacing - elapsed * spacing;
-
-    drawCandle(
-      x,
-      {
-        open: open,
-        close: close,
-        high: high,
-        low: low
-      },
-      1
-    );
-  }
-
-  function drawHistoricalCandles(time) {
-    const elapsed = clamp(
-      (time - candleStart) / candleDuration,
-      0,
-      1
-    );
-
-    const offset = elapsed * spacing;
-
-    candles.forEach(function(candle, index) {
-      const distanceFromRight = candles.length - index;
-
-      const x =
-        width -
-        spacing * (distanceFromRight + 1) -
-        offset;
-
-      if (x > -spacing && x < width) {
-        const alpha = x > width * 0.72 ? 0.95 : 0.78;
-        drawCandle(x, candle, alpha);
-      }
-    });
-  }
-
-  function drawPriceGuide() {
-    const y = priceY(price);
-
-    ctx.save();
-
-    ctx.setLineDash([4, 5]);
-    ctx.strokeStyle = "rgba(0,230,160,0.38)";
-    ctx.lineWidth = 1;
-
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(width, y);
-    ctx.stroke();
-
-    ctx.setLineDash([]);
-
-    ctx.fillStyle = "#00e6a0";
-    ctx.beginPath();
-    ctx.arc(width - 4, y, 3, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  function render(time) {
+  function render(t){
     requestAnimationFrame(render);
 
-    if (time - lastFrame < 16) return;
-    lastFrame = time;
+    if(t-lastFrame<16)return;
+    lastFrame=t;
+    update(t);
+    ctx.clearRect(0,0,w,h);
 
-    updateMarket(time);
+    const a=area();
+    ctx.strokeStyle="rgba(112,145,190,.12)";
+    ctx.lineWidth=1;
 
-    ctx.clearRect(0, 0, width, height);
+    for(let y=a.top;y<=a.top+a.height;y+=55){
+      ctx.beginPath();
+      ctx.moveTo(0,y);
+      ctx.lineTo(w,y);
+      ctx.stroke();
+    }
 
-    drawGrid();
-    drawHistoricalCandles(time);
-    drawCurrentCandle(time);
-    drawPriceGuide();
+    for(let x=0;x<w;x+=65){
+      ctx.beginPath();
+      ctx.moveTo(x,a.top);
+      ctx.lineTo(x,a.top+a.height);
+      ctx.stroke();
+    }
+
+    const progress=clamp((t-start)/duration,0,1);
+    const offset=progress*spacing;
+
+    candles.forEach((c,i)=>{
+      const x=w-spacing*(candles.length-i+1)-offset;
+      if(x>-spacing&&x<w){
+        drawCandle(x,c,x>w*.72?.95:.78);
+      }
+    });
+
+    drawCandle(w-spacing-progress*spacing,{open,close,high,low},1);
+
+    const y=py(price);
+    ctx.save();
+    ctx.setLineDash([4,5]);
+    ctx.strokeStyle="rgba(0,230,160,.38)";
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(w,y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="#00e6a0";
+    ctx.beginPath();
+    ctx.arc(w-4,y,3,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
   }
 
-  document.addEventListener("visibilitychange", function() {
-    if (!document.hidden) {
-      lastFrame = 0;
-      lastTick = 0;
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden){
+      lastFrame=0;
+      lastTick=0;
     }
   });
 
-  window.addEventListener("resize", resize);
-
+  addEventListener("resize",resize);
   resize();
   requestAnimationFrame(render);
 })();
 
-/* ==================================
-   SUPABASE CONNECTION
-================================== */
+/* Supabase connection */
+const SUPABASE_URL="https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
 
-const SUPABASE_URL =
-  "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
-
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
-
-if (!window.supabase || !window.supabase.createClient) {
-  document.getElementById("msg").innerText =
-    "Supabase library could not load. Please refresh the page.";
-
+if(!window.supabase||!window.supabase.createClient){
+  document.getElementById("msg").innerText="Supabase library could not load. Please refresh the page.";
   throw new Error("Supabase library not loaded.");
 }
 
-const supabaseClient = window.supabase.createClient(
+const supabaseClient=window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
 
-let verifiedSession = null;
+let verifiedSession=null;
 
-function message(text, color) {
-  const msg = document.getElementById("msg");
-  msg.innerText = text;
-  msg.style.color = color || "#ffcc80";
+function message(text,color){
+  const el=document.getElementById("msg");
+  el.innerText=text;
+  el.style.color=color||"#ffcc80";
 }
 
-function setStep(number) {
-  const labels = {
-    1: "1ST STEP / 03",
-    2: "2ND STEP / 03",
-    3: "3RD STEP / 03"
-  };
+function setStep(n){
+  document.getElementById("stepLabel").innerText=({
+    1:"1ST STEP / 03",
+    2:"2ND STEP / 03",
+    3:"3RD STEP / 03"
+  })[n];
 
-  document.getElementById("stepLabel").innerText = labels[number];
-
-  for (let i = 1; i <= 3; i++) {
-    document.getElementById("bar" + i)
-      .classList.toggle("active", i <= number);
+  for(let i=1;i<=3;i++){
+    document.getElementById("bar"+i).classList.toggle("active",i<=n);
   }
 }
 
-/* SEND OTP */
+/* Send email verification code */
+async function sendOTP(){
+  const email=document.getElementById("email").value.trim();
+  const button=document.getElementById("sendButton");
 
-async function sendOTP() {
-  const email = document.getElementById("email").value.trim();
-  const button = document.getElementById("sendButton");
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
     message("Please enter a valid email address.");
     return;
   }
 
-  button.disabled = true;
+  button.disabled=true;
   message("Sending verification code...");
 
-  try {
-    const { error } = await supabaseClient.auth.signInWithOtp({
-      email: email,
-      options: {
-        emailRedirectTo:
-          window.location.origin + window.location.pathname
+  try{
+    const {error}=await supabaseClient.auth.signInWithOtp({
+      email,
+      options:{
+        emailRedirectTo:window.location.origin+window.location.pathname
       }
     });
 
-    if (error) throw error;
+    if(error)throw error;
 
     document.getElementById("emailSection").classList.add("hidden");
     document.getElementById("otpSection").classList.remove("hidden");
 
-    document.getElementById("heading").innerText =
-      "Verify Your Quotex Email";
+    document.getElementById("heading").innerText="Verify Your Quotex Email";
+    document.getElementById("description").innerText="Enter the verification code sent to your email.";
 
-    document.getElementById("description").innerText =
-      "Enter the verification code sent to your email.";
+    message("Verification code sent. Please check your inbox.","#8ee6b0");
 
-    message(
-      "Verification code sent. Please check your inbox.",
-      "#8ee6b0"
-    );
-
-  } catch (error) {
+  }catch(error){
     message(error.message);
-  } finally {
-    button.disabled = false;
+  }finally{
+    button.disabled=false;
   }
 }
 
-/* VERIFY EMAIL */
+/* Verify email */
+async function verifyOTP(){
+  const email=document.getElementById("email").value.trim();
+  const token=document.getElementById("otp").value.trim();
+  const button=document.getElementById("verifyButton");
 
-async function verifyOTP() {
-  const email = document.getElementById("email").value.trim();
-  const token = document.getElementById("otp").value.trim();
-  const button = document.getElementById("verifyButton");
-
-  if (!/^\d{6}$/.test(token)) {
+  if(!/^\d{6}$/.test(token)){
     message("Please enter the 6-digit verification code.");
     return;
   }
 
-  button.disabled = true;
+  button.disabled=true;
   message("Verifying your email...");
 
-  try {
-    const { data, error } = await supabaseClient.auth.verifyOtp({
-      email: email,
-      token: token,
-      type: "email"
+  try{
+    const {data,error}=await supabaseClient.auth.verifyOtp({
+      email,
+      token,
+      type:"email"
     });
 
-    if (error) throw error;
+    if(error)throw error;
 
-    verifiedSession = data.session;
+    verifiedSession=data.session;
 
-    if (!verifiedSession) {
-      throw new Error(
-        "Verification session not found. Please try again."
-      );
+    if(!verifiedSession){
+      throw new Error("Verification session not found. Please try again.");
     }
 
     document.getElementById("otpSection").classList.add("hidden");
     document.getElementById("keySection").classList.remove("hidden");
 
-    document.getElementById("heading").innerText =
-      "Enter Your Activation License Key";
-
-    document.getElementById("description").innerText =
-      "Your email is verified. Enter your assigned activation license key.";
+    document.getElementById("heading").innerText="Enter Your Activation License Key";
+    document.getElementById("description").innerText="Your email is verified. Enter your assigned activation license key.";
 
     setStep(2);
     message("");
 
-  } catch (error) {
+  }catch(error){
     message(error.message);
-  } finally {
-    button.disabled = false;
+  }finally{
+    button.disabled=false;
   }
 }
 
-/* ACTIVATE LICENSE */
+/* Verify activation key and unlock dashboard only after server success */
+async function activateKey(){
+  const key=document.getElementById("activationKey").value.trim();
+  const button=document.getElementById("activateButton");
 
-async function activateKey() {
-  const key = document.getElementById("activationKey").value.trim();
-  const button = document.getElementById("activateButton");
-
-  if (!key) {
+  if(!key){
     message("Please enter your activation license key.");
     return;
   }
 
-  if (!verifiedSession) {
+  if(!verifiedSession){
     message("Please verify your email first.");
     return;
   }
 
-  button.disabled = true;
+  button.disabled=true;
   message("Checking your activation key...");
 
-  try {
-    let deviceId = localStorage.getItem("activation_device_id");
+  try{
+    let deviceId=localStorage.getItem("activation_device_id");
 
-    if (!deviceId) {
-      if (!crypto.randomUUID) {
+    if(!deviceId){
+      if(!crypto.randomUUID){
         throw new Error("Your browser does not support device verification.");
       }
 
-      deviceId = crypto.randomUUID();
-
-      localStorage.setItem("activation_device_id", deviceId);
+      deviceId=crypto.randomUUID();
+      localStorage.setItem("activation_device_id",deviceId);
     }
 
-    const response = await fetch(
-      SUPABASE_URL + "/functions/v1/verify-activation",
+    const response=await fetch(
+      SUPABASE_URL+"/functions/v1/verify-activation",
       {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": "Bearer " + verifiedSession.access_token
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "apikey":SUPABASE_PUBLISHABLE_KEY,
+          "Authorization":"Bearer "+verifiedSession.access_token
         },
-        body: JSON.stringify({
-          activation_key: key,
-          device_id: deviceId
+        body:JSON.stringify({
+          activation_key:key,
+          device_id:deviceId
         })
       }
     );
 
-    const result = await response.json();
+    let result;
 
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || "Activation failed.");
+    try{
+      result=await response.json();
+    }catch(_){
+      throw new Error("Invalid server response. Please try again.");
+    }
+
+    if(!response.ok||!result.success){
+      throw new Error(result.error||"Activation failed.");
     }
 
     document.getElementById("keySection").classList.add("hidden");
     document.getElementById("dashboardSection").classList.remove("hidden");
 
-    document.getElementById("heading").innerText =
-      "Your AI Agent Bot Dashboard";
-
-    document.getElementById("description").innerText =
-      "Your activation is complete. Welcome!";
+    document.getElementById("heading").innerText="Your AI Agent Bot Dashboard";
+    document.getElementById("description").innerText="Your activation is complete. Welcome!";
 
     setStep(3);
 
-    message(
-      "Your license key has been verified successfully!",
-      "#8ee6b0"
-    );
+    message("Your license key has been verified successfully!","#8ee6b0");
 
-  } catch (error) {
+  }catch(error){
     message(error.message);
-  } finally {
-    button.disabled = false;
+  }finally{
+    button.disabled=false;
   }
 }
 </script>
-
 </body>
 </html>
