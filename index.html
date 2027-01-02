@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI AGENT BOT - ACTIVATION SETUP</title>
+
+<title>50 TOP FIRE AI AGENT BOTS 2027</title>
 
 <style>
 * {
@@ -16,7 +17,7 @@ body {
   font-family: Arial, sans-serif;
   min-height: 100vh;
   color: white;
-  background: #070b14;
+  background: #050a08;
   overflow-x: hidden;
   display: flex;
   align-items: center;
@@ -43,9 +44,209 @@ body::after {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at center, transparent 25%, #070b1433 100%),
-    linear-gradient(90deg,#070b1422,#070b1433);
+    radial-gradient(ellipse at center, transparent 20%, #050a0877 100%),
+    linear-gradient(90deg,#050a0844,#050a0866);
 }
+
+/* ==================================
+   NEW LANDING SCREEN
+================================== */
+
+.landing-screen {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 820px);
+  margin: 30px auto;
+  padding: 45px 35px;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    rgba(8, 20, 15, .97),
+    rgba(3, 10, 8, .97)
+  );
+  border: 1px solid rgba(0, 255, 136, .35);
+  border-radius: 22px;
+  box-shadow:
+    0 20px 70px rgba(0,0,0,.65),
+    0 0 35px rgba(0,255,136,.10);
+  animation: landingAppear 1s ease both;
+}
+
+@keyframes landingAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.landing-logo-frame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 25px;
+  animation: landingLogoGlow 3s ease-in-out infinite alternate;
+}
+
+#landingLogo {
+  display: block;
+  width: 170px;
+  max-width: 60%;
+  max-height: 145px;
+  object-fit: contain;
+}
+
+@keyframes landingLogoGlow {
+  from {
+    filter: drop-shadow(0 0 5px rgba(0,255,136,.15));
+  }
+  to {
+    filter: drop-shadow(0 0 18px rgba(0,255,136,.45));
+  }
+}
+
+.landing-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ff6262;
+  background: rgba(255, 60, 60, .07);
+  border: 1px solid rgba(255, 80, 80, .45);
+  border-radius: 30px;
+  padding: 9px 19px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  animation: statusPulse 2s infinite;
+}
+
+.landing-status span {
+  width: 7px;
+  height: 7px;
+  background: #ff5252;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ff5252;
+}
+
+@keyframes statusPulse {
+  50% {
+    box-shadow: 0 0 15px rgba(255,70,70,.18);
+  }
+}
+
+.landing-screen h1 {
+  color: #ffffff;
+  font-size: clamp(27px, 5vw, 46px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  margin-bottom: 19px;
+  text-shadow: 0 0 22px rgba(0,255,136,.16);
+}
+
+.landing-screen h2 {
+  color: #00ff88;
+  font-size: clamp(17px, 3vw, 24px);
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.landing-screen > p {
+  color: #a9bdb2;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 580px;
+  margin: 0 auto 27px;
+}
+
+.continue-btn {
+  width: auto;
+  min-width: 210px;
+  padding: 16px 38px;
+  margin: 5px 0 0;
+  border: 1px solid #00ff9d;
+  border-radius: 10px;
+  color: #00190d;
+  background: linear-gradient(110deg,#00ff88,#00c875);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(0,255,136,.22);
+  transition: .3s;
+  animation: continueGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes continueGlow {
+  from {
+    box-shadow: 0 0 12px rgba(0,255,136,.15);
+  }
+  to {
+    box-shadow: 0 0 27px rgba(0,255,136,.42);
+  }
+}
+
+.continue-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+  box-shadow: 0 0 35px rgba(0,255,136,.5);
+}
+
+.continue-btn:active {
+  transform: scale(.97);
+}
+
+.landing-benefits {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-top: 38px;
+  text-align: left;
+}
+
+.landing-benefit {
+  padding: 18px;
+  min-height: 95px;
+  background: rgba(0,255,136,.045);
+  border: 1px solid rgba(0,255,136,.16);
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.landing-benefit:hover {
+  border-color: rgba(0,255,136,.55);
+  background: rgba(0,255,136,.09);
+  transform: translateY(-3px);
+}
+
+.landing-benefit strong {
+  display: block;
+  color: #00ff88;
+  font-size: 12px;
+  letter-spacing: .7px;
+  margin-bottom: 8px;
+}
+
+.landing-benefit p {
+  color: #aebdb5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.landing-footer {
+  margin-top: 28px;
+  color: #65766c;
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+
+/* ==================================
+   EXISTING ACTIVATION SCREEN
+================================== */
 
 .main-layout {
   width: 100%;
@@ -86,9 +287,11 @@ body::after {
 }
 
 @keyframes logoGlow {
-  from { box-shadow: 0 0 10px #3185ff22; }
+  from {
+    box-shadow: 0 0 10px #00ff8822;
+  }
   to {
-    box-shadow: 0 0 22px #3185ff55, 0 0 38px #7653ed33;
+    box-shadow: 0 0 22px #00ff8855, 0 0 38px #00c87533;
   }
 }
 
@@ -147,8 +350,14 @@ body::after {
 }
 
 @keyframes cardAppear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .progress {
@@ -237,7 +446,9 @@ button:hover {
   filter: brightness(1.13);
 }
 
-button:active { transform: scale(.98); }
+button:active {
+  transform: scale(.98);
+}
 
 button:disabled {
   opacity: .55;
@@ -267,7 +478,9 @@ button:disabled {
   text-align: center;
 }
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
 .success-icon {
   width: 65px;
@@ -285,8 +498,14 @@ button:disabled {
 }
 
 @keyframes successPop {
-  from { transform: scale(.2); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .dashboard-button {
@@ -308,7 +527,7 @@ button:disabled {
   box-shadow: 0 8px 22px #438cff55;
 }
 
-/* ADDED: SERVICE BOXES */
+/* SERVICE BOXES */
 
 .service-box {
   border: 1px solid #354a6e;
@@ -332,8 +551,27 @@ button:disabled {
   margin-bottom: 10px;
 }
 
+/* RESPONSIVE */
+
 @media (max-width: 760px) {
-  body { padding: 20px 14px; }
+  body {
+    padding: 20px 14px;
+  }
+
+  .landing-screen {
+    padding: 32px 20px;
+    margin: 15px auto;
+  }
+
+  .landing-benefits {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .landing-benefit {
+    min-height: auto;
+  }
 
   .main-layout {
     grid-template-columns: 1fr;
@@ -341,25 +579,68 @@ button:disabled {
     max-width: 490px;
   }
 
-  .brand-section { min-height: auto; }
-  .logo-frame { padding: 8px; }
+  .brand-section {
+    min-height: auto;
+  }
+
+  .logo-frame {
+    padding: 8px;
+  }
 
   .logo {
     max-width: min(100%,230px);
     max-height: 110px;
   }
 
-  .heading-area { margin-bottom: 17px; }
-  .heading-area h1 { font-size: 25px; }
-  .heading-area h2 { font-size: 20px; }
-  .card { padding: 23px 19px; }
-  .footer { margin-top: 13px; }
+  .heading-area {
+    margin-bottom: 17px;
+  }
+
+  .heading-area h1 {
+    font-size: 25px;
+  }
+
+  .heading-area h2 {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 23px 19px;
+  }
+
+  .footer {
+    margin-top: 13px;
+  }
 }
 
 @media (max-width: 380px) {
-  .heading-area h1 { font-size: 22px; }
-  .heading-area h2 { font-size: 18px; }
-  .card { padding: 20px 16px; }
+  .landing-screen {
+    padding: 27px 15px;
+  }
+
+  .landing-screen h1 {
+    font-size: 25px;
+  }
+
+  .landing-screen h2 {
+    font-size: 17px;
+  }
+
+  .continue-btn {
+    width: 100%;
+  }
+
+  .heading-area h1 {
+    font-size: 22px;
+  }
+
+  .heading-area h2 {
+    font-size: 18px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
 }
 </style>
 </head>
@@ -368,11 +649,90 @@ button:disabled {
 
 <canvas id="marketChart"></canvas>
 
-<div class="main-layout">
+<!-- ==================================
+     NEW OPENING / LANDING SCREEN
+================================== -->
+
+<section id="landingScreen" class="landing-screen">
+
+  <div class="landing-logo-frame">
+    <img
+      src="LOGO.png"
+      id="landingLogo"
+      alt="AI Agent Bots Logo">
+  </div>
+
+  <div class="landing-status">
+    <span></span>
+    SYSTEM STATUS: LOCKED
+  </div>
+
+  <h1>50 TOP FIRE AI AGENT BOTS 2027</h1>
+
+  <h2>Unlock and Activate All 50 Fire AI Agent Bots</h2>
+
+  <p>
+    To unlock, activate, and access all 50 AI Agent Bots,
+    continue below.
+  </p>
+
+  <button
+    class="continue-btn"
+    type="button"
+    onclick="openActivation()">
+    CONTINUE
+  </button>
+
+  <div class="landing-benefits">
+
+    <div class="landing-benefit">
+      <strong>AI-POWERED ANALYSIS</strong>
+      <p>
+        Explore AI-powered market analysis tools and insights.
+      </p>
+    </div>
+
+    <div class="landing-benefit">
+      <strong>50 AI AGENT TOOLS</strong>
+      <p>
+        Access a collection of 50 AI agent tools in one place.
+      </p>
+    </div>
+
+    <div class="landing-benefit">
+      <strong>SMART MARKET INSIGHTS</strong>
+      <p>
+        Explore market trends and different trading insights.
+      </p>
+    </div>
+
+    <div class="landing-benefit">
+      <strong>ADVANCED EXPERIENCE</strong>
+      <p>
+        Enjoy a professional and organized AI tools experience.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="landing-footer">
+    AI-POWERED TOOLS • ADVANCED INSIGHTS • ONE PLATFORM
+  </div>
+
+</section>
+
+<!-- ==================================
+     EXISTING ACTIVATION SYSTEM
+================================== -->
+
+<div class="main-layout hidden" id="activationApp">
 
   <section class="brand-section">
     <div class="logo-frame">
-      <img src="quotex-pro.png" class="logo" alt="QUOTEX PRO">
+      <img
+        src="LOGO.png"
+        class="logo"
+        alt="AI Agent Bots">
     </div>
   </section>
 
@@ -405,49 +765,68 @@ button:disabled {
       </p>
 
       <div id="emailSection">
+
         <label for="email">Quotex Email Address</label>
-        <input type="email" id="email"
+
+        <input
+          type="email"
+          id="email"
           placeholder="Enter your Quotex email"
           autocomplete="email">
+
         <button id="sendButton" onclick="sendOTP()">
           Send Verification Code
         </button>
+
       </div>
 
       <div id="otpSection" class="hidden">
+
         <label for="otp">Verification Code</label>
-        <input type="text" id="otp"
+
+        <input
+          type="text"
+          id="otp"
           placeholder="Enter 6-digit code"
           inputmode="numeric"
           maxlength="6"
           autocomplete="one-time-code">
+
         <button id="verifyButton" onclick="verifyOTP()">
           Verify Email
         </button>
+
       </div>
 
       <div id="keySection" class="hidden">
+
         <div class="success-icon">✓</div>
 
         <p style="text-align:center;color:#70e9a7;font-size:13px;margin-bottom:18px;">
           Your Email Has Been Verified Successfully!
         </p>
 
-        <!-- ADDED: GET ACTIVATION KEY BUTTON -->
         <a href="purchase.html" class="dashboard-button">
           GET ACTIVATION KEY
         </a>
 
-        <label for="activationKey" style="margin-top:20px;">Activation License Key</label>
-        <input type="text" id="activationKey"
+        <label for="activationKey" style="margin-top:20px;">
+          Activation License Key
+        </label>
+
+        <input
+          type="text"
+          id="activationKey"
           placeholder="Enter your activation license key">
 
         <button id="activateButton" onclick="activateKey()">
           Activate License
         </button>
+
       </div>
 
       <div id="dashboardSection" class="hidden">
+
         <div class="success-icon">✓</div>
 
         <h3 style="text-align:center;">
@@ -460,27 +839,26 @@ button:disabled {
 
         <div id="destinationButtons">
 
-          <!-- ADDED: QX PRO SERVICE -->
-          <!-- Replace # with the actual QX Pro dashboard URL -->
           <div class="service-box">
             <h4>QX Pro - AI AGENT BOT</h4>
             <p>Access your QX Pro AI Agent Bot dashboard.</p>
+
             <a href="#" class="dashboard-button">
               Login
             </a>
           </div>
 
-          <!-- ADDED: WINNING AI BOT SERVICE -->
-          <!-- Replace # with the actual Winning AI Bot URL -->
           <div class="service-box">
             <h4>Winning AI Bot</h4>
             <p>Open your Winning AI Bot dashboard.</p>
+
             <a href="#" class="dashboard-button">
               Open Now
             </a>
           </div>
 
         </div>
+
       </div>
 
       <p id="msg"></p>
@@ -492,7 +870,7 @@ button:disabled {
     </div>
 
     <div class="footer">
-      © 2026 AI Agent Bot Activation Setup. All rights reserved.
+      © 2027 AI Agent Bots. All rights reserved.
     </div>
 
   </section>
@@ -501,12 +879,33 @@ button:disabled {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+
+/* ==================================
+   LANDING SCREEN CONTINUE BUTTON
+================================== */
+
+function openActivation() {
+
+  document.getElementById("landingScreen")
+    .classList.add("hidden");
+
+  document.getElementById("activationApp")
+    .classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
 /* =========================================
    PROFESSIONAL SIMULATED FUTURES CHART
-   Fixed center position - continuous motion
+   Continuous animated candlestick background
 ========================================= */
 
 (function() {
+
   const canvas = document.getElementById("marketChart");
   const ctx = canvas.getContext("2d");
 
@@ -549,6 +948,7 @@ button:disabled {
   function chartArea() {
     const chartHeight = height * 0.60;
     const top = (height - chartHeight) / 2;
+
     return { top, chartHeight };
   }
 
@@ -561,8 +961,10 @@ button:disabled {
   }
 
   function makeHistoricalCandle(previousPrice) {
+
     const direction = random(-1, 1);
     const candleOpen = previousPrice;
+
     const candleClose = clamp(
       candleOpen + direction * random(1.5, 7),
       marketMin,
@@ -581,9 +983,11 @@ button:disabled {
         Math.min(candleOpen, candleClose) - random(1, 4)
       )
     };
+
   }
 
   function startNewCandle(time) {
+
     open = price;
     close = price;
     high = price;
@@ -591,9 +995,11 @@ button:disabled {
 
     candleStart = time;
     candleProgress = 0;
+
   }
 
   function resize() {
+
     dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     width = window.innerWidth;
@@ -610,30 +1016,41 @@ button:disabled {
     candles = [];
 
     let historicalPrice = 50;
+
     const count = Math.ceil(width / spacing) + 3;
 
     for (let i = 0; i < count; i++) {
+
       const candle = makeHistoricalCandle(historicalPrice);
+
       candles.push(candle);
       historicalPrice = candle.close;
+
     }
 
     price = clamp(historicalPrice, marketMin, marketMax);
 
     momentum = 0;
     marketTrend = 0;
+
     trendChangeAt = performance.now() + random(3000, 7000);
 
     startNewCandle(performance.now());
+
   }
 
   function updateMarket(time) {
+
     if (time - lastTick < 65) return;
 
-    const elapsed = lastTick ? Math.min((time - lastTick) / 65, 3) : 1;
+    const elapsed = lastTick
+      ? Math.min((time - lastTick) / 65, 3)
+      : 1;
+
     lastTick = time;
 
     if (time > trendChangeAt) {
+
       marketTrend = random(-1, 1);
 
       if (Math.abs(marketTrend) < 0.3) {
@@ -641,6 +1058,7 @@ button:disabled {
       }
 
       trendChangeAt = time + random(3500, 8000);
+
     }
 
     const center = 50;
@@ -687,6 +1105,7 @@ button:disabled {
     );
 
     if (time - candleStart >= candleDuration) {
+
       candles.push({
         open: open,
         close: close,
@@ -701,10 +1120,13 @@ button:disabled {
       }
 
       startNewCandle(time);
+
     }
+
   }
 
   function drawGrid() {
+
     const area = chartArea();
 
     ctx.save();
@@ -720,23 +1142,29 @@ button:disabled {
       y <= area.top + area.chartHeight;
       y += horizontalGap
     ) {
+
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(width, y);
       ctx.stroke();
+
     }
 
     for (let x = 0; x < width; x += verticalGap) {
+
       ctx.beginPath();
       ctx.moveTo(x, area.top);
       ctx.lineTo(x, area.top + area.chartHeight);
       ctx.stroke();
+
     }
 
     ctx.restore();
+
   }
 
   function drawCandle(x, candle, alpha) {
+
     const green = candle.close >= candle.open;
 
     const color = green ? "#00e6a0" : "#ff4969";
@@ -749,15 +1177,15 @@ button:disabled {
     const closeY = priceY(candle.close);
 
     const bodyTop = Math.min(openY, closeY);
+
     const bodyHeight = Math.max(
       3,
       Math.abs(openY - closeY)
     );
 
     ctx.save();
-    ctx.globalAlpha = alpha;
 
-    /* Candle wick */
+    ctx.globalAlpha = alpha;
 
     ctx.strokeStyle = color;
     ctx.lineWidth = 1.5;
@@ -766,8 +1194,6 @@ button:disabled {
     ctx.moveTo(centerX, highY);
     ctx.lineTo(centerX, lowY);
     ctx.stroke();
-
-    /* Candle body */
 
     ctx.fillStyle = color;
     ctx.shadowColor = color;
@@ -783,19 +1209,16 @@ button:disabled {
     ctx.shadowBlur = 0;
 
     ctx.restore();
+
   }
 
   function drawCurrentCandle(time) {
+
     const elapsed = clamp(
       (time - candleStart) / candleDuration,
       0,
       1
     );
-
-    /*
-      Current candle moves smoothly
-      from right side toward its final position.
-    */
 
     const x = width - spacing - elapsed * spacing;
 
@@ -809,9 +1232,11 @@ button:disabled {
       },
       1
     );
+
   }
 
   function drawHistoricalCandles(time) {
+
     const elapsed = clamp(
       (time - candleStart) / candleDuration,
       0,
@@ -821,6 +1246,7 @@ button:disabled {
     const offset = elapsed * spacing;
 
     candles.forEach(function(candle, index) {
+
       const distanceFromRight = candles.length - index;
 
       const x =
@@ -829,18 +1255,25 @@ button:disabled {
         offset;
 
       if (x > -spacing && x < width) {
+
         const alpha = x > width * 0.72 ? 0.95 : 0.78;
+
         drawCandle(x, candle, alpha);
+
       }
+
     });
+
   }
 
   function drawPriceGuide() {
+
     const y = priceY(price);
 
     ctx.save();
 
     ctx.setLineDash([4, 5]);
+
     ctx.strokeStyle = "rgba(0,230,160,0.38)";
     ctx.lineWidth = 1;
 
@@ -852,17 +1285,21 @@ button:disabled {
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#00e6a0";
+
     ctx.beginPath();
     ctx.arc(width - 4, y, 3, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
+
   }
 
   function render(time) {
+
     requestAnimationFrame(render);
 
     if (time - lastFrame < 16) return;
+
     lastFrame = time;
 
     updateMarket(time);
@@ -873,19 +1310,24 @@ button:disabled {
     drawHistoricalCandles(time);
     drawCurrentCandle(time);
     drawPriceGuide();
+
   }
 
   document.addEventListener("visibilitychange", function() {
+
     if (!document.hidden) {
       lastFrame = 0;
       lastTick = 0;
     }
+
   });
 
   window.addEventListener("resize", resize);
 
   resize();
+
   requestAnimationFrame(render);
+
 })();
 
 /* ==================================
@@ -899,10 +1341,12 @@ const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
 
 if (!window.supabase || !window.supabase.createClient) {
+
   document.getElementById("msg").innerText =
     "Supabase library could not load. Please refresh the page.";
 
   throw new Error("Supabase library not loaded.");
+
 }
 
 const supabaseClient = window.supabase.createClient(
@@ -913,12 +1357,16 @@ const supabaseClient = window.supabase.createClient(
 let verifiedSession = null;
 
 function message(text, color) {
+
   const msg = document.getElementById("msg");
+
   msg.innerText = text;
   msg.style.color = color || "#ffcc80";
+
 }
 
 function setStep(number) {
+
   const labels = {
     1: "1ST STEP / 03",
     2: "2ND STEP / 03",
@@ -928,38 +1376,54 @@ function setStep(number) {
   document.getElementById("stepLabel").innerText = labels[number];
 
   for (let i = 1; i <= 3; i++) {
+
     document.getElementById("bar" + i)
       .classList.toggle("active", i <= number);
+
   }
+
 }
 
 /* SEND OTP */
 
 async function sendOTP() {
+
   const email = document.getElementById("email").value.trim();
+
   const button = document.getElementById("sendButton");
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
     message("Please enter a valid email address.");
+
     return;
+
   }
 
   button.disabled = true;
+
   message("Sending verification code...");
 
   try {
+
     const { error } = await supabaseClient.auth.signInWithOtp({
+
       email: email,
+
       options: {
         emailRedirectTo:
           window.location.origin + window.location.pathname
       }
+
     });
 
     if (error) throw error;
 
-    document.getElementById("emailSection").classList.add("hidden");
-    document.getElementById("otpSection").classList.remove("hidden");
+    document.getElementById("emailSection")
+      .classList.add("hidden");
+
+    document.getElementById("otpSection")
+      .classList.remove("hidden");
 
     document.getElementById("heading").innerText =
       "Verify Your Quotex Email";
@@ -973,32 +1437,47 @@ async function sendOTP() {
     );
 
   } catch (error) {
+
     message(error.message);
+
   } finally {
+
     button.disabled = false;
+
   }
+
 }
 
 /* VERIFY EMAIL */
 
 async function verifyOTP() {
+
   const email = document.getElementById("email").value.trim();
+
   const token = document.getElementById("otp").value.trim();
+
   const button = document.getElementById("verifyButton");
 
   if (!/^\d{6}$/.test(token)) {
+
     message("Please enter the 6-digit verification code.");
+
     return;
+
   }
 
   button.disabled = true;
+
   message("Verifying your email...");
 
   try {
+
     const { data, error } = await supabaseClient.auth.verifyOtp({
+
       email: email,
       token: token,
       type: "email"
+
     });
 
     if (error) throw error;
@@ -1006,13 +1485,18 @@ async function verifyOTP() {
     verifiedSession = data.session;
 
     if (!verifiedSession) {
+
       throw new Error(
         "Verification session not found. Please try again."
       );
+
     }
 
-    document.getElementById("otpSection").classList.add("hidden");
-    document.getElementById("keySection").classList.remove("hidden");
+    document.getElementById("otpSection")
+      .classList.add("hidden");
+
+    document.getElementById("keySection")
+      .classList.remove("hidden");
 
     document.getElementById("heading").innerText =
       "Enter Your Activation License Key";
@@ -1021,71 +1505,108 @@ async function verifyOTP() {
       "Your email is verified. Enter your assigned activation license key.";
 
     setStep(2);
+
     message("");
 
   } catch (error) {
+
     message(error.message);
+
   } finally {
+
     button.disabled = false;
+
   }
+
 }
 
 /* ACTIVATE LICENSE */
 
 async function activateKey() {
+
   const key = document.getElementById("activationKey").value.trim();
+
   const button = document.getElementById("activateButton");
 
   if (!key) {
+
     message("Please enter your activation license key.");
+
     return;
+
   }
 
   if (!verifiedSession) {
+
     message("Please verify your email first.");
+
     return;
+
   }
 
   button.disabled = true;
+
   message("Checking your activation key...");
 
   try {
+
     let deviceId = localStorage.getItem("activation_device_id");
 
     if (!deviceId) {
+
       if (!crypto.randomUUID) {
-        throw new Error("Your browser does not support device verification.");
+
+        throw new Error(
+          "Your browser does not support device verification."
+        );
+
       }
 
       deviceId = crypto.randomUUID();
 
       localStorage.setItem("activation_device_id", deviceId);
+
     }
 
     const response = await fetch(
       SUPABASE_URL + "/functions/v1/verify-activation",
       {
+
         method: "POST",
+
         headers: {
+
           "Content-Type": "application/json",
+
           "apikey": SUPABASE_PUBLISHABLE_KEY,
+
           "Authorization": "Bearer " + verifiedSession.access_token
+
         },
+
         body: JSON.stringify({
+
           activation_key: key,
           device_id: deviceId
+
         })
+
       }
     );
 
     const result = await response.json();
 
     if (!response.ok || !result.success) {
+
       throw new Error(result.error || "Activation failed.");
+
     }
 
-    document.getElementById("keySection").classList.add("hidden");
-    document.getElementById("dashboardSection").classList.remove("hidden");
+    document.getElementById("keySection")
+      .classList.add("hidden");
+
+    document.getElementById("dashboardSection")
+      .classList.remove("hidden");
 
     document.getElementById("heading").innerText =
       "Your AI Agent Bot Dashboard";
@@ -1101,11 +1622,17 @@ async function activateKey() {
     );
 
   } catch (error) {
+
     message(error.message);
+
   } finally {
+
     button.disabled = false;
+
   }
+
 }
+
 </script>
 
 </body>
