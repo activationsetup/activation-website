@@ -3,793 +3,1839 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOP 50 PRO AI AGENT BOTS LATEST 2027</title>
+<title>TOP 50 PRO AI AGENT BOTS 2027</title>
 
 <style>
-:root{
-  --green:#00ff88;
-  --dark:#020806;
-  --panel:#07130e;
-  --red:#ff3030;
-  --muted:#8aa99a;
-}
-*{box-sizing:border-box}
-body{
+*{
   margin:0;
-  min-height:100vh;
-  background:var(--dark);
-  color:#fff;
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
+  padding:0;
+  box-sizing:border-box;
 }
+
+:root{
+  --bg:#050a12;
+  --card:#111c2d;
+  --card2:#17243a;
+  --blue:#438cff;
+  --purple:#9b72ff;
+  --cyan:#38d9ed;
+  --gold:#f4c46b;
+  --green:#42e6a0;
+  --red:#ff4c64;
+  --text:#f4f7ff;
+  --muted:#9baac4;
+  --border:#34496b;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  color:white;
+  background:#050a08;
+  overflow-x:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  position:relative;
+  isolation:isolate;
+}
+
 #marketChart{
   position:fixed;
   inset:0;
   width:100%;
   height:100%;
-  z-index:0;
-  opacity:.25;
+  z-index:-1;
   pointer-events:none;
+  opacity:.75;
 }
-.overlay{
+
+body::after{
+  content:"";
   position:fixed;
   inset:0;
-  z-index:1;
-  background:linear-gradient(180deg,rgba(0,8,4,.55),rgba(0,0,0,.88));
+  z-index:0;
   pointer-events:none;
+  background:
+    radial-gradient(ellipse at center,transparent 20%,#050a0877 100%),
+    linear-gradient(90deg,#050a0844,#050a0866);
 }
-main{
+
+/* LANDING SCREEN */
+
+.landing-screen{
   position:relative;
   z-index:2;
-  width:min(1100px,94%);
-  margin:auto;
-  padding:28px 0 60px;
-}
-.screen{display:none}
-.screen.active{display:block}
-.logo{
-  display:block;
-  width:125px;
-  height:125px;
-  object-fit:contain;
-  margin:10px auto 24px;
-  filter:drop-shadow(0 0 18px rgba(0,255,136,.35));
-}
-.hero{
+  width:min(100%,820px);
+  margin:30px auto;
+  padding:45px 35px;
   text-align:center;
-  min-height:90vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
+  background:linear-gradient(
+    145deg,
+    rgba(12,22,39,.97),
+    rgba(5,12,24,.97)
+  );
+  border:1px solid rgba(91,151,255,.35);
+  border-radius:22px;
+  box-shadow:
+    0 20px 70px rgba(0,0,0,.65),
+    0 0 35px rgba(75,130,255,.10);
+  animation:landingAppear 1s ease both;
 }
-.typing-line{
+
+@keyframes landingAppear{
+  from{
+    opacity:0;
+    transform:translateY(25px) scale(.98);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.landing-logo-frame{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:25px;
+  animation:landingLogoGlow 3s ease-in-out infinite alternate;
+}
+
+#landingLogo{
   display:block;
-  color:var(--green);
-  font-size:clamp(25px,6vw,54px);
+  width:170px;
+  max-width:60%;
+  max-height:145px;
+  object-fit:contain;
+}
+
+@keyframes landingLogoGlow{
+  from{
+    filter:drop-shadow(0 0 5px rgba(56,217,237,.15));
+  }
+  to{
+    filter:drop-shadow(0 0 18px rgba(56,217,237,.45));
+  }
+}
+
+.landing-status{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:#ff777f;
+  background:rgba(255,60,80,.07);
+  border:1px solid rgba(255,80,100,.45);
+  border-radius:30px;
+  padding:9px 19px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:24px;
+  animation:statusPulse 2s infinite;
+}
+
+.landing-status span{
+  width:7px;
+  height:7px;
+  background:#ff5252;
+  border-radius:50%;
+  box-shadow:0 0 10px #ff5252;
+}
+
+@keyframes statusPulse{
+  50%{
+    box-shadow:0 0 15px rgba(255,70,70,.18);
+  }
+}
+
+.landing-screen h1{
+  color:#fff;
+  font-size:clamp(27px,5vw,43px);
+  font-weight:900;
+  line-height:1.2;
+  letter-spacing:1px;
+  margin-bottom:12px;
+  text-shadow:0 0 22px rgba(56,217,237,.16);
+}
+
+.landing-screen h1 span{
+  display:block;
+  color:var(--cyan);
+  margin-top:5px;
+}
+
+.landing-screen h2{
+  color:var(--gold);
+  font-size:clamp(16px,3vw,21px);
+  line-height:1.4;
+  margin-bottom:14px;
+}
+
+.landing-screen>p{
+  color:#a9b9ca;
+  font-size:13px;
+  line-height:1.8;
+  max-width:580px;
+  margin:0 auto 25px;
+}
+
+.continue-btn{
+  width:auto;
+  min-width:210px;
+  padding:15px 35px;
+  margin:5px 0 0;
+  border:1px solid #54d7f5;
+  border-radius:9px;
+  color:#061323;
+  background:linear-gradient(110deg,#48d9ed,#7c9bff);
+  font-size:14px;
   font-weight:900;
   letter-spacing:2px;
-  margin:7px 0;
-  text-shadow:0 0 18px rgba(0,255,136,.3);
-  overflow:hidden;
-  white-space:nowrap;
-  width:0;
-  animation:typing 1.5s steps(25,end) forwards;
-}
-.typing-line:nth-child(2){animation-delay:1.4s}
-.typing-line:nth-child(3){animation-delay:2.8s}
-.typing-line:nth-child(4){animation-delay:4.2s}
-@keyframes typing{to{width:100%}}
-.locked{
-  color:var(--red);
-  font-weight:900;
-  font-size:clamp(20px,4vw,30px);
-  letter-spacing:3px;
-  margin:32px 0 24px;
-  text-shadow:0 0 15px rgba(255,0,0,.5);
-}
-button,.btn{
-  border:1px solid var(--green);
-  background:var(--green);
-  color:#00150b;
-  font-size:15px;
-  font-weight:900;
-  letter-spacing:1px;
-  padding:15px 28px;
-  border-radius:7px;
   cursor:pointer;
-  text-decoration:none;
-  display:inline-block;
-  text-align:center;
-  transition:.2s;
+  box-shadow:0 0 22px rgba(56,217,237,.22);
+  transition:.3s;
+  animation:continueGlow 2.5s ease-in-out infinite alternate;
 }
-button:hover,.btn:hover{
-  box-shadow:0 0 22px rgba(0,255,136,.35);
-  transform:translateY(-2px);
+
+@keyframes continueGlow{
+  from{
+    box-shadow:0 0 12px rgba(56,217,237,.15);
+  }
+  to{
+    box-shadow:0 0 27px rgba(56,217,237,.42);
+  }
 }
-.continue-btn{
-  animation:pulse 1.2s infinite;
+
+.continue-btn:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.12);
+  box-shadow:0 0 35px rgba(56,217,237,.5);
 }
-@keyframes pulse{
-  50%{box-shadow:0 0 25px rgba(0,255,136,.7);opacity:.75}
+
+.landing-benefits{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+  margin-top:35px;
+  text-align:left;
 }
-.panel{
-  width:min(650px,100%);
-  margin:35px auto;
-  padding:28px;
-  background:rgba(5,18,12,.94);
-  border:1px solid rgba(0,255,136,.35);
-  border-radius:13px;
-  box-shadow:0 0 30px rgba(0,255,136,.07);
+
+.landing-benefit{
+  padding:17px;
+  min-height:90px;
+  background:linear-gradient(
+    145deg,
+    rgba(56,217,237,.055),
+    rgba(155,114,255,.045)
+  );
+  border:1px solid rgba(100,150,220,.19);
+  border-radius:12px;
+  transition:.3s;
 }
-h1,h2,h3{text-align:center}
-h1{
-  color:var(--green);
-  font-size:clamp(25px,5vw,38px);
+
+.landing-benefit:hover{
+  border-color:rgba(56,217,237,.55);
+  transform:translateY(-3px);
 }
-h2{color:var(--green)}
-.subtitle{
-  text-align:center;
-  color:var(--muted);
+
+.landing-benefit strong{
+  display:block;
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:.7px;
+  margin-bottom:8px;
+}
+
+.landing-benefit p{
+  color:#aebdce;
+  font-size:12px;
   line-height:1.6;
 }
+
+.landing-footer{
+  margin-top:26px;
+  color:#718198;
+  font-size:10px;
+  letter-spacing:.7px;
+}
+
+.accuracy-note{
+  margin:20px auto 0;
+  color:#8191a7;
+  font-size:10px;
+  line-height:1.6;
+  max-width:600px;
+}
+
+/* MAIN LAYOUT */
+
+.main-layout{
+  width:100%;
+  max-width:1120px;
+  display:grid;
+  grid-template-columns:minmax(220px,.75fr) minmax(390px,1.25fr);
+  align-items:center;
+  gap:65px;
+  position:relative;
+  z-index:2;
+}
+
+.brand-section{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:300px;
+}
+
+.logo-frame{
+  position:relative;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:12px;
+  border-radius:18px;
+  animation:logoGlow 3s ease-in-out infinite alternate;
+}
+
+.logo{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:280px;
+  object-fit:contain;
+}
+
+@keyframes logoGlow{
+  from{
+    box-shadow:0 0 10px #38d9ed22;
+  }
+  to{
+    box-shadow:0 0 22px #38d9ed55,0 0 38px #9b72ff33;
+  }
+}
+
+.activation-section{
+  width:100%;
+  max-width:510px;
+  justify-self:center;
+}
+
+.heading-area{
+  text-align:center;
+  margin-bottom:22px;
+}
+
+.heading-area h1{
+  font-size:clamp(25px,4vw,34px);
+  font-weight:800;
+  letter-spacing:1.5px;
+  color:#fff;
+  text-shadow:0 0 18px #478dff55;
+  margin-bottom:7px;
+}
+
+.heading-area h2{
+  font-size:clamp(19px,3vw,25px);
+  font-weight:700;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#69cfff,#b18aff,#69cfff);
+  background-size:200% auto;
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:headingShine 5s linear infinite;
+}
+
+@keyframes headingShine{
+  to{background-position:200% center}
+}
+
+.heading-area p{
+  color:#9baac4;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:11px;
+}
+
+.card{
+  width:100%;
+  padding:27px 25px;
+  border:1px solid #35496b;
+  border-radius:18px;
+  background:linear-gradient(145deg,#17243ce8,#10182be8);
+  box-shadow:0 22px 65px #000b,0 0 30px #347aff16;
+  backdrop-filter:blur(12px);
+  animation:cardAppear .7s ease both;
+}
+
+@keyframes cardAppear{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.progress{
+  display:flex;
+  gap:8px;
+  margin-bottom:22px;
+}
+
+.progress span{
+  height:4px;
+  flex:1;
+  border-radius:10px;
+  background:#34415b;
+  transition:.4s;
+}
+
+.progress span.active{
+  background:linear-gradient(90deg,#38d9ed,#9b72ff);
+  box-shadow:0 0 10px #568bff99;
+}
+
+.step{
+  color:#83cfff;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:11px;
+}
+
+.card h3{
+  font-size:20px;
+  line-height:1.4;
+  margin-bottom:9px;
+  color:#fff;
+}
+
+.description{
+  color:#a5b3ce;
+  font-size:12px;
+  line-height:1.7;
+  margin-bottom:21px;
+}
+
 label{
   display:block;
-  color:#c8e7d6;
-  font-size:14px;
-  margin:18px 0 8px;
+  font-size:12px;
+  color:#dce7fa;
+  margin-bottom:8px;
 }
+
 input{
   width:100%;
-  padding:15px;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #354a6e;
+  background:#0a1223;
   color:white;
-  background:#020a06;
-  border:1px solid #24563c;
-  border-radius:6px;
-  outline:none;
-  font-size:15px;
-}
-input:focus{border-color:var(--green)}
-.full{width:100%;margin-top:22px}
-.status{
-  text-align:center;
-  margin:18px 0;
-  color:var(--green);
-  font-weight:bold;
-  min-height:22px;
-}
-.price{
-  text-align:center;
-  font-size:48px;
-  color:var(--green);
-  font-weight:900;
-  margin:20px 0;
-}
-.policy{
-  padding:17px;
-  background:#06150d;
-  border-left:3px solid var(--green);
-  border-radius:5px;
-  line-height:1.7;
-  color:#d2e7da;
   font-size:14px;
+  outline:none;
+  margin-bottom:14px;
+  transition:.3s;
 }
-.policy strong{color:var(--green)}
+
+input:focus{
+  border-color:#5797ff;
+  box-shadow:0 0 0 3px #438cff20;
+}
+
+button{
+  width:100%;
+  padding:13px;
+  margin-top:4px;
+  border:0;
+  border-radius:9px;
+  color:white;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(100deg,#2878ff,#7653ed);
+  box-shadow:0 7px 20px #367aff35;
+  transition:transform .25s,box-shadow .25s,filter .25s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 27px #558bff55;
+  filter:brightness(1.13);
+}
+
+button:active{transform:scale(.98)}
+
+button:disabled{
+  opacity:.55;
+  cursor:wait;
+  transform:none;
+}
+
+#msg{
+  margin-top:14px;
+  font-size:12px;
+  color:#ffcc80;
+  line-height:1.5;
+  text-align:center;
+  min-height:16px;
+}
+
+.security{
+  margin-top:18px;
+  color:#8492ad;
+  font-size:10px;
+  text-align:center;
+  line-height:1.6;
+}
+
+.footer{
+  margin-top:18px;
+  color:#65728d;
+  font-size:10px;
+  text-align:center;
+}
+
+.hidden{display:none!important}
+
+/* PAGE 1 DETAILS */
+
+.info-note{
+  padding:12px 13px;
+  margin-bottom:18px;
+  border-left:3px solid var(--cyan);
+  background:rgba(56,217,237,.06);
+  color:#b9d3e6;
+  border-radius:5px;
+  font-size:11px;
+  line-height:1.65;
+}
+
+.form-button{
+  background:linear-gradient(100deg,#368de9,#8066ed);
+}
+
+/* PAYMENT PAGE */
+
+.price-box{
+  margin:20px 0;
+  padding:20px;
+  border:1px solid rgba(244,196,107,.4);
+  border-radius:13px;
+  text-align:center;
+  background:linear-gradient(
+    145deg,
+    rgba(244,196,107,.09),
+    rgba(155,114,255,.07)
+  );
+}
+
+.price-caption{
+  color:#aab8cc;
+  font-size:11px;
+  letter-spacing:1.5px;
+}
+
+.price-amount{
+  color:var(--gold);
+  font-size:43px;
+  font-weight:900;
+  margin:7px 0;
+  text-shadow:0 0 20px rgba(244,196,107,.2);
+}
+
+.price-description{
+  color:#aab8cc;
+  font-size:11px;
+  line-height:1.5;
+}
+
+.telegram-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  margin:15px 0 21px;
+  padding:15px 17px;
+  border-radius:9px;
+  background:linear-gradient(100deg,#e83e50,#bd263d);
+  border:1px solid #ff6979;
+  color:white;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:.7px;
+  text-decoration:none;
+  box-shadow:0 7px 22px rgba(230,50,75,.2);
+  transition:.25s;
+}
+
+.telegram-button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.13);
+  box-shadow:0 10px 25px rgba(230,50,75,.35);
+}
+
+.policy-title{
+  color:var(--gold);
+  font-size:15px;
+  font-weight:800;
+  margin:18px 0 11px;
+}
+
+.policy-box{
+  background:rgba(7,16,30,.8);
+  border:1px solid #34445e;
+  border-radius:10px;
+  padding:16px;
+}
+
+.policy-item{
+  margin-bottom:15px;
+  color:#c3cede;
+  font-size:12px;
+  line-height:1.75;
+}
+
+.policy-item:last-child{margin-bottom:0}
+
+.policy-item strong{
+  color:var(--gold);
+  display:block;
+  margin-bottom:4px;
+  font-size:12px;
+}
+
+.trust-note{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:12px;
+  margin-top:15px;
+  border:1px solid rgba(66,230,160,.2);
+  border-radius:8px;
+  background:rgba(66,230,160,.05);
+  color:#b9d7c9;
+  font-size:11px;
+  line-height:1.6;
+}
+
 .checkrow{
   display:flex;
   align-items:flex-start;
   gap:10px;
-  margin-top:20px;
-  line-height:1.5;
-  color:#d2e7da;
-  font-size:14px;
+  margin:17px 0 12px;
+  line-height:1.6;
+  color:#d2dceb;
+  font-size:11px;
 }
+
 .checkrow input{
-  width:18px;
-  height:18px;
-  margin-top:2px;
-  accent-color:var(--green);
+  width:17px;
+  height:17px;
+  margin:2px 0 0;
+  accent-color:#42e6a0;
   flex-shrink:0;
 }
-.telegram{
+
+.back-button{
+  background:transparent;
+  border:1px solid #52617c;
+  color:#b6c7df;
+  box-shadow:none;
+  margin-top:10px;
+}
+
+/* ACTIVATION PAGE */
+
+.key-telegram{
   display:block;
-  background:#159bd7;
-  border-color:#159bd7;
-  color:white;
-  margin:18px auto;
-  width:100%;
-}
-.dashboard-head{
   text-align:center;
-  margin-bottom:25px;
+  padding:13px 14px;
+  border-radius:9px;
+  color:#fff;
+  background:linear-gradient(100deg,#e83e50,#bd263d);
+  border:1px solid #ff6979;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.7px;
+  margin:0 0 20px;
+  transition:.25s;
 }
-.lock-status{
+
+.key-telegram:hover{
+  filter:brightness(1.12);
+  transform:translateY(-2px);
+}
+
+.success-icon{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  border:2px solid #42e69a;
+  color:#42e69a;
+  font-size:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 17px;
+  box-shadow:0 0 25px #42e69a44;
+  animation:successPop .55s ease both;
+}
+
+@keyframes successPop{
+  from{
+    transform:scale(.2);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+/* DASHBOARD */
+
+.dashboard{
+  width:min(1120px,100%);
+  position:relative;
+  z-index:2;
+  margin:20px auto;
+  padding:25px;
+  border:1px solid #34496b;
+  border-radius:18px;
+  background:linear-gradient(145deg,#111c2deF,#0b1425f5);
+  box-shadow:0 22px 65px #000b;
+}
+
+.dashboard-top{
+  text-align:center;
+  margin-bottom:22px;
+}
+
+.dashboard-top h2{
+  color:#fff;
+  font-size:clamp(23px,4vw,32px);
+  letter-spacing:1px;
+}
+
+.dashboard-top h2 span{
+  color:var(--cyan);
+}
+
+.dashboard-top p{
+  color:#9baac4;
+  font-size:12px;
+  margin-top:9px;
+  line-height:1.6;
+}
+
+.dashboard-status{
   display:inline-block;
-  color:var(--red);
-  border:1px solid var(--red);
-  padding:9px 15px;
-  border-radius:5px;
+  margin:14px 0;
+  padding:8px 14px;
+  color:#42e6a0;
+  border:1px solid #42e6a0;
+  background:rgba(66,230,160,.07);
+  border-radius:20px;
+  font-size:10px;
   font-weight:bold;
-  margin:10px;
+  letter-spacing:1px;
 }
+
+.bot-summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.summary-box{
+  padding:14px;
+  border:1px solid #34496b;
+  background:linear-gradient(145deg,#192941,#111d30);
+  border-radius:10px;
+  text-align:center;
+}
+
+.summary-box strong{
+  display:block;
+  color:var(--cyan);
+  font-size:20px;
+  margin-bottom:5px;
+}
+
+.summary-box span{
+  color:#a8b6ca;
+  font-size:10px;
+  letter-spacing:.5px;
+}
+
 .bot-table-wrap{
   overflow-x:auto;
-  border:1px solid #17452e;
-  border-radius:9px;
-  background:rgba(3,13,8,.96);
+  border:1px solid #34496b;
+  border-radius:10px;
+  background:#0a1424;
 }
+
 table{
   width:100%;
   border-collapse:collapse;
-  min-width:650px;
+  min-width:720px;
 }
+
 th,td{
-  padding:13px 12px;
-  border-bottom:1px solid #173425;
+  padding:12px 11px;
+  border-bottom:1px solid #263750;
   text-align:left;
-  font-size:13px;
+  font-size:11px;
 }
+
 th{
-  color:var(--green);
-  background:#071a10;
+  color:#62d9ef;
+  background:#142239;
+  font-size:10px;
+  letter-spacing:.7px;
 }
-td{color:#d7e9df}
-.bot-number{color:var(--green);font-weight:bold}
-.bot-state{
-  color:var(--red);
+
+td{color:#d7e3f2}
+
+.bot-number{
+  color:var(--gold);
   font-weight:bold;
 }
-.small-btn{
-  padding:8px 12px;
-  font-size:11px;
-  letter-spacing:0;
-  margin:2px;
+
+.bot-name{
+  font-weight:bold;
+  color:#eef4ff;
 }
-.small-btn:disabled{
+
+.bot-state{
+  color:#ff7887;
+  font-size:10px;
+  font-weight:bold;
+}
+
+.bot-state.enabled{color:#42e6a0}
+
+.bot-control{
+  width:auto;
+  min-width:75px;
+  padding:8px 10px;
+  margin:0;
+  border-radius:6px;
+  font-size:10px;
+  letter-spacing:.3px;
+  background:linear-gradient(100deg,#2878ff,#7653ed);
+}
+
+.connect-control{
+  width:auto;
+  min-width:90px;
+  padding:8px 10px;
+  margin:0;
+  border-radius:6px;
+  font-size:10px;
+  color:#d8eaff;
+  background:#1c3552;
+  border:1px solid #3d719e;
+  box-shadow:none;
+}
+
+.bot-control:disabled,
+.connect-control:disabled{
   opacity:.35;
   cursor:not-allowed;
   transform:none;
-  box-shadow:none;
 }
-.connect-btn{
-  background:#102d20;
-  color:var(--green);
-  border:1px solid #1e7547;
-}
-.disclaimer{
+
+.dashboard-note{
+  color:#8999b0;
+  font-size:10px;
+  line-height:1.7;
   text-align:center;
-  color:#81988a;
-  font-size:11px;
-  line-height:1.6;
-  margin:25px auto 0;
-  max-width:700px;
+  margin-top:17px;
 }
-.back-btn{
-  background:transparent;
-  color:var(--green);
-  margin-top:12px;
+
+.dashboard-logo{
+  width:75px;
+  height:75px;
+  object-fit:contain;
+  display:block;
+  margin:0 auto 12px;
 }
-@media(max-width:600px){
-  main{padding-top:10px}
-  .panel{padding:20px 16px}
-  .logo{width:105px;height:105px}
-  .typing-line{letter-spacing:1px}
+
+.dashboard-footer{
+  color:#718198;
+  font-size:10px;
+  text-align:center;
+  margin-top:20px;
+}
+
+@media(max-width:760px){
+
+  body{padding:20px 14px}
+
+  .landing-screen{
+    padding:32px 20px;
+    margin:15px auto;
+  }
+
+  .landing-benefits{
+    grid-template-columns:1fr;
+    gap:10px;
+    margin-top:27px;
+  }
+
+  .landing-benefit{min-height:auto}
+
+  .main-layout{
+    grid-template-columns:1fr;
+    gap:15px;
+    max-width:490px;
+  }
+
+  .brand-section{min-height:auto}
+
+  .logo-frame{padding:8px}
+
+  .logo{
+    max-width:min(100%,230px);
+    max-height:110px;
+  }
+
+  .heading-area{margin-bottom:17px}
+
+  .heading-area h1{font-size:25px}
+
+  .heading-area h2{font-size:20px}
+
+  .card{padding:23px 19px}
+
+  .dashboard{padding:18px 12px}
+
+  .bot-summary{gap:7px}
+
+  .summary-box{padding:11px 5px}
+
+  .summary-box strong{font-size:17px}
+
+  .summary-box span{font-size:9px}
+
+}
+
+@media(max-width:380px){
+
+  .landing-screen{padding:27px 15px}
+
+  .landing-screen h1{font-size:25px}
+
+  .landing-screen h2{font-size:17px}
+
+  .continue-btn{width:100%}
+
+  .heading-area h1{font-size:22px}
+
+  .heading-area h2{font-size:18px}
+
+  .card{padding:20px 16px}
+
 }
 </style>
 </head>
 
 <body>
+
 <canvas id="marketChart"></canvas>
-<div class="overlay"></div>
 
-<main>
+<!-- LANDING SCREEN -->
 
-<!-- PAGE 1: LANDING -->
-<section id="page1" class="screen active">
-  <div class="hero">
-    <img src="LOGO.png" class="logo" alt="TOP 50 PRO Logo"
-         onerror="this.style.display='none'">
+<section id="landingScreen" class="landing-screen">
 
-    <div>
-      <span class="typing-line">TOP 50 PRO</span>
-      <span class="typing-line">AI AGENT BOTS</span>
-      <span class="typing-line">LATEST 2027</span>
-      <span class="typing-line">100% ACCURACY</span>
-    </div>
-
-    <div class="locked">SYSTEM STATUS: LOCKED</div>
-
-    <button class="continue-btn" onclick="goToPage(2)">
-      CONTINUE
-    </button>
-
-    <p class="disclaimer">
-      The 100% ACCURACY heading is promotional and is not a guarantee
-      of trading accuracy, profits, or results. Trading involves risk.
-    </p>
+  <div class="landing-logo-frame">
+    <img
+      src="LOGO.png"
+      id="landingLogo"
+      alt="AI Agent Bots Logo">
   </div>
-</section>
 
-
-<!-- PAGE 2: ACCOUNT DETAILS -->
-<section id="page2" class="screen">
-  <div class="panel">
-    <h1>QUOTEX ACCOUNT DETAILS</h1>
-    <p class="subtitle">
-      Enter your Quotex account details to continue.
-    </p>
-
-    <label for="fullName">FULL NAME</label>
-    <input id="fullName" type="text"
-           placeholder="Enter your full name">
-
-    <label for="quotexEmail">QUOTEX REGISTERED EMAIL</label>
-    <input id="quotexEmail" type="email"
-           placeholder="Enter your registered email">
-
-    <label for="accountId">QUOTEX ACCOUNT ID</label>
-    <input id="accountId" type="text"
-           placeholder="Enter your Quotex account ID">
-
-    <button class="full" id="verifyDetailsBtn"
-            onclick="verifyDetails()">
-      VERIFY
-    </button>
-
-    <div class="status" id="detailsStatus"></div>
-
-    <button class="back-btn full" onclick="goToPage(1)">
-      BACK
-    </button>
+  <div class="landing-status">
+    <span></span>
+    SYSTEM STATUS: LOCKED
   </div>
-</section>
 
+  <h1>
+    TOP 50 PRO
+    <span>AI AGENT BOTS</span>
+    <span style="color:#f4c46b">LATEST 2027</span>
+  </h1>
 
-<!-- PAGE 3: PAYMENT POLICY -->
-<section id="page3" class="screen">
-  <div class="panel">
-    <h1>PAYMENT METHOD</h1>
-    <p class="subtitle">One-time access fee</p>
+  <h2>100% ACCURACY</h2>
 
-    <div class="price">$100</div>
+  <p>
+    Unlock and explore a collection of 50 advanced AI agent tools
+    designed for market analysis and trading insights.
+  </p>
 
-    <a class="btn telegram"
-       href="https://t.me/Top50proaibots"
-       target="_blank" rel="noopener">
-      CONTACT US ON TELEGRAM
-    </a>
+  <button
+    class="continue-btn"
+    type="button"
+    onclick="openActivation()">
+    CONTINUE
+  </button>
 
-    <h2>REFUND POLICY</h2>
+  <div class="landing-benefits">
 
-    <div class="policy">
+    <div class="landing-benefit">
+      <strong>AI-POWERED ANALYSIS</strong>
       <p>
-        <strong>$50 REFUNDABLE:</strong>
-        If the service does not work as expected within 48 hours
-        after activation, you may request a review for a $50 refund,
-        subject to verification and policy review.
-      </p>
-
-      <p>
-        <strong>$50 NON-REFUNDABLE:</strong>
-        The remaining $50 is a non-refundable service fee.
-      </p>
-
-      <p>
-        Payment is arranged manually with our team.
-        Payment is not automatically verified by this website.
+        Explore AI-powered market analysis tools and insights.
       </p>
     </div>
 
-    <label class="checkrow">
-      <input type="checkbox" id="acceptPolicy">
-      <span>
-        I have read and accept the payment method and refund policy.
-      </span>
-    </label>
-
-    <button class="full" onclick="acceptPaymentPolicy()">
-      CONTINUE
-    </button>
-
-    <div class="status" id="paymentStatus"></div>
-
-    <button class="back-btn full" onclick="goToPage(2)">
-      BACK
-    </button>
-  </div>
-</section>
-
-
-<!-- PAGE 4: ACTIVATION AND BOTS -->
-<section id="page4" class="screen">
-
-  <div class="dashboard-head">
-    <h1>UNLOCK TOP 50 PRO</h1>
-
-    <a class="btn telegram"
-       href="https://t.me/Top50proaibots"
-       target="_blank" rel="noopener"
-       style="max-width:360px">
-      GET ACTIVATION KEY — TELEGRAM
-    </a>
-  </div>
-
-  <div class="panel">
-    <h2>ACTIVATION PANEL</h2>
-    <p class="subtitle">
-      Enter your activation key to unlock the dashboard.
-    </p>
-
-    <label for="activationKey">ACTIVATION KEY</label>
-    <input id="activationKey" type="text"
-           placeholder="Enter your activation key"
-           autocomplete="off">
-
-    <button class="full" id="activateBtn"
-            onclick="activateSystem()">
-      ACTIVATE
-    </button>
-
-    <div class="status" id="activationStatus"></div>
-
-    <div style="text-align:center">
-      <span class="lock-status" id="activationBadge">
-        NOT ACTIVATED
-      </span>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h2>TOP 50 AI AGENT BOTS</h2>
-    <p class="subtitle">
-      Activate your access to enable the dashboard controls.
-    </p>
-
-    <div class="bot-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>NO.</th>
-            <th>BOT NAME</th>
-            <th>STATUS</th>
-            <th>CONTROL</th>
-            <th>QUOTEX</th>
-          </tr>
-        </thead>
-        <tbody id="botRows"></tbody>
-      </table>
+    <div class="landing-benefit">
+      <strong>50 AI AGENT TOOLS</strong>
+      <p>
+        Access a collection of 50 AI agent tools in one place.
+      </p>
     </div>
 
-    <p class="disclaimer">
-      Bot controls on this page are interface controls only.
-      A real Quotex connection or automated trading integration
-      has not been configured.
-    </p>
+    <div class="landing-benefit">
+      <strong>SMART MARKET INSIGHTS</strong>
+      <p>
+        Explore market trends and different trading insights.
+      </p>
+    </div>
+
+    <div class="landing-benefit">
+      <strong>ADVANCED EXPERIENCE</strong>
+      <p>
+        Enjoy a professional and organized AI tools experience.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="landing-footer">
+    AI-POWERED TOOLS • ADVANCED INSIGHTS • ONE PLATFORM
+  </div>
+
+  <div class="accuracy-note">
+    The 100% ACCURACY heading is promotional and does not guarantee
+    trading accuracy, profits, or results. Trading involves risk.
   </div>
 
 </section>
 
-</main>
+
+<!-- MAIN ACTIVATION APP -->
+
+<div class="main-layout hidden" id="activationApp">
+
+  <section class="brand-section">
+    <div class="logo-frame">
+      <img
+        src="LOGO.png"
+        class="logo"
+        alt="AI Agent Bots">
+    </div>
+  </section>
+
+  <section class="activation-section">
+
+    <div class="heading-area">
+      <h1>TOP 50 PRO</h1>
+      <h2>AI AGENT ACCESS</h2>
+      <p>
+        Complete the three simple steps below<br>
+        to request access to the AI agent collection.
+      </p>
+    </div>
+
+    <div class="card">
+
+      <div class="progress">
+        <span id="bar1" class="active"></span>
+        <span id="bar2"></span>
+        <span id="bar3"></span>
+      </div>
+
+      <!-- STEP 1: ACCOUNT DETAILS -->
+
+      <div id="detailsSection">
+
+        <div class="step">STEP 01 / 03</div>
+
+        <h3>Unlock Your 50 AI Agent Bots</h3>
+
+        <p class="description">
+          Enter your account details below to continue with your
+          access request. These details help identify the account
+          for which you are requesting access.
+        </p>
+
+        <div class="info-note">
+          No Quotex password or email OTP is required.
+          This website does not log in to or verify your Quotex account.
+        </div>
+
+        <label for="fullName">
+          Full Name
+        </label>
+
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Enter your full name"
+          autocomplete="name">
+
+        <label for="quotexEmail">
+          Quotex Registered Email
+        </label>
+
+        <input
+          type="email"
+          id="quotexEmail"
+          placeholder="Enter your registered email"
+          autocomplete="email">
+
+        <label for="accountId">
+          Quotex Account ID
+        </label>
+
+        <input
+          type="text"
+          id="accountId"
+          placeholder="Enter your Quotex account ID">
+
+        <button
+          class="form-button"
+          id="detailsButton"
+          onclick="continueFromDetails()">
+          CONTINUE
+        </button>
+
+      </div>
+
+
+      <!-- STEP 2: UNLOCK OFFER -->
+
+      <div id="paymentSection" class="hidden">
+
+        <div class="step">STEP 02 / 03</div>
+
+        <h3>Unlock Your AI Agent Access</h3>
+
+        <p class="description">
+          To unlock access to the TOP 50 PRO AI Agent Bots,
+          contact our team on Telegram and arrange your one-time
+          access payment.
+        </p>
+
+        <div class="price-box">
+
+          <div class="price-caption">
+            ONE-TIME ACCESS FEE
+          </div>
+
+          <div class="price-amount">$100</div>
+
+          <div class="price-description">
+            One-time payment for access to the AI agent collection.
+          </div>
+
+        </div>
+
+        <a
+          class="telegram-button"
+          href="https://t.me/Top50proaibots"
+          target="_blank"
+          rel="noopener">
+          CONTACT OUR TEAM ON TELEGRAM
+        </a>
+
+        <div class="policy-title">
+          REFUND & SERVICE POLICY
+        </div>
+
+        <div class="policy-box">
+
+          <div class="policy-item">
+            <strong>$50 — REFUNDABLE PORTION</strong>
+            If the service does not work as expected within
+            48 hours after activation, you may request a review
+            for a $50 refund. The request is subject to verification
+            and policy review.
+          </div>
+
+          <div class="policy-item">
+            <strong>$50 — NON-REFUNDABLE SERVICE FEE</strong>
+            The remaining $50 is a non-refundable service fee
+            for the service and access arrangements.
+          </div>
+
+          <div class="policy-item">
+            <strong>PAYMENT PROCESS</strong>
+            Payment is arranged manually with our team through
+            Telegram. Contact the team for payment instructions
+            and confirmation before proceeding.
+          </div>
+
+          <div class="policy-item">
+            <strong>ACTIVATION KEY</strong>
+            After payment arrangements and confirmation with the
+            team, request your activation license key through
+            the official Telegram contact.
+          </div>
+
+        </div>
+
+        <div class="trust-note">
+          <span>✓</span>
+          <span>
+            Please review the price and refund terms carefully.
+            Do not share your Quotex password, email password,
+            or OTP with anyone.
+          </span>
+        </div>
+
+        <label class="checkrow">
+          <input
+            type="checkbox"
+            id="acceptPolicy">
+
+          <span>
+            I have read and understood the $100 access fee
+            and the refund and service policy above.
+          </span>
+        </label>
+
+        <button
+          id="paymentContinueButton"
+          onclick="continueFromPayment()">
+          CONTINUE TO ACTIVATION
+        </button>
+
+        <button
+          class="back-button"
+          onclick="showStep(1)">
+          BACK
+        </button>
+
+      </div>
+
+
+      <!-- STEP 3: LICENSE ACTIVATION -->
+
+      <div id="keySection" class="hidden">
+
+        <div class="step">STEP 03 / 03</div>
+
+        <h3>Enter Activation License Key</h3>
+
+        <p class="description">
+          Your final step is to enter the activation license key
+          provided by our team.
+        </p>
+
+        <a
+          class="key-telegram"
+          href="https://t.me/Top50proaibots"
+          target="_blank"
+          rel="noopener">
+          GET ACTIVATION KEY — TELEGRAM
+        </a>
+
+        <label for="activationKey">
+          Activation License Key
+        </label>
+
+        <input
+          type="text"
+          id="activationKey"
+          placeholder="Enter your activation license key"
+          autocomplete="off">
+
+        <button
+          id="activateButton"
+          onclick="activateKey()">
+          ACTIVATE LICENSE
+        </button>
+
+      </div>
+
+      <p id="msg"></p>
+
+      <div class="security">
+        🔒 Never share your Quotex password or email OTP.
+      </div>
+
+    </div>
+
+    <div class="footer">
+      © 2027 TOP 50 PRO AI AGENT BOTS. All rights reserved.
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- UNLOCKED DASHBOARD -->
+
+<section id="dashboardSection" class="dashboard hidden">
+
+  <div class="dashboard-top">
+
+    <img
+      src="LOGO.png"
+      class="dashboard-logo"
+      alt="TOP 50 PRO">
+
+    <h2>
+      YOUR <span>50 AI AGENT BOTS</span>
+    </h2>
+
+    <p>
+      Your activation license has been accepted.
+      Explore your available AI agent tools below.
+    </p>
+
+    <div class="dashboard-status">
+      LICENSE ACTIVATED
+    </div>
+
+  </div>
+
+  <div class="bot-summary">
+
+    <div class="summary-box">
+      <strong>50</strong>
+      <span>AVAILABLE AGENTS</span>
+    </div>
+
+    <div class="summary-box">
+      <strong id="enabledCount">0</strong>
+      <span>ENABLED AGENTS</span>
+    </div>
+
+    <div class="summary-box">
+      <strong>ACTIVE</strong>
+      <span>LICENSE STATUS</span>
+    </div>
+
+  </div>
+
+  <div class="bot-table-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>NO.</th>
+          <th>AI AGENT NAME</th>
+          <th>STATUS</th>
+          <th>CONTROL</th>
+          <th>QUOTEX</th>
+        </tr>
+      </thead>
+
+      <tbody id="botRows"></tbody>
+
+    </table>
+
+  </div>
+
+  <p class="dashboard-note">
+    Enable and Disable controls update the dashboard interface.
+    The Quotex connection button is a placeholder until a real,
+    authorized Quotex integration is configured. No trades are
+    placed by these interface controls.
+  </p>
+
+  <div class="dashboard-footer">
+    TOP 50 PRO • AI AGENT BOTS • 2027
+  </div>
+
+</section>
+
 
 <script>
-/* =========================================
-   SUPABASE CONFIGURATION
-========================================= */
 
-const SUPABASE_URL =
-  "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
+/* ==================================
+   LANDING SCREEN
+================================== */
 
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
+function openActivation(){
 
-const VERIFY_ENDPOINT =
-  SUPABASE_URL + "/functions/v1/verify-activation";
+  document.getElementById("landingScreen")
+    .classList.add("hidden");
 
+  document.getElementById("activationApp")
+    .classList.remove("hidden");
 
-/* =========================================
-   PAGE NAVIGATION
-========================================= */
+  showStep(1);
 
-function goToPage(pageNumber){
-  document.querySelectorAll(".screen").forEach(screen=>{
-    screen.classList.remove("active");
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
   });
 
-  document.getElementById("page" + pageNumber)
-    .classList.add("active");
-
-  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 
-/* =========================================
-   ACCOUNT DETAILS
-========================================= */
+/* ==================================
+   STEP NAVIGATION
+================================== */
 
-function verifyDetails(){
-  const name =
+function showStep(number){
+
+  document.getElementById("detailsSection")
+    .classList.toggle("hidden",number!==1);
+
+  document.getElementById("paymentSection")
+    .classList.toggle("hidden",number!==2);
+
+  document.getElementById("keySection")
+    .classList.toggle("hidden",number!==3);
+
+  for(let i=1;i<=3;i++){
+
+    document.getElementById("bar"+i)
+      .classList.toggle("active",i<=number);
+
+  }
+
+  const labels={
+    1:"STEP 01 / 03",
+    2:"STEP 02 / 03",
+    3:"STEP 03 / 03"
+  };
+
+  document.getElementById("msg").textContent="";
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+/* ==================================
+   STEP 1: ACCOUNT DETAILS
+================================== */
+
+function continueFromDetails(){
+
+  const name=
     document.getElementById("fullName").value.trim();
 
-  const email =
+  const email=
     document.getElementById("quotexEmail").value.trim();
 
-  const accountId =
+  const accountId=
     document.getElementById("accountId").value.trim();
 
-  const status =
-    document.getElementById("detailsStatus");
-
   if(!name || !email || !accountId){
-    status.style.color = "#ff4545";
-    status.textContent = "Please complete all fields.";
+
+    message("Please complete all three fields.");
+
     return;
+
   }
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
 
-  if(!emailPattern.test(email)){
-    status.style.color = "#ff4545";
-    status.textContent = "Please enter a valid email address.";
+    message("Please enter a valid email address.");
+
     return;
+
   }
 
-  const button = document.getElementById("verifyDetailsBtn");
-  button.disabled = true;
-  button.textContent = "CHECKING...";
+  /*
+    These details are kept only in the current browser session.
+    They are not sent to Supabase or Quotex by this page.
+  */
 
-  status.style.color = "#00ff88";
-  status.textContent = "Checking details...";
+  sessionStorage.setItem("customer_name",name);
+  sessionStorage.setItem("customer_email",email);
+  sessionStorage.setItem("customer_account_id",accountId);
 
-  setTimeout(()=>{
-    sessionStorage.setItem("customer_name",name);
-    sessionStorage.setItem("customer_email",email);
-    sessionStorage.setItem("customer_account_id",accountId);
+  message("");
 
-    status.textContent = "DETAILS ACCEPTED";
+  showStep(2);
 
-    button.disabled = false;
-    button.textContent = "VERIFY";
-
-    setTimeout(()=>{
-      goToPage(3);
-    },900);
-
-  },1500);
 }
 
 
-/* =========================================
-   PAYMENT POLICY
-========================================= */
+/* ==================================
+   STEP 2: PAYMENT POLICY
+================================== */
 
-function acceptPaymentPolicy(){
-  const checkbox = document.getElementById("acceptPolicy");
-  const status = document.getElementById("paymentStatus");
+function continueFromPayment(){
+
+  const checkbox=
+    document.getElementById("acceptPolicy");
 
   if(!checkbox.checked){
-    status.style.color = "#ff4545";
-    status.textContent = "Please accept the policy to continue.";
+
+    message("Please accept the policy before continuing.");
+
     return;
+
   }
 
-  sessionStorage.setItem("payment_policy_accepted","yes");
+  sessionStorage.setItem(
+    "payment_policy_accepted",
+    "yes"
+  );
 
-  status.style.color = "#00ff88";
-  status.textContent = "POLICY ACCEPTED";
+  message("");
 
-  setTimeout(()=>{
-    goToPage(4);
-  },700);
+  showStep(3);
+
 }
 
 
-/* =========================================
+/* ==================================
+   MESSAGE HELPER
+================================== */
+
+function message(text,color){
+
+  const msg=document.getElementById("msg");
+
+  msg.textContent=text;
+
+  msg.style.color=color || "#ffcc80";
+
+}
+
+
+/* ==================================
+   SUPABASE CONFIGURATION
+================================== */
+
+const SUPABASE_URL=
+  "https://cbwtgfjtzfsbrcwaoqqc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY=
+  "sb_publishable_OWfkO0SW2vU7Mz9BpBeNCA_4kmQRlPv";
+
+const VERIFY_ENDPOINT=
+  SUPABASE_URL+"/functions/v1/verify-activation";
+
+
+/* ==================================
    DEVICE ID
-========================================= */
+================================== */
 
 function getDeviceId(){
-  let deviceId = localStorage.getItem("activation_device_id");
+
+  let deviceId=
+    localStorage.getItem("activation_device_id");
 
   if(!deviceId){
-    if(window.crypto && crypto.randomUUID){
-      deviceId = crypto.randomUUID();
+
+    if(
+      window.crypto &&
+      typeof window.crypto.randomUUID==="function"
+    ){
+
+      deviceId=window.crypto.randomUUID();
+
     }else{
-      deviceId = "device-" +
-        Date.now().toString(36) + "-" +
+
+      deviceId=
+        "device-"+
+        Date.now().toString(36)+"-"+
         Math.random().toString(36).slice(2);
+
     }
 
-    localStorage.setItem("activation_device_id",deviceId);
+    localStorage.setItem(
+      "activation_device_id",
+      deviceId
+    );
+
   }
 
   return deviceId;
+
 }
 
 
-/* =========================================
-   ACTIVATION
-========================================= */
+/* ==================================
+   STEP 3: ACTIVATE LICENSE
+================================== */
 
-let activated = false;
+async function activateKey(){
 
-async function activateSystem(){
-
-  const keyInput =
+  const keyInput=
     document.getElementById("activationKey");
 
-  const status =
-    document.getElementById("activationStatus");
+  const button=
+    document.getElementById("activateButton");
 
-  const button =
-    document.getElementById("activateBtn");
-
-  const activationKey = keyInput.value.trim();
-
-  if(!activationKey){
-    status.style.color = "#ff4545";
-    status.textContent = "Please enter your activation key.";
-    return;
-  }
+  const key=keyInput.value.trim();
 
   if(!sessionStorage.getItem("payment_policy_accepted")){
-    status.style.color = "#ff4545";
-    status.textContent = "Please complete the previous steps first.";
+
+    message("Please complete the previous steps first.");
+
     return;
+
   }
 
-  button.disabled = true;
-  button.textContent = "ACTIVATING...";
+  if(!key){
 
-  status.style.color = "#00ff88";
-  status.textContent = "Connecting to activation server...";
+    message("Please enter your activation license key.");
+
+    return;
+
+  }
+
+  button.disabled=true;
+
+  button.textContent="VERIFYING LICENSE...";
+
+  message("Connecting to activation server...","#8edbff");
 
   try{
 
-    const response = await fetch(VERIFY_ENDPOINT,{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "apikey":SUPABASE_PUBLISHABLE_KEY
-      },
-      body:JSON.stringify({
-        activation_key:activationKey,
-        device_id:getDeviceId()
-      })
-    });
+    const response=await fetch(
+      VERIFY_ENDPOINT,
+      {
+        method:"POST",
 
-    let result = {};
+        headers:{
+          "Content-Type":"application/json",
+          "apikey":SUPABASE_PUBLISHABLE_KEY
+        },
+
+        body:JSON.stringify({
+          activation_key:key,
+          device_id:getDeviceId()
+        })
+
+      }
+    );
+
+    let result={};
 
     try{
-      result = await response.json();
+
+      result=await response.json();
+
     }catch(error){
-      result = {};
+
+      result={};
+
     }
 
     if(!response.ok){
+
       throw new Error(
         result.error ||
         result.message ||
         "Activation request failed. Please try again."
       );
+
     }
 
     if(
-      result.success === true ||
-      result.activated === true ||
-      result.valid === true
+      result.success===true ||
+      result.activated===true ||
+      result.valid===true
     ){
 
-      activated = true;
+      document.getElementById("activationApp")
+        .classList.add("hidden");
 
-      localStorage.setItem("top50pro_activated","yes");
-
-      document.getElementById("activationBadge").textContent =
-        "ACTIVATED";
-
-      document.getElementById("activationBadge").style.color =
-        "#00ff88";
-
-      document.getElementById("activationBadge").style.borderColor =
-        "#00ff88";
-
-      status.textContent = "ACTIVATION SUCCESSFUL";
+      document.getElementById("dashboardSection")
+        .classList.remove("hidden");
 
       renderBots();
+
+      window.scrollTo({
+        top:0,
+        behavior:"smooth"
+      });
 
     }else{
 
       throw new Error(
         result.error ||
         result.message ||
-        "Invalid activation key."
+        "Invalid activation license key."
       );
 
     }
 
   }catch(error){
 
-    status.style.color = "#ff4545";
-    status.textContent =
-      error.message || "Activation failed.";
+    message(
+      error.message || "Activation failed. Please try again.",
+      "#ff7887"
+    );
 
   }finally{
 
-    button.disabled = false;
-    button.textContent = "ACTIVATE";
+    button.disabled=false;
+
+    button.textContent="ACTIVATE LICENSE";
 
   }
+
 }
 
 
-/* =========================================
-   50 BOT DASHBOARD
-========================================= */
+/* ==================================
+   50 UNIQUE AI AGENT NAMES
+================================== */
 
-const botList = Array.from({length:50},(_,index)=>({
+const botNames=[
+
+  "Winning Candles Bot",
+  "Future Candle Scout",
+  "Magic Strategy AI",
+  "Market Analyst Agent",
+  "TrendPulse Intelligence",
+  "CandleVision Pro",
+  "Quantum Signal Agent",
+  "Smart Entry Navigator",
+  "MarketFlow AI",
+  "Precision Trend Bot",
+
+  "CandleWave Predictor",
+  "Momentum Matrix AI",
+  "TradeVision Agent",
+  "Neural Market Scout",
+  "PriceAction Intelligence",
+  "Velocity Signal Bot",
+  "Golden Trend Finder",
+  "Alpha Candle Engine",
+  "SmartMarket Navigator",
+  "Apex Strategy Agent",
+
+  "BullBear Insight AI",
+  "CandleCraft Pro",
+  "FutureTrend Analyzer",
+  "MarketScope Intelligence",
+  "Rapid Signal Finder",
+  "Quantum Candle AI",
+  "TrendMaster Agent",
+  "PriceFlow Navigator",
+  "Visionary Trade Bot",
+  "SmartPattern Detector",
+
+  "CandleRadar AI",
+  "MarketPulse Pro",
+  "NeuralTrend Scout",
+  "Prime Entry Analyst",
+  "MomentumWave Bot",
+  "AlphaMarket Intelligence",
+  "SignalCraft AI",
+  "TrendFusion Agent",
+  "CandleLogic Pro",
+  "NextMove Predictor",
+
+  "MarketBeacon AI",
+  "PrecisionWave Bot",
+  "SmartCandle Analyzer",
+  "TradeCompass Agent",
+  "FutureFlow Intelligence",
+  "ApexMarket Scout",
+  "BlueWave Strategy AI",
+  "DynamicTrend Finder",
+  "CandleEdge Pro",
+  "Infinity Market Agent"
+
+];
+
+const botList=botNames.map((name,index)=>({
+
   id:index+1,
-  name:"AI Agent Bot " + String(index+1).padStart(2,"0"),
+  name:name,
   enabled:false
+
 }));
+
+
+/* ==================================
+   DASHBOARD RENDERING
+================================== */
 
 function renderBots(){
 
-  const tbody = document.getElementById("botRows");
-  tbody.innerHTML = "";
+  const tbody=document.getElementById("botRows");
+
+  tbody.innerHTML="";
 
   botList.forEach(bot=>{
 
-    const row = document.createElement("tr");
+    const row=document.createElement("tr");
 
-    const numberCell = document.createElement("td");
-    numberCell.className = "bot-number";
-    numberCell.textContent =
+    const numberCell=document.createElement("td");
+
+    numberCell.className="bot-number";
+
+    numberCell.textContent=
       String(bot.id).padStart(2,"0");
 
-    const nameCell = document.createElement("td");
-    nameCell.textContent = bot.name;
+    const nameCell=document.createElement("td");
 
-    const statusCell = document.createElement("td");
-    statusCell.className = "bot-state";
-    statusCell.textContent =
-      bot.enabled ? "ENABLED" : "DISABLED";
+    nameCell.className="bot-name";
 
-    if(bot.enabled){
-      statusCell.style.color = "#00ff88";
-    }
+    nameCell.textContent=bot.name;
 
-    const controlCell = document.createElement("td");
+    const statusCell=document.createElement("td");
 
-    const toggleButton = document.createElement("button");
-    toggleButton.className = "small-btn";
-    toggleButton.textContent =
-      bot.enabled ? "DISABLE" : "ENABLE";
-    toggleButton.disabled = !activated;
+    statusCell.className=
+      bot.enabled ? "bot-state enabled":"bot-state";
 
-    toggleButton.onclick = ()=>{
+    statusCell.textContent=
+      bot.enabled ? "ENABLED":"DISABLED";
 
-      if(!activated)return;
+    const controlCell=document.createElement("td");
 
-      bot.enabled = !bot.enabled;
+    const toggleButton=document.createElement("button");
+
+    toggleButton.className="bot-control";
+
+    toggleButton.textContent=
+      bot.enabled ? "DISABLE":"ENABLE";
+
+    toggleButton.onclick=function(){
+
+      bot.enabled=!bot.enabled;
+
       renderBots();
 
     };
 
     controlCell.appendChild(toggleButton);
 
-    const connectCell = document.createElement("td");
+    const connectCell=document.createElement("td");
 
-    const connectButton = document.createElement("button");
-    connectButton.className = "small-btn connect-btn";
-    connectButton.textContent = "CONNECT";
-    connectButton.disabled = !activated;
+    const connectButton=document.createElement("button");
 
-    connectButton.onclick = ()=>{
+    connectButton.className="connect-control";
 
-      if(!activated)return;
+    connectButton.textContent="CONNECT";
+
+    connectButton.onclick=function(){
 
       alert(
-        "Quotex integration is not configured yet. " +
-        "This button does not connect or place trades."
+        "A real Quotex integration has not been configured. "+
+        "This button does not connect to Quotex or place trades."
       );
 
     };
@@ -806,102 +1852,444 @@ function renderBots(){
 
   });
 
+  const enabled=
+    botList.filter(bot=>bot.enabled).length;
+
+  document.getElementById("enabledCount").textContent=
+    enabled;
+
 }
 
 
 /* =========================================
-   ANIMATED CANDLESTICK BACKGROUND
+   ORIGINAL CONTINUOUS CANDLESTICK BACKGROUND
 ========================================= */
 
-const canvas = document.getElementById("marketChart");
-const ctx = canvas.getContext("2d");
+(function() {
 
-let candles = [];
-let chartWidth = 0;
-let chartHeight = 0;
+  const canvas = document.getElementById("marketChart");
+  const ctx = canvas.getContext("2d");
 
-function resizeChart(){
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
 
-  const dpr = Math.min(window.devicePixelRatio || 1,2);
+  let candles = [];
+  let lastFrame = 0;
+  let lastTick = 0;
+  let candleStart = 0;
 
-  chartWidth = window.innerWidth;
-  chartHeight = window.innerHeight;
+  const candleWidth = 9;
+  const candleGap = 5;
+  const spacing = candleWidth + candleGap;
 
-  canvas.width = chartWidth * dpr;
-  canvas.height = chartHeight * dpr;
+  const candleDuration = 1400;
+  const marketMin = 15;
+  const marketMax = 85;
 
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+  let price = 50;
+  let open = 50;
+  let close = 50;
+  let high = 50;
+  let low = 50;
 
-  candles = [];
+  let momentum = 0;
+  let marketTrend = 0;
+  let trendChangeAt = 0;
+  let candleProgress = 0;
 
-  const count = Math.ceil(chartWidth / 13) + 10;
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
 
-  let price = chartHeight * 0.55;
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
 
-  for(let i=0;i<count;i++){
+  function chartArea() {
+    const chartHeight = height * 0.60;
+    const top = (height - chartHeight) / 2;
 
-    const open = price;
-    const movement = (Math.random()-.48)*35;
-    const close = open + movement;
+    return { top, chartHeight };
+  }
 
-    candles.push({
-      open:open,
-      close:close,
-      high:Math.min(open,close)-Math.random()*18,
-      low:Math.max(open,close)+Math.random()*18
-    });
+  function priceY(value) {
+    const area = chartArea();
+    const safePrice = clamp(value, 10, 90);
 
-    price = close;
+    return area.top +
+      ((90 - safePrice) / 80) * area.chartHeight;
+  }
+
+  function makeHistoricalCandle(previousPrice) {
+
+    const direction = random(-1, 1);
+    const candleOpen = previousPrice;
+
+    const candleClose = clamp(
+      candleOpen + direction * random(1.5, 7),
+      marketMin,
+      marketMax
+    );
+
+    return {
+      open: candleOpen,
+      close: candleClose,
+      high: Math.min(
+        marketMax,
+        Math.max(candleOpen, candleClose) + random(1, 4)
+      ),
+      low: Math.max(
+        marketMin,
+        Math.min(candleOpen, candleClose) - random(1, 4)
+      )
+    };
 
   }
 
-}
+  function startNewCandle(time) {
 
-function drawChart(){
+    open = price;
+    close = price;
+    high = price;
+    low = price;
 
-  ctx.clearRect(0,0,chartWidth,chartHeight);
+    candleStart = time;
+    candleProgress = 0;
 
-  candles.forEach((candle,index)=>{
+  }
 
-    const x = index * 13 + 5;
-    const rising = candle.close < candle.open;
+  function resize() {
 
-    ctx.strokeStyle = rising
-      ? "rgba(0,255,136,.8)"
-      : "rgba(255,48,48,.8)";
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    ctx.fillStyle = rising
-      ? "rgba(0,255,136,.55)"
-      : "rgba(255,48,48,.55)";
+    width = window.innerWidth;
+    height = window.innerHeight;
 
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    candles = [];
+
+    let historicalPrice = 50;
+
+    const count = Math.ceil(width / spacing) + 3;
+
+    for (let i = 0; i < count; i++) {
+
+      const candle = makeHistoricalCandle(historicalPrice);
+
+      candles.push(candle);
+      historicalPrice = candle.close;
+
+    }
+
+    price = clamp(historicalPrice, marketMin, marketMax);
+
+    momentum = 0;
+    marketTrend = 0;
+
+    trendChangeAt = performance.now() + random(3000, 7000);
+
+    startNewCandle(performance.now());
+
+  }
+
+  function updateMarket(time) {
+
+    if (time - lastTick < 65) return;
+
+    const elapsed = lastTick
+      ? Math.min((time - lastTick) / 65, 3)
+      : 1;
+
+    lastTick = time;
+
+    if (time > trendChangeAt) {
+
+      marketTrend = random(-1, 1);
+
+      if (Math.abs(marketTrend) < 0.3) {
+        marketTrend = 0;
+      }
+
+      trendChangeAt = time + random(3500, 8000);
+
+    }
+
+    const center = 50;
+    const meanReversion = (center - price) * 0.012;
+
+    const movement =
+      random(-0.95, 0.95) * elapsed +
+      marketTrend * 0.55 * elapsed +
+      momentum * 0.28 +
+      meanReversion;
+
+    momentum = clamp(
+      momentum * 0.68 + movement * 0.30,
+      -1.6,
+      1.6
+    );
+
+    price = clamp(
+      price + movement,
+      marketMin,
+      marketMax
+    );
+
+    close = price;
+
+    const wick = random(0.15, 0.85);
+
+    high = clamp(
+      Math.max(high, close + wick),
+      marketMin,
+      marketMax
+    );
+
+    low = clamp(
+      Math.min(low, close - wick),
+      marketMin,
+      marketMax
+    );
+
+    candleProgress = clamp(
+      (time - candleStart) / candleDuration,
+      0,
+      1
+    );
+
+    if (time - candleStart >= candleDuration) {
+
+      candles.push({
+        open: open,
+        close: close,
+        high: high,
+        low: low
+      });
+
+      const maxCount = Math.ceil(width / spacing) + 4;
+
+      if (candles.length > maxCount) {
+        candles.shift();
+      }
+
+      startNewCandle(time);
+
+    }
+
+  }
+
+  function drawGrid() {
+
+    const area = chartArea();
+
+    ctx.save();
+
+    ctx.strokeStyle = "rgba(112,145,190,0.12)";
+    ctx.lineWidth = 1;
+
+    const horizontalGap = 55;
+    const verticalGap = 65;
+
+    for (
+      let y = area.top;
+      y <= area.top + area.chartHeight;
+      y += horizontalGap
+    ) {
+
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+
+    }
+
+    for (let x = 0; x < width; x += verticalGap) {
+
+      ctx.beginPath();
+      ctx.moveTo(x, area.top);
+      ctx.lineTo(x, area.top + area.chartHeight);
+      ctx.stroke();
+
+    }
+
+    ctx.restore();
+
+  }
+
+  function drawCandle(x, candle, alpha) {
+
+    const green = candle.close >= candle.open;
+
+    const color = green ? "#00e6a0" : "#ff4969";
+
+    const centerX = x + candleWidth / 2;
+
+    const highY = priceY(candle.high);
+    const lowY = priceY(candle.low);
+    const openY = priceY(candle.open);
+    const closeY = priceY(candle.close);
+
+    const bodyTop = Math.min(openY, closeY);
+
+    const bodyHeight = Math.max(
+      3,
+      Math.abs(openY - closeY)
+    );
+
+    ctx.save();
+
+    ctx.globalAlpha = alpha;
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+
+    ctx.beginPath();
+    ctx.moveTo(centerX, highY);
+    ctx.lineTo(centerX, lowY);
+    ctx.stroke();
+
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 8;
+
+    ctx.fillRect(
+      x,
+      bodyTop,
+      candleWidth,
+      bodyHeight
+    );
+
+    ctx.shadowBlur = 0;
+
+    ctx.restore();
+
+  }
+
+  function drawCurrentCandle(time) {
+
+    const elapsed = clamp(
+      (time - candleStart) / candleDuration,
+      0,
+      1
+    );
+
+    const x = width - spacing - elapsed * spacing;
+
+    drawCandle(
+      x,
+      {
+        open: open,
+        close: close,
+        high: high,
+        low: low
+      },
+      1
+    );
+
+  }
+
+  function drawHistoricalCandles(time) {
+
+    const elapsed = clamp(
+      (time - candleStart) / candleDuration,
+      0,
+      1
+    );
+
+    const offset = elapsed * spacing;
+
+    candles.forEach(function(candle, index) {
+
+      const distanceFromRight = candles.length - index;
+
+      const x =
+        width -
+        spacing * (distanceFromRight + 1) -
+        offset;
+
+      if (x > -spacing && x < width) {
+
+        const alpha = x > width * 0.72 ? 0.95 : 0.78;
+
+        drawCandle(x, candle, alpha);
+
+      }
+
+    });
+
+  }
+
+  function drawPriceGuide() {
+
+    const y = priceY(price);
+
+    ctx.save();
+
+    ctx.setLineDash([4, 5]);
+
+    ctx.strokeStyle = "rgba(0,230,160,0.38)";
     ctx.lineWidth = 1;
 
     ctx.beginPath();
-    ctx.moveTo(x,(candle.high+candle.low)/2);
-    ctx.lineTo(x,(candle.high+candle.low)/2 + 0.1);
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
     ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#00e6a0";
 
     ctx.beginPath();
-    ctx.moveTo(x,candle.high);
-    ctx.lineTo(x,candle.low);
-    ctx.stroke();
+    ctx.arc(width - 4, y, 3, 0, Math.PI * 2);
+    ctx.fill();
 
-    const top = Math.min(candle.open,candle.close);
-    const height = Math.max(3,Math.abs(candle.close-candle.open));
+    ctx.restore();
 
-    ctx.fillRect(x-3,top,6,height);
+  }
+
+  function render(time) {
+
+    requestAnimationFrame(render);
+
+    if (time - lastFrame < 16) return;
+
+    lastFrame = time;
+
+    updateMarket(time);
+
+    ctx.clearRect(0, 0, width, height);
+
+    drawGrid();
+    drawHistoricalCandles(time);
+    drawCurrentCandle(time);
+    drawPriceGuide();
+
+  }
+
+  document.addEventListener("visibilitychange", function() {
+
+    if (!document.hidden) {
+      lastFrame = 0;
+      lastTick = 0;
+    }
 
   });
 
-  requestAnimationFrame(drawChart);
+  window.addEventListener("resize", resize);
 
-}
+  resize();
 
-window.addEventListener("resize",resizeChart);
+  requestAnimationFrame(render);
 
-resizeChart();
-drawChart();
-renderBots();
+})();
 
 </script>
 
